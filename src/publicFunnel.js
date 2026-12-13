@@ -1,0 +1,69 @@
+// Keep the coarse channel names and tab keys in sync with DashboardWedding.
+const SOURCE_KEY = 'momento.source.v1';
+const PARTNER_KEY = 'momento.ref.v1';
+const VISIT_KEY = 'momento.step.v1:visit:';
+const aliases = new Map([
+  ['threads', 'threads'], ['thread', 'threads'], ['ig', 'instagram'], ['instagram', 'instagram'],
+  ['google', 'google'], ['whatsapp', 'whatsapp'], ['wa', 'whatsapp'],
+  ['facebook', 'facebook'], ['fb', 'facebook'], ['tiktok', 'tiktok'],
+  ['wo', 'wo'], ['direct', 'direct'], ['other', 'other'],
+]);
+
+function sourceFromReferrer(referrer, origin) {
+  if (!referrer) return 'direct';
+  try {
+    const url = new URL(referrer);
+    if (url.origin === origin) return 'direct';
+    const domain = url.hostname;
+    if (/(^|\.)threads\.(net|com)$/.test(domain)) return 'threads';
+    if (/(^|\.)instagram\.com$/.test(domain)) return 'instagram';
+    if (/(^|\.)google\.(com|co\.id)$/.test(domain)) return 'google';
+    if (/(^|\.)(whatsapp\.com|wa\.me)$/.test(domain)) return 'whatsapp';
+    if (/(^|\.)(facebook\.com|fb\.com)$/.test(domain)) return 'facebook';
+    if (/(^|\.)tiktok\.com$/.test(domain)) return 'tiktok';
+  } catch {
+    // Never send a raw referrer or unrecognized query value to the server.
+  }
+  return 'other';
+}
+
+export async function recordLandingVisit(appUrl, client = window) {
+  try {
+    if (client.navigator.doNotTrack === '1' || client.doNotTrack === '1' || client.navigator.globalPrivacyControl) return;
+    const { origin, search } = client.location;
+    if (new URL(appUrl, origin).origin !== origin) return;
+    const storage = client.sessionStorage;
+    const params = new URLSearchParams(search);
+    const ref = params.get('ref') || '';
+    const campaign = params.get('utm_source')?.trim().toLowerCase();
+    const previous = aliases.get(storage.getItem(SOURCE_KEY));
+    const partner = /^[A-Za-z0-9_-]{3,32}$/.test(ref);
+    const source = partner ? 'wo'
+      : campaign ? aliases.get(campaign) || 'other'
+      : previous || sourceFromReferrer(client.document.referrer, origin);
+    if (partner) storage.setItem(PARTNER_KEY, ref);
+    else if (campaign || source !== 'wo') storage.removeItem(PARTNER_KEY);
+    storage.setItem(SOURCE_KEY, source);
+    if (storage.getItem(VISIT_KEY) === '1') return;
+    storage.setItem(VISIT_KEY, '1');
+    await client.fetch('/api/builder/commerce/journey', {
+      method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'origin',
+      keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Momento-Request': '1' },
+      body: JSON.stringify({ stage: 'visit', source }),
+    });
+  } catch {
+    // Storage and analytics are optional, including in private browsing.
+  }
+}
+
+// Never advertise a sandbox, placeholder or disabled price on the public site.
+export function startingPrice(catalog) {
+  if (catalog?.demoPrices !== false || catalog.payment?.mode !== 'production' ||
+      catalog.payment.checkoutReady !== true || !Array.isArray(catalog.packages)) return null;
+  const prices = catalog.packages
+    .filter(plan => plan?.active === true && Number.isSafeInteger(plan.price) && plan.price >= 1000)
+    .map(plan => plan.price);
+  return prices.length ? new Intl.NumberFormat('id-ID', {
+    style: 'currency', currency: 'IDR', maximumFractionDigits: 0,
+  }).format(Math.min(...prices)) : null;
+}

@@ -73,3 +73,48 @@
   .bl-exclusive-collection { margin-top: 34px; padding-top: 28px; }
   .bl-exclusive-heading h3 { font-size: 28px; }
 }
+
+/* The price is a link even when the live catalog is unavailable. */
+.bl-hero-actions { flex-wrap: wrap; row-gap: 12px; }
+.bl-hero-note { font-size: 12px; color: #dce9ff; margin-top: 10px; }
+.bl-price-link, .bl-demo-link { min-height: 44px; }
+.bl-price-link { display: inline-flex; align-items: center; gap: 7px; text-decoration: underline; text-underline-offset: 4px; }
+.bl-price-link:hover { color: white; }
+.bl-hub-bottom > p { font-size: 13px; color: #4b5e7f; max-width: 510px; }
+.bl-hub-pricing { display: inline-flex; align-items: center; min-height: 44px; gap: 6px; color: #1743ad; font-size: 13px; font-weight: 600; }
+.bl-hub-pricing:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bl-catalog-tile {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding: 20px 12px 26px;
+  background: var(--navy);
+  color: white;
+  text-align: center;
+  border-radius: 18px;
+  overflow: hidden;
+}
+.bl-catalog-tile > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; opacity: .72; z-index: -2; }
+.bl-catalog-tile::before { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 20%, #061940e8 90%); z-index: -1; }
+.bl-catalog-tile strong { font: italic 500 clamp(24px, 3vw, 36px)/1.05 var(--font-editorial); max-width: 10ch; }
+.bl-catalog-tile span { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 10px; min-height: 44px; border-radius: 30px; background: white; color: var(--ink); font-size: 12px; font-weight: 600; }
+.bl-catalog-tile:hover span { background: var(--pale); }
+@media(max-width:760px) {
+  .bl-catalog-tile { padding: 16px 9px; border-radius: 14px; }
+  .bl-catalog-tile span { font-size: 11px; gap: 4px; padding: 8px; }
+  .bl-hero-note { margin-top: 6px; }
+}
+@media(max-width:370px) {
+  .bl-hero-actions { gap: 12px; }
+  .bl-hero-actions .bl-button { padding-inline: 13px; gap: 8px; }
+  .bl-catalog-tile span svg { display: none; }
+}
+@media (min-width: 376px) and (max-width: 760px) {
+  .bl-nav-actions { gap: 10px; }
+  .bl-nav-login { display: inline-flex; font-size: 12px; padding: 10px 13px; }
+  .bl-nav-login svg, .bl-nav .bl-mobile-login { display: none; }
+}

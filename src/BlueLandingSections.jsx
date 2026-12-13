@@ -8,25 +8,27 @@ const COPY = {
         workflowTitle: <>Dari cerita kalian,<br />jadi undangan.</>,
         workflowDescription: 'Tiga langkah kecil untuk menyambut hari yang besar.',
         steps: [
-            ['Pilih desain & paket.', 'Coba demo, temukan desain favorit, lalu pilih paket sesuai kebutuhan acara.'],
-            ['Bayar. Buka email kalian.', 'Isi email aktif dan selesaikan pembayaran. Setelah terkonfirmasi, tautan pribadi untuk mengedit undangan dikirim ke email kalian.'],
-            ['Isi. Terbitkan. Bagikan.', 'Tambahkan foto, cerita, musik, dan detail acara. Periksa preview, lalu terbitkan dan bagikan saat kalian sudah siap.'],
+            ['Coba desain.', 'Masukkan nama dan tanggal kalian di demo, lalu bandingkan paket dan harganya.'],
+            ['Masuk dan bayar.', 'Masuk atau daftar dengan email dan kata sandi. Periksa detail pesanan sebelum membayar.'],
+            ['Siapkan undangan.', 'Setelah pembayaran terkonfirmasi, buka portal pelanggan. Lengkapi isi, periksa pratinjau, lalu tayangkan dan bagikan.'],
         ],
         faqEyebrow: 'SEBELUM MULAI',
         faqTitle: <>Masih ada{' '}<br /><em>pertanyaan?</em></>,
         faqDescription: 'Beberapa hal yang mungkin sedang kalian pikirkan.',
         faqLink: 'Lihat pilihan paket',
         questions: [
-            ['Bagaimana cara membuat undangan?', 'Pilih desain dan paket, isi email aktif, lalu selesaikan pembayaran. Setelah pembayaran terverifikasi, buka tautan akses yang dikirim lewat email. Isi foto, cerita, dan detail acara, periksa preview, lalu terbitkan saat kalian siap. Tidak perlu membuat username atau password.'],
+            ['Bagaimana cara membuat undangan?', 'Pilih desain reguler dan paket. Masuk atau daftar dengan email aktif dan kata sandi, lalu periksa pesanan dan bayar. Setelah pembayaran terkonfirmasi, pilih Masuk di beranda untuk membuka portal dan mengedit undangan kalian.'],
             ['Bisa pakai foto dan musik sendiri?', 'Bisa. Kalian dapat mengubah isi, mengunggah foto, mengatur galeri, dan memilih musik sesuai cerita kalian. Musik mulai diputar setelah tamu membuka undangan.'],
             ['Apa bedanya undangan dan buku tamu?', 'Paket Undangan Digital mencakup desain, link personal, RSVP, dan ucapan. Paket Undangan + Buku Tamu menambahkan QR, check-in manual, akses petugas, dan laporan kehadiran.'],
-            ['Berapa harga paketnya?', 'Harga dan ketersediaan terbaru ada di halaman Paket & harga. Pilih paket sesuai kebutuhan; detailnya dapat diperiksa sebelum melanjutkan pembelian.'],
-            ['Bisa lihat contoh sebelum memilih?', 'Tentu. Buka koleksi dan pilih Lihat demo untuk mencoba undangan lengkap, termasuk foto, cerita, dan susunan acaranya. Contoh menggunakan data ilustrasi.'],
+            ['Berapa harga paketnya?', 'Harga dan ketersediaan terbaru ada di halaman Paket & harga. Pilih paket sesuai kebutuhan dan periksa rinciannya sebelum membeli.'],
+            ['Bisa lihat contoh sebelum memilih?', 'Bisa. Buka koleksi, pilih Lihat demo pada desain reguler, lalu coba nama dan tanggal kalian tanpa perlu daftar. Saat memesan, periksa kembali detailnya.'],
+            ['Bisa menambahkan Buku Tamu nanti?', 'Cek pilihan upgrade di portal pelanggan. Jika tersedia untuk acara kalian, pembayaran Undangan Digital sebelumnya akan mengurangi biaya paket Undangan + Buku Tamu.'],
+            ['Apa yang bisa diubah setelah tayang?', 'Hubungi admin jika nama pasangan, tanggal acara, atau desain perlu diubah. Isi lain bisa diedit sampai tujuh hari setelah acara terakhir selama masa tayang masih aktif.'],
         ],
         closingEyebrow: 'UNTUK HARI YANG AKAN SELALU DIINGAT',
         closingTitle: <>Hari bahagia kalian,<br />dimulai dari <em>satu undangan.</em></>,
         closingDescription: 'Buat kesan pertama yang indah. Sisanya, biarkan cerita kalian berbicara.',
-        closingPrimary: 'Mulai buat undangan',
+        closingPrimary: 'Pilih desain undangan',
         closingSecondary: 'Rencanakan bersama',
         closingCaptions: ['Janji selamanya', 'Satu ikatan', 'Senja berdua', 'Perjalanan kita', 'Detail cinta', 'Tempat istimewa'],
         footerDescription: 'Undangan yang membawa cerita. Buku tamu yang menyambut orang-orang tersayang.',
@@ -46,25 +48,27 @@ const COPY = {
         workflowTitle: <>From your story,<br />to your invitation.</>,
         workflowDescription: 'Three little steps toward your biggest day.',
         steps: [
-            ['Choose a design & plan.', 'Explore the designs, try a full preview, and choose a plan that fits your celebration.'],
-            ['Pay. Check your email.', 'Enter an email you can access and complete payment. Once it is confirmed, your private editing link is sent to your email.'],
-            ['Create. Publish. Share.', 'Add your photos, story, music, and event details. Preview everything, then publish and share when you are ready.'],
+            ['Try a design.', 'Enter your names and date in a demo, then compare plans and prices.'],
+            ['Sign in and pay.', 'Sign in or create an account with your email and password. Review your order before paying.'],
+            ['Make it yours.', 'Once payment is confirmed, open the customer portal. Add your details, preview your invitation, then publish and share it.'],
         ],
         faqEyebrow: 'BEFORE YOU BEGIN',
         faqTitle: <>A few{' '}<br /><em>questions?</em></>,
         faqDescription: 'The things you might be wondering about.',
         faqLink: 'Explore the plans',
         questions: [
-            ['How do we create an invitation?', 'Choose a design and plan, enter an email you can access, and complete payment. Once payment is verified, open the access link sent by email. Add your photos, story, and event details, then preview and publish when ready. No username or password is needed.'],
+            ['How do we create an invitation?', 'Choose a standard design and a plan. Sign in or register with your email and password, review the order and pay. Once payment is confirmed, choose Sign in on the homepage to access your invitation in the customer portal.'],
             ['Can we use our own photos and music?', 'Yes. You can edit the content, upload photos, arrange your gallery, and choose music for your story. Music begins after a guest opens the invitation.'],
             ['What does the guestbook add?', 'The Digital Invitation plan includes designs, personal links, RSVPs, and wishes. Invitation + Guestbook adds QR and manual check-in, staff access, and attendance reports.'],
             ['How much do the plans cost?', 'Visit Plans & pricing for current prices and availability. Choose the plan that fits your celebration and review its details before continuing with your purchase.'],
-            ['Can we try a design before choosing?', 'Of course. Open the collection and select View demo to explore a full invitation, including photos, stories, and event sections. Demos use illustrative content.'],
+            ['Can we try a design before choosing?', 'Yes. Open the collection, select View demo on a standard design and try your names and date without signing up. Check the details again when you order.'],
+            ['Can we add Guestbook later?', 'Look for the upgrade option in the customer portal. If your event is eligible, your Digital Invitation payment counts toward the Invitation + Guestbook plan.'],
+            ['What can we change after publishing?', 'Contact support to change your names, event date or design. You can edit other details for up to seven days after your last event while the invitation is active.'],
         ],
         closingEyebrow: 'FOR THE DAY YOU WILL ALWAYS REMEMBER',
         closingTitle: <>Your happiest day<br />starts with <em>one invitation.</em></>,
         closingDescription: 'Make a beautiful first impression. Let your story do the rest.',
-        closingPrimary: 'Create your invitation',
+        closingPrimary: 'Choose your design',
         closingSecondary: 'Plan it together',
         closingCaptions: ['Forever starts here', 'One lasting bond', 'Our sunset', 'Our journey', 'Lovely details', 'A special place'],
         footerDescription: 'Invitations that tell your story. A guestbook that welcomes your favorite people.',
@@ -168,7 +172,7 @@ export function Closing({ locale = 'id', onBrief }) {
                     <h2 id="bl-closing-title">{text.closingTitle}</h2>
                     <p className="bl-closing-description">{text.closingDescription}</p>
                     <div className="bl-closing-actions">
-                        <a className="bl-button bl-button--white" href={`${APP_URL}/paket`}>{text.closingPrimary}<Arrow up /></a>
+                        <a className="bl-button bl-button--white" href={`${APP_URL}/koleksi`}>{text.closingPrimary}<Arrow up /></a>
                         <button className="bl-button bl-closing-secondary" type="button" onClick={onBrief}>{text.closingSecondary}<Arrow /></button>
                     </div>
                 </div>
