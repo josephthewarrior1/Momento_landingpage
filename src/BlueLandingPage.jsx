@@ -6,25 +6,26 @@ import { Workflow, Faq, Closing } from './BlueLandingSections.jsx';
 import { SEO } from './seo.js';
 import { startingPrice } from './publicFunnel.js';
 import './blue-landing.css';
+import GuidedInvitation from './GuidedInvitation.jsx';
 
 const asset = name => `/assets/landing/${name}`;
 const app = path => `${APP_URL}${path}`;
 const COPY = {
   id: {
     nav: ['Fitur', 'Desain', 'Cara kerja', 'Paket & harga'], start: 'Pilih desain', login: 'Masuk', from: 'Paket mulai', plans: 'Lihat paket & harga', more: 'Temukan gaya kalian', menu: 'Buka navigasi', close: 'Tutup',
-    eyebrow: 'UNTUK CERITA YANG LAYAK DIRAYAKAN', hero: ['Cerita kalian.', 'Undangan yang', 'berkesan.'], intro: 'Coba desain undangan pernikahan dengan nama kalian. Saat siap, bagikan tautan personal ke setiap tamu dan pantau siapa yang akan hadir.', demo: 'Coba demo',
+    eyebrow: 'UNTUK CERITA YANG LAYAK DIRAYAKAN', hero: ['Cerita kalian.', 'Undangan yang', 'berkesan.'], intro: 'Lihat nama dan tanggal pernikahan kalian di undangan sebelum bayar. Bagikan link personal dan pantau RSVP di satu tempat.', demo: 'Coba nama kalian',
     sample: 'Contoh tampilan', rsvp: 'Konfirmasi diterima', attending: 'Nadia & keluarga · Akan hadir', personal: 'Personal untuk setiap tamu', recipient: 'Kepada yang tersayang,', guest: 'Nadia & keluarga', invite: 'Buka undangan',
     introEye: 'SATU UNDANGAN, BANYAK KENANGAN', introTitle: ['Indah saat dibuka.', 'Mudah saat disiapkan.'], introText: 'Sebuah ruang kecil untuk cerita besar kalian. Dari pilihan desain hingga konfirmasi tamu, setiap detail punya tempatnya.', editor: 'Ruang cerita kalian', saved: 'Draft tersimpan', photos: 'Foto & cerita', details: 'Detail acara', music: 'Musik pilihan', checks: ['Desain yang bisa dipersonalkan', 'Nyaman dibuka di ponsel', 'Siap dibagikan lewat tautan'], facts: [['Desain', 'Sesuai karakter kalian'], ['Personal', 'Sapaan untuk tiap tamu'], ['RSVP', 'Konfirmasi dalam satu tempat'], ['QR check-in', 'Tersedia di paket Buku Tamu']],
     featuresEye: 'DIRANCANG UNTUK HARI ISTIMEWA', featuresTitle: ['Detail kecil.', 'Kesan yang besar.'], featuresIntro: 'Semua yang kalian perlukan untuk mengundang, bercerita, dan menyambut.',
     features: [['palette', 'Desain yang terasa seperti kalian', 'Pilih gaya, isi nama, dan tambahkan foto. Jadikan setiap halaman bagian dari cerita kalian.'], ['heart', 'Lebih dari sekadar “akan hadir”', 'Kumpulkan konfirmasi dan doa baik dari orang-orang terdekat melalui undangan.'], ['image', 'Cerita, foto & lagu kalian', 'Simpan momen favorit dalam galeri dengan musik yang berarti.'], ['pin', 'Waktu dan tempat yang jelas', 'Bantu tamu menemukan jadwal dan lokasi perayaan dengan mudah.'], ['mail', 'Sapaan yang lebih personal', 'Bagikan tautan undangan dengan nama untuk setiap tamu.']],
     palette: 'Pilihan nuansa', wish: '“Bahagia selalu untuk kalian berdua. Sampai bertemu di hari istimewa!”', wishName: 'Nadia · Contoh ucapan', event: 'Resepsi pernikahan', date: 'Sabtu, 12 Juni 2027', time: '16.00 – 20.00 WIB', copied: 'Dengan hangat, untuk', link: 'Tautan personal',
-    collectionEye: 'THE MOMENTO COLLECTION', collectionTitle: ['Beda cerita.', 'Beda cara merayakannya.'], collectionIntro: 'Coba nama dan tanggal kalian di demo desain reguler. Harga bisa dilihat sebelum daftar.', all: 'Semua', classic: 'Klasik', floral: 'Floral', editorial: 'Editorial', traditional: 'Adat', exclusive: 'Exclusive Custom', collectionLink: 'Lihat semua desain', preview: 'Lihat demo', choose: 'Pilih desain', customIntro: 'Undangan custom yang dikerjakan khusus bersama tim Momento.', customDescription: 'Nuansa forest green, cincin melayang, dan galeri foto spiral untuk cerita kalian.', customPrice: 'Harga custom melalui konsultasi WhatsApp.', customPreview: 'Lihat Preview', consultPrice: 'Konsultasi Harga',
+    collectionEye: 'THE MOMENTO COLLECTION', collectionTitle: ['Beda cerita.', 'Beda cara merayakannya.'], collectionIntro: 'Buka demo lalu pilih “Coba nama”. Kalian bisa membandingkan desain tanpa daftar atau bayar.', all: 'Semua', classic: 'Klasik', floral: 'Floral', editorial: 'Editorial', traditional: 'Adat', exclusive: 'Exclusive Custom', collectionLink: 'Lihat semua desain', preview: 'Lihat demo', choose: 'Pilih desain', customIntro: 'Undangan custom yang dikerjakan khusus bersama tim Momento.', customDescription: 'Nuansa forest green, cincin melayang, dan galeri foto spiral untuk cerita kalian.', customPrice: 'Harga custom melalui konsultasi WhatsApp.', customPreview: 'Lihat Preview', consultPrice: 'Konsultasi Harga',
     hubEye: 'DARI UNDANGAN SAMPAI HARI H', hubTitle: ['Satu tempat.', 'Setiap momen terhubung.'], hubText: 'Siapkan undangan, pantau RSVP, lalu sambut tamu lewat buku tamu digital. Cerita yang indah, persiapan yang tertata.', hubFeatures: [['users', 'Daftar tamu', 'Nama dan tautan personal, tersimpan rapi.'], ['message', 'RSVP & ucapan', 'Lihat jawaban dari undangan kalian.'], ['qr', 'Sambutan tanpa repot', 'Petugas memindai QR atau check-in manual.'], ['chart', 'Rekap kehadiran', 'Pantau siapa yang sudah tiba di acara.']], hubDemo: 'Coba demo buku tamu', hubNote: 'Mulai dari Undangan Digital dulu. Jika opsi upgrade tersedia di portal, kalian bisa menambahkan Buku Tamu dengan membayar selisih harga.', guestbook: 'Buku tamu', search: 'Cari contoh nama tamu', present: 'Sudah hadir', waiting: 'Belum hadir', noGuests: 'Nama tidak ditemukan.', guestList: 'Daftar tamu contoh',
-    briefTitle: 'Mulai dari cerita kalian.', briefIntro: 'Simpan ide awal atau buka percakapan dengan tim Momento.', name: 'Nama kalian', eventDate: 'Tanggal acara', concept: 'Ceritakan konsepnya', placeholder: 'Misalnya: nuansa biru, foto prewedding, perayaan di taman…', save: 'Unduh rencana', whatsapp: 'Buka WhatsApp', email: 'Buka email', briefNote: 'Rencana diunduh ke perangkatmu. Tidak ada data yang dikirim otomatis.', success: 'Rencana berhasil diunduh.', skip: 'Langsung ke konten',
+    briefTitle: 'Mulai dari cerita kalian.', briefIntro: 'Unduh rencana kalian. Untuk menghubungi tim, pilih Minta bantuan di halaman utama.', name: 'Nama kalian', eventDate: 'Tanggal acara', concept: 'Ceritakan konsepnya', placeholder: 'Misalnya: nuansa biru, foto prewedding, perayaan di taman…', save: 'Unduh rencana', whatsapp: 'Buka WhatsApp', email: 'Buka email', briefNote: 'Rencana diunduh ke perangkatmu. Tidak ada data yang dikirim otomatis.', success: 'Rencana berhasil diunduh.', skip: 'Langsung ke konten',
   },
   en: {
     nav: ['Features', 'Designs', 'How it works', 'Plans & pricing'], start: 'Browse designs', login: 'Sign in', from: 'Plans from', plans: 'Compare plans & pricing', more: 'Find your style', menu: 'Open navigation', close: 'Close',
-    eyebrow: 'FOR STORIES WORTH CELEBRATING', hero: ['Your story.', 'An invitation', 'to remember.'], intro: 'Try a wedding invitation with your names. When you’re ready, send each guest a personal link and keep track of RSVPs.', demo: 'Try a demo',
+    eyebrow: 'FOR STORIES WORTH CELEBRATING', hero: ['Your story.', 'An invitation', 'to remember.'], intro: 'Try a wedding invitation with your names. When you’re ready, send each guest a personal link and keep track of RSVPs.', demo: 'Try your names',
     sample: 'Sample preview', rsvp: 'RSVP received', attending: 'Nadia & family · Attending', personal: 'A personal welcome for every guest', recipient: 'With love, for', guest: 'Nadia & family', invite: 'Open invitation',
     introEye: 'ONE INVITATION, SO MANY MEMORIES', introTitle: ['A joy to open.', 'A breeze to create.'], introText: 'A little space for your biggest story. From choosing a design to receiving RSVPs, every detail has its place.', editor: 'Your story studio', saved: 'Draft saved', photos: 'Photos & story', details: 'Event details', music: 'Your music', checks: ['Make the design your own', 'Made for mobile moments', 'Ready to share with a link'], facts: [['Designs', 'Made to feel like you'], ['Personal', 'A welcome for every guest'], ['RSVP', 'Replies in one place'], ['QR check-in', 'Available with Guestbook']],
     featuresEye: 'MADE FOR YOUR SPECIAL DAY', featuresTitle: ['Little details.', 'Lasting impressions.'], featuresIntro: 'Everything you need to invite, share your story, and welcome your guests.',
@@ -32,7 +33,7 @@ const COPY = {
     palette: 'Choose a mood', wish: '“Wishing you both a lifetime of happiness. See you on your special day!”', wishName: 'Nadia · Sample wish', event: 'Wedding reception', date: 'Saturday, 12 June 2027', time: '4 – 8 PM · Jakarta time', copied: 'With a warm welcome, for', link: 'Personal link',
     collectionEye: 'THE MOMENTO COLLECTION', collectionTitle: ['Different stories.', 'Beautiful ways to tell them.'], collectionIntro: 'Try your names and date in a standard demo. See prices before you sign up.', all: 'All', classic: 'Classic', floral: 'Floral', editorial: 'Editorial', traditional: 'Traditional', exclusive: 'Exclusive Custom', collectionLink: 'Explore all designs', preview: 'View demo', choose: 'Choose design', customIntro: 'A custom invitation created personally with the Momento team.', customDescription: 'Forest green, floating wedding rings, and a spiral photo gallery for your story.', customPrice: 'Custom pricing through a WhatsApp consultation.', customPreview: 'View Preview', consultPrice: 'Discuss Pricing',
     hubEye: 'FROM THE INVITATION TO THE BIG DAY', hubTitle: ['One place.', 'Every moment connected.'], hubText: 'Create your invitation, follow your RSVPs, then welcome everyone with a digital guestbook. A beautiful story, thoughtfully organized.', hubFeatures: [['users', 'Your guest list', 'Names and personal links, neatly together.'], ['message', 'RSVPs & wishes', 'Keep up with replies to your invitation.'], ['qr', 'A warm, easy welcome', 'Staff scan a QR code or check in manually.'], ['chart', 'Attendance at a glance', 'See who has arrived at your event.']], hubDemo: 'Try the guestbook demo', hubNote: 'Start with a Digital Invitation. If your portal offers an upgrade, add Guestbook by paying the difference.', guestbook: 'Guestbook', search: 'Search sample guests', present: 'Checked in', waiting: 'Not here yet', noGuests: 'No matching names.', guestList: 'Sample guest list',
-    briefTitle: 'It starts with your story.', briefIntro: 'Save your first ideas or start a conversation with the Momento team.', name: 'Your names', eventDate: 'Event date', concept: 'Tell us about your idea', placeholder: 'Think blue tones, your favorite photos, a garden celebration…', save: 'Download your plan', whatsapp: 'Open WhatsApp', email: 'Open email', briefNote: 'Your plan downloads to your device. Nothing is sent automatically.', success: 'Your plan has been downloaded.', skip: 'Skip to content',
+    briefTitle: 'It starts with your story.', briefIntro: 'Download your plan. To contact the team, choose Get help on the homepage.', name: 'Your names', eventDate: 'Event date', concept: 'Tell us about your idea', placeholder: 'Think blue tones, your favorite photos, a garden celebration…', save: 'Download your plan', whatsapp: 'Open WhatsApp', email: 'Open email', briefNote: 'Your plan downloads to your device. Nothing is sent automatically.', success: 'Your plan has been downloaded.', skip: 'Skip to content',
   },
 };
 
@@ -58,8 +59,8 @@ function Header({ locale, setLocale, t }) {
   return <header ref={header} className="bl-nav-shell bl-container"><a href="#top" className="bl-brand" aria-label="Momento"><Brand /></a><nav id="bl-navigation" aria-label={locale === 'id' ? 'Navigasi utama' : 'Main navigation'} className={`bl-nav ${open ? 'is-open' : ''}`} onClick={() => setOpen(false)}>{['#web-invitation', '#designs', '#how-it-works', app('/paket')].map((href, i) => <a key={href} href={href}>{t.nav[i]}</a>)}<a className="bl-mobile-login" href={app('/akses')}>{t.login}</a></nav><div className="bl-nav-actions"><button className="bl-language" type="button" aria-label={locale === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'} onClick={() => setLocale(locale === 'id' ? 'en' : 'id')}><Icon name="globe" size={15} />{locale.toUpperCase()}</button><a className="bl-nav-login" href={app('/akses')}>{t.login}<Icon name="arrow" size={16} /></a><button type="button" ref={trigger} className="bl-menu" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="bl-navigation" onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button></div></header>;
 }
 
-function PlanLink({ t }) {
-  const [price, setPrice] = useState(null);
+function useStorefrontCatalog() {
+  const [catalog, setCatalog] = useState(null);
   useEffect(() => {
     if (new URL(APP_URL, window.location.origin).origin !== window.location.origin) return;
     const controller = new AbortController();
@@ -68,20 +69,26 @@ function PlanLink({ t }) {
       referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' },
     })
       .then(response => response.ok ? response.json() : null)
-      .then(catalog => { if (!controller.signal.aborted) setPrice(startingPrice(catalog)); })
+      .then(catalog => { if (!controller.signal.aborted) setCatalog(catalog); })
       .catch(() => { /* The pricing page remains accessible when offline. */ });
     return () => controller.abort();
   }, []);
+  return catalog;
+}
+
+function PlanLink({ t, catalog, locale }) {
+  const price = startingPrice(catalog);
   return <div className="bl-hero-note">
     <a className="bl-price-link" href={app('/paket')}>
-      {price ? [t.from, price].join(' ') : t.plans}
+      {price ? [t.from, price, locale === 'id' ? '/ acara' : '/ event'].join(' ') : t.plans}
       <Icon name="arrow" size={15} />
     </a>
+    <a className="bl-guide-link" href="#pendampingan">{locale === 'id' ? 'Minta bantuan' : 'Get help'} ↗</a>
   </div>;
 }
 
-function Hero({ t, locale, setLocale }) {
-  return <section className="bl-hero" id="top"><div className="bl-hero-orb bl-hero-orb--one" /><div className="bl-hero-orb bl-hero-orb--two" /><Header t={t} locale={locale} setLocale={setLocale} /><div className="bl-container bl-hero-grid"><div className="bl-hero-copy"><span className="bl-hero-eyebrow"><Icon name="spark" size={15} />{t.eyebrow}</span><h1>{t.hero[0]}<br />{t.hero[1]}<br /><em>{t.hero[2]}</em></h1><p>{t.intro}</p><div className="bl-hero-actions"><a className="bl-button bl-button--white" href={app('/koleksi')}>{t.start}<Icon name="arrow" size={18} /></a><a className="bl-demo-link" href={app('/demo/eloise')}><span><Icon name="play" size={15} /></span>{t.demo}</a></div><PlanLink t={t} /></div>
+function Hero({ t, locale, setLocale, catalog }) {
+  return <section className="bl-hero" id="top"><div className="bl-hero-orb bl-hero-orb--one" /><div className="bl-hero-orb bl-hero-orb--two" /><Header t={t} locale={locale} setLocale={setLocale} /><div className="bl-container bl-hero-grid"><div className="bl-hero-copy"><span className="bl-hero-eyebrow"><Icon name="spark" size={15} />{t.eyebrow}</span><h1>{t.hero[0]}<br />{t.hero[1]}<br /><em>{t.hero[2]}</em></h1><p>{t.intro}</p><div className="bl-hero-actions"><a className="bl-button bl-button--white" href={app('/koleksi')}>{t.start}<Icon name="arrow" size={18} /></a><a className="bl-demo-link" href={app('/demo/eloise')}><span><Icon name="play" size={15} /></span>{t.demo}</a></div><PlanLink t={t} catalog={catalog} locale={locale} /></div>
     <div className="bl-hero-art"><div className="bl-arch" /><div className="bl-orbit" /><div className="bl-invitation-sheet" aria-hidden="true"><span>WITH LOVE</span><div>A <i>&</i> K</div><p>Arga & Kirana</p><small>12 · 06 · 2027</small><img src={asset('atelier-couple-2.webp')} alt="" /><span>THE BEGINNING OF FOREVER</span></div><a className="bl-phone" href={app('/demo/eloise')} aria-label={`${t.demo} Eloise`}><div className="bl-phone-speaker" /><img src={asset('atelier-couple-1.webp')} alt={locale === 'id' ? 'Contoh foto pernikahan dalam undangan Momento' : 'A wedding photo in a sample Momento invitation'} fetchPriority="high" width="1400" height="934" /><div className="bl-phone-shade" /><div className="bl-phone-heading"><span>THE WEDDING OF</span><strong>Arga <i>&</i><br />Kirana</strong><small>12 JUNE 2027</small></div><div className="bl-phone-bottom"><small>{t.recipient}</small><b>{t.guest}</b><span>{t.invite}<Icon name="arrow" size={14} /></span></div></a><div className="bl-float bl-rsvp"><span className="bl-float-icon"><Icon name="check" /></span><div><small>{t.sample} · RSVP</small><strong>{t.rsvp}</strong><span>{t.attending}</span></div><i aria-hidden="true" /></div><div className="bl-float bl-personal"><div className="bl-avatar-stack"><img src={asset('atelier-couple-3.webp')} alt="" /><img src={asset('atelier-couple-4.webp')} alt="" /><span><Icon name="heart" size={16} /></span></div><span>{t.personal}</span></div><span className="bl-art-star bl-art-star--one">✧</span><span className="bl-art-star bl-art-star--two">✦</span></div>
     </div><div className="bl-hero-bottom"><span>MOMENTO INVITATION STUDIO</span><a href="#introduction" aria-label={locale === 'id' ? 'Jelajahi Momento' : 'Explore Momento'}>↓</a><span>MADE PERSONAL. REMEMBERED ALWAYS.</span></div></section>;
 }
@@ -187,6 +194,7 @@ function BriefDialog({ dialogRef, t, onClose }) {
 
 export default function BlueLandingPage() {
   const [locale, setLocale] = useState('id');
+  const catalog = useStorefrontCatalog();
   const dialogRef = useRef(null);
   const dialogTrigger = useRef(null);
   const t = COPY[locale];
@@ -196,5 +204,8 @@ export default function BlueLandingPage() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', SEO[locale].description);
   }, [locale]);
   function openBrief(e) { dialogTrigger.current = e.currentTarget; dialogRef.current?.showModal(); }
-  return <div className="bl-page"><a className="bl-skip" href="#introduction">{t.skip}</a><main><Hero t={t} locale={locale} setLocale={setLocale} /><Introduction t={t} locale={locale} /><Features t={t} /><Workflow locale={locale} /><Collection t={t} /><Guestbook t={t} /><Faq locale={locale} /><Closing locale={locale} onBrief={openBrief} /></main><BriefDialog dialogRef={dialogRef} t={t} onClose={() => dialogTrigger.current?.focus()} /></div>;
+  return <div className="bl-page"><a className="bl-skip" href="#designs">{t.skip}</a><main><Hero t={t} locale={locale} setLocale={setLocale} catalog={catalog} />
+    <Collection t={t} />
+    <GuidedInvitation locale={locale} catalog={catalog} />
+    <Workflow locale={locale} /><Introduction t={t} locale={locale} /><Features t={t} /><Guestbook t={t} /><Faq locale={locale} /><Closing locale={locale} onBrief={openBrief} /></main><BriefDialog dialogRef={dialogRef} t={t} onClose={() => dialogTrigger.current?.focus()} /></div>;
 }

@@ -29,7 +29,7 @@ const COPY = {
         closingTitle: <>Hari bahagia kalian,<br />dimulai dari <em>satu undangan.</em></>,
         closingDescription: 'Buat kesan pertama yang indah. Sisanya, biarkan cerita kalian berbicara.',
         closingPrimary: 'Pilih desain undangan',
-        closingSecondary: 'Rencanakan bersama',
+        closingSecondary: 'Unduh rencana',
         closingCaptions: ['Janji selamanya', 'Satu ikatan', 'Senja berdua', 'Perjalanan kita', 'Detail cinta', 'Tempat istimewa'],
         footerDescription: 'Undangan yang membawa cerita. Buku tamu yang menyambut orang-orang tersayang.',
         footerNav: 'Jelajahi',
@@ -198,6 +198,8 @@ export function Closing({ locale = 'id', onBrief }) {
                             <h3>{text.footerGuide}</h3>
                             <a href="#how-it-works">{text.footerWorkflow}</a>
                             <a href="#faq">{text.footerFaq}</a>
+                            <a href="#pendampingan">{locale === 'id' ? 'Pendampingan' : 'Guided setup'}</a>
+                            <a href="#mitra">{locale === 'id' ? 'Kerja sama WO' : 'Partner with us'}</a>
                             <a href="#contact">{text.footerContact}</a>
                         </nav>
                     </div>
