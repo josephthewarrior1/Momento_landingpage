@@ -1,0 +1,33 @@
+.gi-section { background: #f2f6ff; padding: clamp(40px, 6.2vw, 88px) 0; }
+.gi-wrap { display: grid; grid-template-columns: 1.05fr 1fr; column-gap: clamp(32px, 7vw, 108px); align-items: center; row-gap: 26px; max-width: 1060px; scroll-margin-top: 24px; }
+.gi-switch { grid-column: 1 / -1; display: flex; gap: 22px; border-bottom: 1px solid #ccd9f2; }
+.gi-switch a { display: flex; align-items: center; padding: 10px 2px 14px; min-height: 46px; border-bottom: 3px solid transparent; color: #4b5c7c; font-size: 14px; font-weight: 600; }
+.gi-switch a[aria-current] { border-color: #245bff; color: #1646c7; font-weight: 750; }
+.gi-copy, .gi-fields { min-width: 0; }
+.gi-copy .bl-heading { text-align: left; font-size: clamp(32px, 3.5vw, 48px); line-height: 1.12; margin: 15px 0; text-wrap: balance; }
+.gi-copy p,.gi-done { font-size: 15px; line-height: 1.75; color: #435678; }
+.gi-actions { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 12px; }
+.gi-actions a,.gi-price,.gi-done a { display: inline-flex; gap: 5px; flex-wrap: wrap; min-height: 44px; align-items: center; font-size: 14px; font-weight: 650; color: #174bcb; text-underline-offset: 4px; }
+.gi-price { font-weight: 500; margin-top: 12px; color: #132651; }
+.gi-actions a:hover,.gi-price:hover,.gi-done a:hover { text-decoration: underline; }
+.gi-form,.gi-done { background: white; border: 1px solid #d9e4fb; border-radius: 22px; padding: clamp(20px,2.5vw,32px); display: grid; gap: 16px; }
+.gi-form label { display: grid; gap: 7px; font-size: 14px; font-weight: 700; color: #112652; }
+.gi-form input,.gi-form textarea { width: 100%; min-width: 0; border: 1px solid #bdcce6; border-radius: 10px; background: #fcfdff; color: #132651; padding: 11px 13px; font-size: 16px; font-weight: 400; line-height: 1.5; resize: vertical; }
+.gi-form input::placeholder,.gi-form textarea::placeholder { color: #627293; }
+.gi-form small { font-size: 12px; line-height: 1.6; color: #51617e; }
+.gi-form [role=alert] { color: #972238; font-size: 13px; line-height: 1.5; }
+.gi-form button { background: #1f52ec; min-height: 50px; border: none; border-radius: 28px; font-size: 14px; color: #fff; font-weight: 700; padding: 12px 17px; }
+.gi-form button:hover { background: #183fae; }
+.gi-form button:disabled { opacity: .65; cursor: wait; }
+.gi-form button span { margin-left: 8px; }
+.bl-hero .bl-hero-note { display: flex; flex-wrap: wrap; gap: 0 20px; align-items: center; font-size: 13px; }
+.bl-hero .bl-price-link { font-weight: 700; color: white; }
+.bl-guide-link { display: inline-flex; align-items: center; min-height: 44px; color: #e6efff; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) {
+  .gi-wrap { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .gi-switch { gap: 16px; }
+  .gi-switch a { font-size: 13px; }
+  .gi-actions { gap: 4px 16px; margin-top: 0; }
+  .gi-actions a { font-size: 13px; }
+  .bl-hero .bl-hero-note { justify-content: center; font-size: 12px; gap: 0 14px; }
+}
