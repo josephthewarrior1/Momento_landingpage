@@ -1,6 +1,6 @@
 # Momento — Invitation Studio
 
-Landing page Momento dengan palet navy–cobalt, navbar melayang, mockup undangan, fitur interaktif, dan koleksi desain asli. React 19 + Vite; aplikasi dashboard tetap berada di repository DashboardWedding yang terpisah.
+Halaman depan Momento dengan sampul asli, demo tamu, pencarian koleksi, dan harga paket aktif. React 19 + Vite; aplikasi dashboard tetap berada di repository DashboardWedding yang terpisah.
 
 ## Development
 
@@ -26,22 +26,18 @@ Atur `VITE_MOMENTO_APP_URL` di `.env.local` ke origin aplikasi. Default developm
 
 Nomor WhatsApp/email bisnis opsional tetap memakai `VITE_MOMENTO_WHATSAPP` dan `VITE_MOMENTO_CONTACT_EMAIL`. Form rencana selalu bisa diunduh sebagai `.txt`. Tombol kontak muncul jika konfigurasi tersedia dan membuka aplikasi terkait; data tidak dikirim otomatis.
 
-## Halaman baru
+## Alur pengunjung
 
-- Hero biru dengan mockup undangan, kartu RSVP ilustratif, dan CTA menuju aplikasi.
-- Pengenalan studio dan lima fitur dengan preview warna yang bisa diganti.
-- Tiga langkah membuat dan membagikan undangan.
-- Enam desain pilihan: Royal Blue, Atelier, Sekar Arum, Paradise, Alma, Silver Tides. Filter mengikuti kategori katalog aplikasi; Semua menampilkan seluruh pilihan.
-- Contoh buku tamu dengan pencarian nama, keadaan kosong, dan tautan demo check-in.
-- FAQ, form rencana, footer, ID/EN, menu mobile, keyboard focus, dan reduced motion.
-
-Harga mengikuti halaman aplikasi, bukan angka statis di landing. QR, petugas, dan rekap kehadiran dijelaskan sebagai fitur paket Undangan + Buku Tamu. Nama, RSVP, ucapan, dan jumlah tamu dalam mockup merupakan data ilustrasi, bukan statistik penggunaan atau testimoni pelanggan.
+- Sampul utama dan panah menampilkan contoh desain reguler. Tombol utama menuju `/demo/:templateId?open=1` untuk melihat isi langsung. Ketuk sampul atau “Lihat demo” untuk mencoba pembuka asli.
+- Form pencarian menuju `/koleksi?q=…`. Tombol “Pakai desain” membuka `/paket?template=:templateId`. Pilihan paket di beranda menuju `/koleksi?package=:packageId`.
+- Harga diambil dari katalog produksi saat halaman aktif. Saat harga belum terverifikasi, tautan ke paket tetap tersedia. Forever menggunakan konsultasi khusus.
+- Pendampingan pasangan, kerja sama WO, contoh buku tamu, FAQ, bahasa ID/EN dan unduhan brief tetap tersedia. Nama dan RSVP pada contoh adalah ilustrasi.
 
 ## Struktur
 
-`src/main.jsx` membuka `BlueLandingPage.jsx`. Komponen utama dan CSS berada di `BlueLandingPage.jsx` dan `blue-landing.css`; alur, FAQ, CTA penutup, dan footer berada di `BlueLandingSections.jsx` dan `blue-landing-sections.css`. `config.js`, `Brand.jsx`, logo, dan font memakai sumber yang sudah ada. Implementasi editorial sebelumnya tetap tersimpan di `App.jsx`, `HeroShowcase.jsx`, dan `LowerSections.jsx`.
+`src/main.jsx` dan `src/entry-server.jsx` memakai `BlueLandingPage.jsx`. Gaya beranda ada di `storefront.css` dan `blue-landing.css`. Alur, FAQ, CTA penutup, dan footer ada di `BlueLandingSections.jsx` dan `blue-landing-sections.css`. Aset sampul lokal ada di `public/assets/landing/`. Kredit foto ada di `ATELIER_ASSETS.md`.
 
-`public/assets/landing/` berisi enam screenshot sampul template asli dari aplikasi dan empat foto contoh Atelier. Kredit foto terdapat di `ATELIER_ASSETS.md`. Pratinjau koleksi memakai tangkapan cover opening utuh berukuran 390 x 780 (`*-opening.png`), termasuk tombol pembuka, dengan label kategori di bawah gambar agar tidak menutupi desain. Logo resmi dan font lokal beserta lisensinya tetap berada di `public/branding/` dan `public/assets/`.
+Jalankan `node --test tests/*.test.mjs` dan `npm run build`. Periksa agar ID demo di beranda tetap aktif di katalog DashboardWedding, termasuk bila ada desain yang dihentikan.
 
 ## SEO produksi
 

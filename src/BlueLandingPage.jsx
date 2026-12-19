@@ -4,34 +4,34 @@ import { getCustomTemplates } from './customTemplates.js';
 import { Brand } from './Brand.jsx';
 import { Workflow, Faq, Closing } from './BlueLandingSections.jsx';
 import { SEO } from './seo.js';
-import { startingPrice } from './publicFunnel.js';
+import { rememberPublicPrices, startingPrice } from './publicFunnel.js';
 import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
+import { priceFor } from './inquiry.js';
+import './storefront.css';
 
 const asset = name => `/assets/landing/${name}`;
 const app = path => `${APP_URL}${path}`;
 const COPY = {
   id: {
-    nav: ['Fitur', 'Desain', 'Cara kerja', 'Paket & harga'], start: 'Pilih desain', login: 'Masuk', from: 'Paket mulai', plans: 'Lihat paket & harga', more: 'Temukan gaya kalian', menu: 'Buka navigasi', close: 'Tutup',
-    eyebrow: 'UNTUK CERITA YANG LAYAK DIRAYAKAN', hero: ['Cerita kalian.', 'Undangan yang', 'berkesan.'], intro: 'Lihat nama dan tanggal pernikahan kalian di undangan sebelum bayar. Bagikan link personal dan pantau RSVP di satu tempat.', demo: 'Coba nama kalian',
-    sample: 'Contoh tampilan', rsvp: 'Konfirmasi diterima', attending: 'Nadia & keluarga · Akan hadir', personal: 'Personal untuk setiap tamu', recipient: 'Kepada yang tersayang,', guest: 'Nadia & keluarga', invite: 'Buka undangan',
+    nav: ['Koleksi desain', 'Cara pesan', 'Paket & harga', 'Bantuan'], login: 'Masuk', from: 'Paket mulai', plans: 'Lihat paket & harga', more: 'Lihat gaya lainnya', menu: 'Buka navigasi', close: 'Tutup',
+    sample: 'Contoh tampilan', guest: 'Nadia & keluarga',
     introEye: 'SATU UNDANGAN, BANYAK KENANGAN', introTitle: ['Indah saat dibuka.', 'Mudah saat disiapkan.'], introText: 'Sebuah ruang kecil untuk cerita besar kalian. Dari pilihan desain hingga konfirmasi tamu, setiap detail punya tempatnya.', editor: 'Ruang cerita kalian', saved: 'Draft tersimpan', photos: 'Foto & cerita', details: 'Detail acara', music: 'Musik pilihan', checks: ['Desain yang bisa dipersonalkan', 'Nyaman dibuka di ponsel', 'Siap dibagikan lewat tautan'], facts: [['Desain', 'Sesuai karakter kalian'], ['Personal', 'Sapaan untuk tiap tamu'], ['RSVP', 'Konfirmasi dalam satu tempat'], ['QR check-in', 'Tersedia di paket Buku Tamu']],
     featuresEye: 'DIRANCANG UNTUK HARI ISTIMEWA', featuresTitle: ['Detail kecil.', 'Kesan yang besar.'], featuresIntro: 'Semua yang kalian perlukan untuk mengundang, bercerita, dan menyambut.',
     features: [['palette', 'Desain yang terasa seperti kalian', 'Pilih gaya, isi nama, dan tambahkan foto. Jadikan setiap halaman bagian dari cerita kalian.'], ['heart', 'Lebih dari sekadar “akan hadir”', 'Kumpulkan konfirmasi dan doa baik dari orang-orang terdekat melalui undangan.'], ['image', 'Cerita, foto & lagu kalian', 'Simpan momen favorit dalam galeri dengan musik yang berarti.'], ['pin', 'Waktu dan tempat yang jelas', 'Bantu tamu menemukan jadwal dan lokasi perayaan dengan mudah.'], ['mail', 'Sapaan yang lebih personal', 'Bagikan tautan undangan dengan nama untuk setiap tamu.']],
     palette: 'Pilihan nuansa', wish: '“Bahagia selalu untuk kalian berdua. Sampai bertemu di hari istimewa!”', wishName: 'Nadia · Contoh ucapan', event: 'Resepsi pernikahan', date: 'Sabtu, 12 Juni 2027', time: '16.00 – 20.00 WIB', copied: 'Dengan hangat, untuk', link: 'Tautan personal',
-    collectionEye: 'THE MOMENTO COLLECTION', collectionTitle: ['Beda cerita.', 'Beda cara merayakannya.'], collectionIntro: 'Buka demo lalu pilih “Coba nama”. Kalian bisa membandingkan desain tanpa daftar atau bayar.', all: 'Semua', classic: 'Klasik', floral: 'Floral', editorial: 'Editorial', traditional: 'Adat', exclusive: 'Exclusive Custom', collectionLink: 'Lihat semua desain', preview: 'Lihat demo', choose: 'Pilih desain', customIntro: 'Undangan custom yang dikerjakan khusus bersama tim Momento.', customDescription: 'Nuansa forest green, cincin melayang, dan galeri foto spiral untuk cerita kalian.', customPrice: 'Harga custom melalui konsultasi WhatsApp.', customPreview: 'Lihat Preview', consultPrice: 'Konsultasi Harga',
+    all: 'Semua', classic: 'Klasik', floral: 'Floral', editorial: 'Editorial', traditional: 'Adat', exclusive: 'Exclusive Custom', collectionLink: 'Lihat semua desain', preview: 'Lihat demo', choose: 'Pakai desain', customDescription: 'Nuansa forest green, cincin melayang, dan galeri foto spiral untuk cerita kalian.', customPrice: 'Harga custom melalui konsultasi WhatsApp.', customPreview: 'Lihat Preview', consultPrice: 'Konsultasi Harga',
     hubEye: 'DARI UNDANGAN SAMPAI HARI H', hubTitle: ['Satu tempat.', 'Setiap momen terhubung.'], hubText: 'Siapkan undangan, pantau RSVP, lalu sambut tamu lewat buku tamu digital. Cerita yang indah, persiapan yang tertata.', hubFeatures: [['users', 'Daftar tamu', 'Nama dan tautan personal, tersimpan rapi.'], ['message', 'RSVP & ucapan', 'Lihat jawaban dari undangan kalian.'], ['qr', 'Sambutan tanpa repot', 'Petugas memindai QR atau check-in manual.'], ['chart', 'Rekap kehadiran', 'Pantau siapa yang sudah tiba di acara.']], hubDemo: 'Coba demo buku tamu', hubNote: 'Mulai dari Undangan Digital dulu. Jika opsi upgrade tersedia di portal, kalian bisa menambahkan Buku Tamu dengan membayar selisih harga.', guestbook: 'Buku tamu', search: 'Cari contoh nama tamu', present: 'Sudah hadir', waiting: 'Belum hadir', noGuests: 'Nama tidak ditemukan.', guestList: 'Daftar tamu contoh',
     briefTitle: 'Mulai dari cerita kalian.', briefIntro: 'Unduh rencana kalian. Untuk menghubungi tim, pilih Minta bantuan di halaman utama.', name: 'Nama kalian', eventDate: 'Tanggal acara', concept: 'Ceritakan konsepnya', placeholder: 'Misalnya: nuansa biru, foto prewedding, perayaan di taman…', save: 'Unduh rencana', whatsapp: 'Buka WhatsApp', email: 'Buka email', briefNote: 'Rencana diunduh ke perangkatmu. Tidak ada data yang dikirim otomatis.', success: 'Rencana berhasil diunduh.', skip: 'Langsung ke konten',
   },
   en: {
-    nav: ['Features', 'Designs', 'How it works', 'Plans & pricing'], start: 'Browse designs', login: 'Sign in', from: 'Plans from', plans: 'Compare plans & pricing', more: 'Find your style', menu: 'Open navigation', close: 'Close',
-    eyebrow: 'FOR STORIES WORTH CELEBRATING', hero: ['Your story.', 'An invitation', 'to remember.'], intro: 'Try a wedding invitation with your names. When you’re ready, send each guest a personal link and keep track of RSVPs.', demo: 'Try your names',
-    sample: 'Sample preview', rsvp: 'RSVP received', attending: 'Nadia & family · Attending', personal: 'A personal welcome for every guest', recipient: 'With love, for', guest: 'Nadia & family', invite: 'Open invitation',
+    nav: ['Designs', 'How to order', 'Plans & pricing', 'Get help'], login: 'Sign in', from: 'Plans from', plans: 'Compare plans & pricing', more: 'Find your style', menu: 'Open navigation', close: 'Close',
+    sample: 'Sample preview', guest: 'Nadia & family',
     introEye: 'ONE INVITATION, SO MANY MEMORIES', introTitle: ['A joy to open.', 'A breeze to create.'], introText: 'A little space for your biggest story. From choosing a design to receiving RSVPs, every detail has its place.', editor: 'Your story studio', saved: 'Draft saved', photos: 'Photos & story', details: 'Event details', music: 'Your music', checks: ['Make the design your own', 'Made for mobile moments', 'Ready to share with a link'], facts: [['Designs', 'Made to feel like you'], ['Personal', 'A welcome for every guest'], ['RSVP', 'Replies in one place'], ['QR check-in', 'Available with Guestbook']],
     featuresEye: 'MADE FOR YOUR SPECIAL DAY', featuresTitle: ['Little details.', 'Lasting impressions.'], featuresIntro: 'Everything you need to invite, share your story, and welcome your guests.',
     features: [['palette', 'A design that feels like you', 'Choose a style, add your names and favorite photos. Make every page part of your story.'], ['heart', 'More than an “I’ll be there”', 'Collect RSVPs and warm wishes from your favorite people through your invitation.'], ['image', 'Your photos, story & song', 'Keep your favorite moments in a gallery, with music that means something.'], ['pin', 'The right time and place', 'Help guests find the schedule and location of your celebration with ease.'], ['mail', 'A more personal hello', 'Share an invitation link with each guest’s name.']],
     palette: 'Choose a mood', wish: '“Wishing you both a lifetime of happiness. See you on your special day!”', wishName: 'Nadia · Sample wish', event: 'Wedding reception', date: 'Saturday, 12 June 2027', time: '4 – 8 PM · Jakarta time', copied: 'With a warm welcome, for', link: 'Personal link',
-    collectionEye: 'THE MOMENTO COLLECTION', collectionTitle: ['Different stories.', 'Beautiful ways to tell them.'], collectionIntro: 'Try your names and date in a standard demo. See prices before you sign up.', all: 'All', classic: 'Classic', floral: 'Floral', editorial: 'Editorial', traditional: 'Traditional', exclusive: 'Exclusive Custom', collectionLink: 'Explore all designs', preview: 'View demo', choose: 'Choose design', customIntro: 'A custom invitation created personally with the Momento team.', customDescription: 'Forest green, floating wedding rings, and a spiral photo gallery for your story.', customPrice: 'Custom pricing through a WhatsApp consultation.', customPreview: 'View Preview', consultPrice: 'Discuss Pricing',
+    all: 'All', classic: 'Classic', floral: 'Floral', editorial: 'Editorial', traditional: 'Traditional', exclusive: 'Exclusive Custom', collectionLink: 'Explore all designs', preview: 'View demo', choose: 'Use design', customDescription: 'Forest green, floating wedding rings, and a spiral photo gallery for your story.', customPrice: 'Custom pricing through a WhatsApp consultation.', customPreview: 'View Preview', consultPrice: 'Discuss Pricing',
     hubEye: 'FROM THE INVITATION TO THE BIG DAY', hubTitle: ['One place.', 'Every moment connected.'], hubText: 'Create your invitation, follow your RSVPs, then welcome everyone with a digital guestbook. A beautiful story, thoughtfully organized.', hubFeatures: [['users', 'Your guest list', 'Names and personal links, neatly together.'], ['message', 'RSVPs & wishes', 'Keep up with replies to your invitation.'], ['qr', 'A warm, easy welcome', 'Staff scan a QR code or check in manually.'], ['chart', 'Attendance at a glance', 'See who has arrived at your event.']], hubDemo: 'Try the guestbook demo', hubNote: 'Start with a Digital Invitation. If your portal offers an upgrade, add Guestbook by paying the difference.', guestbook: 'Guestbook', search: 'Search sample guests', present: 'Checked in', waiting: 'Not here yet', noGuests: 'No matching names.', guestList: 'Sample guest list',
     briefTitle: 'It starts with your story.', briefIntro: 'Download your plan. To contact the team, choose Get help on the homepage.', name: 'Your names', eventDate: 'Event date', concept: 'Tell us about your idea', placeholder: 'Think blue tones, your favorite photos, a garden celebration…', save: 'Download your plan', whatsapp: 'Open WhatsApp', email: 'Open email', briefNote: 'Your plan downloads to your device. Nothing is sent automatically.', success: 'Your plan has been downloaded.', skip: 'Skip to content',
   },
@@ -56,7 +56,7 @@ function Header({ locale, setLocale, t }) {
     document.addEventListener('keydown', onKey); document.addEventListener('pointerdown', onPointer);
     return () => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer); };
   }, [open]);
-  return <header ref={header} className="bl-nav-shell bl-container"><a href="#top" className="bl-brand" aria-label="Momento"><Brand /></a><nav id="bl-navigation" aria-label={locale === 'id' ? 'Navigasi utama' : 'Main navigation'} className={`bl-nav ${open ? 'is-open' : ''}`} onClick={() => setOpen(false)}>{['#web-invitation', '#designs', '#how-it-works', app('/paket')].map((href, i) => <a key={href} href={href}>{t.nav[i]}</a>)}<a className="bl-mobile-login" href={app('/akses')}>{t.login}</a></nav><div className="bl-nav-actions"><button className="bl-language" type="button" aria-label={locale === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'} onClick={() => setLocale(locale === 'id' ? 'en' : 'id')}><Icon name="globe" size={15} />{locale.toUpperCase()}</button><a className="bl-nav-login" href={app('/akses')}>{t.login}<Icon name="arrow" size={16} /></a><button type="button" ref={trigger} className="bl-menu" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="bl-navigation" onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button></div></header>;
+  return <header ref={header} className="bl-nav-shell bl-container"><a href="#top" className="bl-brand" aria-label="Momento"><Brand /></a><nav id="bl-navigation" aria-label={locale === 'id' ? 'Navigasi utama' : 'Main navigation'} className={`bl-nav ${open ? 'is-open' : ''}`} onClick={() => setOpen(false)}>{['#designs', '#how-it-works', '#paket', '#pendampingan'].map((href, i) => <a key={href} href={href}>{t.nav[i]}</a>)}<a className="bl-mobile-login" href={app('/akses')}>{t.login}</a></nav><div className="bl-nav-actions"><button className="bl-language" type="button" aria-label={locale === 'id' ? 'Switch to English' : 'Ganti ke Bahasa Indonesia'} onClick={() => setLocale(locale === 'id' ? 'en' : 'id')}><Icon name="globe" size={15} />{locale.toUpperCase()}</button><a className="bl-nav-login" href={app('/akses')}>{t.login}<Icon name="arrow" size={16} /></a><button type="button" ref={trigger} className="bl-menu" aria-label={open ? t.close : t.menu} aria-expanded={open} aria-controls="bl-navigation" onClick={() => setOpen(!open)}><Icon name={open ? 'close' : 'menu'} /></button></div></header>;
 }
 
 function useStorefrontCatalog() {
@@ -69,28 +69,190 @@ function useStorefrontCatalog() {
       referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' },
     })
       .then(response => response.ok ? response.json() : null)
-      .then(catalog => { if (!controller.signal.aborted) setCatalog(catalog); })
-      .catch(() => { /* The pricing page remains accessible when offline. */ });
+      .then(catalog => {
+        if (controller.signal.aborted) return;
+        rememberPublicPrices(catalog);
+        setCatalog(catalog);
+      })
+      .catch(() => { if (!controller.signal.aborted) rememberPublicPrices(null); });
     return () => controller.abort();
   }, []);
   return catalog;
 }
 
-function PlanLink({ t, catalog, locale }) {
-  const price = startingPrice(catalog);
-  return <div className="bl-hero-note">
-    <a className="bl-price-link" href={app('/paket')}>
-      {price ? [t.from, price, locale === 'id' ? '/ acara' : '/ event'].join(' ') : t.plans}
-      <Icon name="arrow" size={15} />
-    </a>
-    <a className="bl-guide-link" href="#pendampingan">{locale === 'id' ? 'Minta bantuan' : 'Get help'} ↗</a>
-  </div>;
-}
+const DESIGNS = [
+  { id: 'heritage', name: 'Heritage Vows', category: 'classic' },
+  { id: 'jade-dragon', name: 'Jade Dragon', category: 'traditional', image: 'jade-dragon-opening.webp' },
+  { id: 'eloise', name: 'Eloise', category: 'classic', image: 'eloise-opening.webp' },
+  { id: 'sekar-arum', name: 'Sekar Arum', category: 'traditional' },
+  { id: 'paradise', name: 'Paradise', category: 'editorial' },
+  { id: 'alma', name: 'Alma', category: 'editorial' },
+  { id: 'puspa-jawa', name: 'Puspa Jawa', category: 'traditional', image: 'puspa-jawa-opening.webp' },
+];
+const cover = design => asset(design.image || design.id + '-opening.png');
+const demo = design => app('/demo/' + design.id);
 
 function Hero({ t, locale, setLocale, catalog }) {
-  return <section className="bl-hero" id="top"><div className="bl-hero-orb bl-hero-orb--one" /><div className="bl-hero-orb bl-hero-orb--two" /><Header t={t} locale={locale} setLocale={setLocale} /><div className="bl-container bl-hero-grid"><div className="bl-hero-copy"><span className="bl-hero-eyebrow"><Icon name="spark" size={15} />{t.eyebrow}</span><h1>{t.hero[0]}<br />{t.hero[1]}<br /><em>{t.hero[2]}</em></h1><p>{t.intro}</p><div className="bl-hero-actions"><a className="bl-button bl-button--white" href={app('/koleksi')}>{t.start}<Icon name="arrow" size={18} /></a><a className="bl-demo-link" href={app('/demo/eloise')}><span><Icon name="play" size={15} /></span>{t.demo}</a></div><PlanLink t={t} catalog={catalog} locale={locale} /></div>
-    <div className="bl-hero-art"><div className="bl-arch" /><div className="bl-orbit" /><div className="bl-invitation-sheet" aria-hidden="true"><span>WITH LOVE</span><div>A <i>&</i> K</div><p>Arga & Kirana</p><small>12 · 06 · 2027</small><img src={asset('atelier-couple-2.webp')} alt="" /><span>THE BEGINNING OF FOREVER</span></div><a className="bl-phone" href={app('/demo/eloise')} aria-label={`${t.demo} Eloise`}><div className="bl-phone-speaker" /><img src={asset('atelier-couple-1.webp')} alt={locale === 'id' ? 'Contoh foto pernikahan dalam undangan Momento' : 'A wedding photo in a sample Momento invitation'} fetchPriority="high" width="1400" height="934" /><div className="bl-phone-shade" /><div className="bl-phone-heading"><span>THE WEDDING OF</span><strong>Arga <i>&</i><br />Kirana</strong><small>12 JUNE 2027</small></div><div className="bl-phone-bottom"><small>{t.recipient}</small><b>{t.guest}</b><span>{t.invite}<Icon name="arrow" size={14} /></span></div></a><div className="bl-float bl-rsvp"><span className="bl-float-icon"><Icon name="check" /></span><div><small>{t.sample} · RSVP</small><strong>{t.rsvp}</strong><span>{t.attending}</span></div><i aria-hidden="true" /></div><div className="bl-float bl-personal"><div className="bl-avatar-stack"><img src={asset('atelier-couple-3.webp')} alt="" /><img src={asset('atelier-couple-4.webp')} alt="" /><span><Icon name="heart" size={16} /></span></div><span>{t.personal}</span></div><span className="bl-art-star bl-art-star--one">✧</span><span className="bl-art-star bl-art-star--two">✦</span></div>
-    </div><div className="bl-hero-bottom"><span>MOMENTO INVITATION STUDIO</span><a href="#introduction" aria-label={locale === 'id' ? 'Jelajahi Momento' : 'Explore Momento'}>↓</a><span>MADE PERSONAL. REMEMBERED ALWAYS.</span></div></section>;
+  const [index, setIndex] = useState(0);
+  const relative = offset => (index + offset + DESIGNS.length) % DESIGNS.length;
+  const active = DESIGNS[index];
+  const id = locale === 'id';
+  const example = id ? 'Lihat contoh undangan' : 'View sample invitation';
+  const price = startingPrice(catalog);
+  return <section className="studio" id="top">
+    <Header t={t} locale={locale} setLocale={setLocale} />
+    <div className="studio-layout bl-container">
+      <div className="studio-lead">
+        <span className="studio-caption">
+          <svg viewBox="0 0 40 24" width="35" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+            <circle cx="13" cy="12" r="10" /><circle cx="27" cy="12" r="10" />
+          </svg>
+          {id ? 'Undangan pernikahan' : 'Momento weddings'}
+        </span>
+        <h1>{id ? 'Undangan digital' : 'A wedding invitation'}<br />
+          <em>{id ? 'seindah kisah kalian.' : 'as unique as you.'}</em>
+        </h1>
+        <p>{id ? 'Coba nama kalian dan tanggal pernikahan tanpa daftar. Lihat undangannya dari sisi tamu.' : 'See what your guests will see. Try your names and date before signing up or paying.'}</p>
+      </div>
+      <div className="studio-examples" role="group" aria-label={example}>
+        <div className="studio-stack">
+          {[-1, 0, 1].map(offset => {
+            const design = DESIGNS[relative(offset)];
+            return <a key={design.id} className="studio-paper" data-position={offset}
+              href={demo(design)} aria-label={t.preview + ' ' + design.name}>
+              <img src={cover(design)} width="390" height="780" alt="" fetchPriority={offset === 0 ? 'high' : 'auto'} />
+            </a>;
+          })}
+        </div>
+        <div className="studio-controls">
+          <button type="button" onClick={() => setIndex(relative(-1))} aria-label={id ? 'Desain sebelumnya' : 'Previous design'}><Icon name="arrow" size={17} /></button>
+          <a href={demo(active)} aria-live="polite" aria-atomic="true">{active.name}<span> · {t[active.category]}</span></a>
+          <button type="button" onClick={() => setIndex(relative(1))} aria-label={id ? 'Desain berikutnya' : 'Next design'}><Icon name="arrow" size={17} /></button>
+        </div>
+      </div>
+      <div className="studio-links">
+        <div className="studio-actions">
+          <a className="studio-primary" href={demo(active) + '?open=1'} aria-label={example + ' ' + active.name}>
+            <Icon name="play" size={19} />{example}
+          </a>
+          <a href={app('/koleksi')}>{id ? 'Semua desain' : 'All designs'}<Icon name="arrow" size={16} /></a>
+        </div>
+        <div className="studio-details">
+          <a className="bl-price-link" href={app('/paket')}>
+            {price ? [t.from, price, id ? '/ acara' : '/ event'].join(' ') : t.plans}
+          </a>
+          <span aria-hidden="true">·</span>
+          <a href="#pendampingan">{id ? 'Minta bantuan' : 'Get help'}<Icon name="arrow" size={15} /></a>
+        </div>
+      </div>
+    </div>
+  </section>;
+}
+
+function Collection({ t, catalog, locale }) {
+  const [category, setCategory] = useState('all');
+  const id = locale === 'id';
+  const price = startingPrice(catalog);
+  const visible = category === 'all' ? DESIGNS : DESIGNS.filter(d => d.category === category);
+  const customTemplates = getCustomTemplates(category);
+  const categoryName = { traditional: 'Adat', classic: 'Klasik', editorial: 'Editorial' }[category];
+  const catalogLink = app('/koleksi' + (categoryName ? '?category=' + categoryName : ''));
+  return <section className="showroom bl-container" id="designs" aria-labelledby="showroom-title">
+    <div className="showroom-heading">
+      <div>
+        <h2 id="showroom-title">{id ? 'Contoh undangan' : 'Sample invitations'}</h2>
+        <p>{id ? 'Ketuk sampul untuk melihat demo. Pilih “Pakai desain” untuk melihat paketnya.' : 'Tap a cover to preview it. Choose “Use design” to see your plan options.'}</p>
+      </div>
+      <form className="showroom-search" action={app('/koleksi')} method="get" role="search">
+        <input type="search" name="q" maxLength={80}
+          aria-label={id ? 'Cari di seluruh koleksi' : 'Search all designs'}
+          placeholder={id ? 'Cari desain, misalnya Bali' : 'Search all designs, e.g. Bali'} />
+        <button type="submit" aria-label={id ? 'Cari desain' : 'Search'}><Icon name="search" size={19} /></button>
+      </form>
+    </div>
+    <div className="showroom-toolbar">
+      <div className="showroom-options" role="group" aria-label={id ? 'Saring contoh' : 'Filter samples'}>
+        {['all', 'traditional', 'classic', 'editorial', 'exclusive'].map(key =>
+          <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === 'exclusive' ? 'Custom' : t[key]}</button>)}
+      </div>
+      <a className="showroom-all" href={app('/koleksi')}>{t.collectionLink}<Icon name="arrow" size={17} /></a>
+    </div>
+    {!!visible.length && <div className="bl-designs" aria-live="polite">
+      {visible.map(design => <article className="bl-template" key={design.id} data-template={design.id}>
+        <a className="bl-template-cover" href={demo(design)} aria-label={t.preview + ' ' + design.name}>
+          <img src={cover(design)} alt={design.name + ' — ' + t[design.category]} loading="lazy" width="390" height="780" />
+        </a>
+        <div className="bl-template-info">
+          <div className="showroom-name"><h3>{design.name}</h3><span>{t[design.category]}</span></div>
+          <a className="showroom-price" href={app('/paket?template=' + design.id)}>
+            {price ? (id ? 'Mulai ' : 'From ') + price : t.plans}
+          </a>
+          <div className="bl-template-actions">
+            <a className="bl-template-preview" href={demo(design)} aria-label={t.preview + ' ' + design.name}>{t.preview}</a>
+            <a className="bl-template-choose" href={app('/paket?template=' + design.id)} aria-label={t.choose + ' ' + design.name}>{t.choose}</a>
+          </div>
+        </div>
+      </article>)}
+      <a className="bl-catalog-tile" href={catalogLink}>
+        <img src={asset('atelier-couple-3.webp')} alt="" loading="lazy" />
+        <strong>{t.more}</strong>
+        <span>{categoryName ? (id ? 'Semua ' : 'All ') + t[category] : t.collectionLink}<Icon name="arrow" size={16} /></span>
+      </a>
+    </div>}
+    {!!customTemplates.length && customTemplates.map(design =>
+      <article className="studio-custom" data-template={design.id} key={design.id}>
+        <a href={app(design.previewPath)} aria-label={t.customPreview + ' ' + design.name}>
+          <img src={asset(design.image)} alt={design.name} loading="lazy" width="390" height="780" />
+        </a>
+        <div>
+          <span>{t.exclusive}</span>
+          <h3>{design.name}</h3>
+          <p>{t.customDescription} {t.customPrice}</p>
+          <div>
+            <a href={app(design.previewPath)}>{t.customPreview}<Icon name="arrow" size={16} /></a>
+            <a href={design.consultationUrl} target="_blank" rel="noopener noreferrer">{t.consultPrice} ↗</a>
+          </div>
+        </div>
+      </article>)}
+    <nav className="showroom-more" aria-label={t.collectionLink}>
+      <a href={app('/koleksi?category=Floral')}>Floral</a>
+      <a href={app('/demo/ulos-batak')}>Ulos Batak</a>
+      <a href={app('/demo/bali-pawiwahan')}>Pawiwahan Bali</a>
+      <a href={app('/demo/minang')}>Pusako Minang</a>
+      <a href={app('/demo/dear-us')}>Dear Us</a>
+      <a href={app('/demo/love-on-repeat')}>Love on Repeat</a>
+    </nav>
+  </section>;
+}
+
+function Packages({ catalog, locale, t }) {
+  const id = locale === 'id';
+  const plans = [
+    ['digital', id ? 'Undangan Digital' : 'Digital Invitation',
+      id ? 'Desain reguler, foto, musik, tautan personal, RSVP dan ucapan.' : 'A standard design, photos, music, personal guest links, RSVPs and messages.'],
+    ['guestbook', id ? 'Undangan + Buku Tamu' : 'Invitation + Guestbook',
+      id ? 'Semua fitur undangan, ditambah check-in QR dan manual, akses petugas dan rekap kehadiran.' : 'All invitation features plus QR and manual check-in, staff access and attendance reports.'],
+  ];
+  return <section className="studio-pricing" id="paket" aria-labelledby="pricing-title">
+    <div className="bl-container">
+      <h2 id="pricing-title">{id ? 'Paket & harga' : 'Plans & pricing'}</h2>
+      <div className="studio-plans">
+        {plans.map(([key, name, summary]) => {
+          const price = priceFor(catalog, key);
+          if (Array.isArray(catalog?.packages) && !catalog.packages.some(plan => plan?.id === key && plan.active === true)) return null;
+          return <article key={key}>
+            <h3>{name}</h3>
+            {price && <p><strong>{price}</strong> {id ? '/ acara' : '/ event'}</p>}
+            <p>{summary}</p>
+            <a href={app(price ? '/koleksi?package=' + key : '/paket')}>
+              {price ? (id ? 'Pilih desain untuk paket ini' : 'See designs for this plan') : t.plans}<Icon name="arrow" size={16} /></a>
+          </article>;
+        })}
+      </div>
+      <a className="showroom-all" href={app('/paket')}>{id ? 'Bandingkan detail paket' : 'Compare all features'}<Icon name="arrow" size={16} /></a>
+      <p>{id ? 'Aktif 365 hari sejak aktivasi, termasuk waktu menyiapkan draf. Masuk atau daftar saat memesan.' : 'Active for 365 days from activation, including draft preparation. Sign in or register when ordering.'}</p>
+    </div>
+  </section>;
 }
 
 function Introduction({ t, locale }) {
@@ -107,67 +269,6 @@ function Features({ t }) {
       {index === 3 && <div className="bl-event-mini"><span className="bl-calendar"><small>JUN</small><b>12</b></span><div><strong>{t.event}</strong><span>{t.date}</span><small>{t.time}</small></div><span className="bl-event-location"><Icon name="pin" size={16} />The Garden</span></div>}
       {index === 4 && <div className="bl-letter-mini"><Icon name="mail" size={26} /><small>{t.copied}</small><strong>{t.guest}</strong><span><Icon name="check" size={13} />{t.link}</span></div>}
     </article>)}</div></div></section>;
-}
-
-const DESIGNS = [
-  { id: 'eloise', name: 'Eloise', category: 'classic', note: 'OLIVE ROMANCE', image: 'eloise-opening.webp' },
-  { id: 'puspa-jawa', name: 'Puspa Jawa', category: 'traditional', note: 'JAVANESE GARDEN', image: 'puspa-jawa-opening.webp' },
-  { id: 'jade-dragon', name: 'Jade Dragon', category: 'traditional', note: 'CHINESE HERITAGE', image: 'jade-dragon-opening.webp' },
-  { id: 'sekar-arum', name: 'Sekar Arum', category: 'traditional', note: 'A CELEBRATION OF ROOTS' },
-  { id: 'paradise', name: 'Paradise', category: 'editorial', note: 'COASTAL ROMANCE' },
-  { id: 'alma', name: 'Alma', category: 'editorial', note: 'CLASSIC PORTRAIT' },
-  { id: 'heritage', name: 'Heritage Vows', category: 'classic', note: 'A PORTRAIT OF FOREVER' },
-];
-
-function Collection({ t }) {
-  const [category, setCategory] = useState('all');
-  const visible = category === 'all' ? DESIGNS : DESIGNS.filter(d => d.category === category);
-  const customTemplates = getCustomTemplates(category);
-  return <section className="bl-section bl-collection" id="designs">
-    <div className="bl-container">
-      <div className="bl-section-heading"><span className="bl-eyebrow">{t.collectionEye}</span><h2 className="bl-heading">{t.collectionTitle[0]}<br />{t.collectionTitle[1]}</h2><p>{t.collectionIntro}</p></div>
-      <div className="bl-filters" role="group" aria-label={t.collectionLink}>{['all', 'classic', 'floral', 'editorial', 'traditional', 'exclusive'].filter(key => key === 'all' || key === 'exclusive' || DESIGNS.some(design => design.category === key)).map(key => <button key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>{t[key]}</button>)}</div>
-      {!!visible.length && <div className="bl-designs" aria-live="polite">
-        {visible.map(design => <article className="bl-template" key={design.id}>
-          <a className="bl-template-cover" href={app(`/demo/${design.id}`)} aria-label={`${t.preview} ${design.name}`}>
-            <img src={asset(design.image || `${design.id}-opening.png`)} alt={`${design.name} — ${t[design.category]}`} loading="lazy" width="390" height="780" />
-          </a>
-          <div className="bl-template-info">
-            <div className="bl-template-title"><div className="bl-template-metadata"><span className="bl-template-category">{t[design.category]}</span><span className="bl-template-note">{design.note}</span></div><h3>{design.name}</h3></div>
-            <div className="bl-template-actions">
-              <a className="bl-template-preview" href={app(`/demo/${design.id}`)} aria-label={`${t.preview} ${design.name}`}>{t.preview}</a>
-              <a className="bl-template-choose" href={app(`/paket?template=${design.id}`)} aria-label={`${t.choose} ${design.name}`}>{t.choose}</a>
-            </div>
-          </div>
-        </article>)}
-        {category === 'all' && <a className="bl-catalog-tile" href={app('/koleksi')}>
-          <img src={asset('atelier-couple-3.webp')} alt="" loading="lazy" />
-          <strong>{t.more}</strong>
-          <span>{t.collectionLink}<Icon name="arrow" size={16} /></span>
-        </a>}
-      </div>}
-      {!!customTemplates.length && <section className="bl-exclusive-collection" aria-labelledby="exclusive-collection-title">
-        <div className="bl-exclusive-heading"><h3 id="exclusive-collection-title">{t.exclusive}</h3><p>{t.customIntro}</p></div>
-        <div className="bl-designs">
-          {customTemplates.map(design => <article className="bl-template bl-template--exclusive" data-template={design.id} key={design.id}>
-            <a className="bl-template-cover" href={app(design.previewPath)} target="_blank" rel="noreferrer" aria-label={`${t.customPreview} ${design.name}`}>
-              <img src={asset(design.image)} alt={`${design.name} — ${t.exclusive}`} loading="lazy" width="390" height="780" />
-            </a>
-            <div className="bl-template-info">
-              <div className="bl-template-title"><div className="bl-template-metadata"><span className="bl-template-category">{t.exclusive}</span><span className="bl-template-note">{design.note}</span></div><h3>{design.name}</h3></div>
-              <p className="bl-exclusive-description">{t.customDescription}</p>
-              <p className="bl-exclusive-price">{t.customPrice}</p>
-              <div className="bl-template-actions">
-                <a className="bl-template-preview" href={app(design.previewPath)} target="_blank" rel="noreferrer" aria-label={`${t.customPreview} ${design.name}`}>{t.customPreview}</a>
-                <a className="bl-template-choose" href={design.consultationUrl} target="_blank" rel="noopener noreferrer" aria-label={`${t.consultPrice} ${design.name} via WhatsApp`}>{t.consultPrice}</a>
-              </div>
-            </div>
-          </article>)}
-        </div>
-      </section>}
-      {category !== 'all' && <a className="bl-button bl-button--outline bl-all-designs" href={app('/koleksi')}>{t.collectionLink}<Icon name="arrow" size={18} /></a>}
-    </div>
-  </section>;
 }
 
 const GUESTS = [{ name: 'Nadia & keluarga', present: true, initials: 'NA' }, { name: 'Aditya Putra', present: true, initials: 'AP' }, { name: 'Sarah & Daniel', present: false, initials: 'SD' }];
@@ -205,7 +306,9 @@ export default function BlueLandingPage() {
   }, [locale]);
   function openBrief(e) { dialogTrigger.current = e.currentTarget; dialogRef.current?.showModal(); }
   return <div className="bl-page"><a className="bl-skip" href="#designs">{t.skip}</a><main><Hero t={t} locale={locale} setLocale={setLocale} catalog={catalog} />
-    <Collection t={t} />
+    <Collection t={t} locale={locale} catalog={catalog} />
+    <Packages t={t} locale={locale} catalog={catalog} />
+    <Workflow locale={locale} />
     <GuidedInvitation locale={locale} catalog={catalog} />
-    <Workflow locale={locale} /><Introduction t={t} locale={locale} /><Features t={t} /><Guestbook t={t} /><Faq locale={locale} /><Closing locale={locale} onBrief={openBrief} /></main><BriefDialog dialogRef={dialogRef} t={t} onClose={() => dialogTrigger.current?.focus()} /></div>;
+    <Introduction t={t} locale={locale} /><Features t={t} /><Guestbook t={t} /><Faq locale={locale} /><Closing locale={locale} onBrief={openBrief} /></main><BriefDialog dialogRef={dialogRef} t={t} onClose={() => dialogTrigger.current?.focus()} /></div>;
 }
