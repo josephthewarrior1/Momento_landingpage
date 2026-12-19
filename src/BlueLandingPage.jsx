@@ -4,7 +4,7 @@ import { getCustomTemplates } from './customTemplates.js';
 import { Brand } from './Brand.jsx';
 import { Workflow, Faq, Closing } from './BlueLandingSections.jsx';
 import { SEO } from './seo.js';
-import { startingPrice } from './publicFunnel.js';
+import { rememberPublicPrices, startingPrice } from './publicFunnel.js';
 import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
 import { priceFor } from './inquiry.js';
@@ -69,8 +69,12 @@ function useStorefrontCatalog() {
       referrerPolicy: 'no-referrer', headers: { Accept: 'application/json' },
     })
       .then(response => response.ok ? response.json() : null)
-      .then(catalog => { if (!controller.signal.aborted) setCatalog(catalog); })
-      .catch(() => { /* The pricing page remains accessible when offline. */ });
+      .then(catalog => {
+        if (controller.signal.aborted) return;
+        rememberPublicPrices(catalog);
+        setCatalog(catalog);
+      })
+      .catch(() => { if (!controller.signal.aborted) rememberPublicPrices(null); });
     return () => controller.abort();
   }, []);
   return catalog;

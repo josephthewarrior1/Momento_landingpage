@@ -67,3 +67,25 @@ export function startingPrice(catalog) {
     style: 'currency', currency: 'IDR', maximumFractionDigits: 0,
   }).format(Math.min(...prices)) : null;
 }
+
+// A public invitation demo must work without a catalog or session request.
+// Share only recent public amounts with it in this tab. Checkout always reloads
+// the authoritative catalog. Keep the format aligned with DashboardWedding.
+export function rememberPublicPrices(catalog, client = window) {
+  const key = 'momento.public-prices.v1';
+  try {
+    const store = client.sessionStorage;
+    store.removeItem(key);
+    if (!startingPrice(catalog)) return;
+    const prices = {};
+    for (const plan of catalog.packages) {
+      if (['digital', 'guestbook'].includes(plan?.id) && plan.active === true &&
+          Number.isSafeInteger(plan.price) && plan.price >= 1000) {
+        prices[plan.id] = plan.price;
+      }
+    }
+    if (Object.keys(prices).length) {
+      store.setItem(key, JSON.stringify({ expires: Date.now() + 120000, prices }));
+    }
+  } catch { /* The demo also has a pricing link when storage is unavailable. */ }
+}
