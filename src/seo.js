@@ -1,7 +1,7 @@
 export const SEO = {
     id: {
         title: 'Momento — Undangan Pernikahan Digital & Buku Tamu',
-        description: 'Buat undangan pernikahan digital dengan desain personal, RSVP, galeri, musik, dan lokasi acara. Kelola tamu dengan buku tamu digital dan QR check-in Momento.',
+        description: 'Lihat contoh undangan pernikahan digital dan coba nama kalian tanpa daftar. Pilih desain adat, floral atau klasik, lalu bandingkan paket RSVP dan buku tamu QR.',
     },
     en: {
         title: 'Momento — Digital Wedding Invitations & Guestbook',

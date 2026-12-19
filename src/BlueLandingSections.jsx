@@ -5,10 +5,10 @@ import './blue-landing-sections.css';
 const COPY = {
     id: {
         workflowEyebrow: 'MUDAH DARI AWAL',
-        workflowTitle: <>Dari cerita kalian,<br />jadi undangan.</>,
-        workflowDescription: 'Tiga langkah kecil untuk menyambut hari yang besar.',
+        workflowTitle: <>Cara pesan undangan</>,
+        workflowDescription: 'Lihat contoh dan bandingkan harga sebelum membuat akun.',
         steps: [
-            ['Coba desain.', 'Masukkan nama dan tanggal kalian di demo, lalu bandingkan paket dan harganya.'],
+            ['Coba desain.', 'Buka demo, lalu pilih “Coba nama”. Kalau sudah cocok, ketuk “Pakai desain ini” dan pilih paket.'],
             ['Masuk dan bayar.', 'Masuk atau daftar dengan email dan kata sandi. Periksa detail pesanan sebelum membayar.'],
             ['Siapkan undangan.', 'Setelah pembayaran terkonfirmasi, buka portal pelanggan. Lengkapi isi, periksa pratinjau, lalu tayangkan dan bagikan.'],
         ],
@@ -21,14 +21,14 @@ const COPY = {
             ['Bisa pakai foto dan musik sendiri?', 'Bisa. Kalian dapat mengubah isi, mengunggah foto, mengatur galeri, dan memilih musik sesuai cerita kalian. Musik mulai diputar setelah tamu membuka undangan.'],
             ['Apa bedanya undangan dan buku tamu?', 'Paket Undangan Digital mencakup desain, link personal, RSVP, dan ucapan. Paket Undangan + Buku Tamu menambahkan QR, check-in manual, akses petugas, dan laporan kehadiran.'],
             ['Berapa harga paketnya?', 'Harga dan ketersediaan terbaru ada di halaman Paket & harga. Pilih paket sesuai kebutuhan dan periksa rinciannya sebelum membeli.'],
-            ['Bisa lihat contoh sebelum memilih?', 'Bisa. Buka koleksi, pilih Lihat demo pada desain reguler, lalu coba nama dan tanggal kalian tanpa perlu daftar. Saat memesan, periksa kembali detailnya.'],
+            ['Bisa lihat contoh sebelum memilih?', 'Bisa. Ketuk “Lihat contoh undangan” di beranda untuk langsung melihat isinya. Pilih “Sampul” untuk melihat pembuka, atau “Coba nama” untuk mengisi nama dan tanggal kalian tanpa daftar.'],
             ['Bisa menambahkan Buku Tamu nanti?', 'Cek pilihan upgrade di portal pelanggan. Jika tersedia untuk acara kalian, pembayaran Undangan Digital sebelumnya akan mengurangi biaya paket Undangan + Buku Tamu.'],
             ['Apa yang bisa diubah setelah tayang?', 'Hubungi admin jika nama pasangan, tanggal acara, atau desain perlu diubah. Isi lain bisa diedit sampai tujuh hari setelah acara terakhir selama masa tayang masih aktif.'],
         ],
         closingEyebrow: 'UNTUK HARI YANG AKAN SELALU DIINGAT',
         closingTitle: <>Hari bahagia kalian,<br />dimulai dari <em>satu undangan.</em></>,
         closingDescription: 'Buat kesan pertama yang indah. Sisanya, biarkan cerita kalian berbicara.',
-        closingPrimary: 'Pilih desain undangan',
+        closingPrimary: 'Lihat semua desain',
         closingSecondary: 'Unduh rencana',
         closingCaptions: ['Janji selamanya', 'Satu ikatan', 'Senja berdua', 'Perjalanan kita', 'Detail cinta', 'Tempat istimewa'],
         footerDescription: 'Undangan yang membawa cerita. Buku tamu yang menyambut orang-orang tersayang.',
@@ -45,8 +45,8 @@ const COPY = {
     },
     en: {
         workflowEyebrow: 'SIMPLE FROM THE START',
-        workflowTitle: <>From your story,<br />to your invitation.</>,
-        workflowDescription: 'Three little steps toward your biggest day.',
+        workflowTitle: <>How to order</>,
+        workflowDescription: 'Explore designs and pricing before you sign up.',
         steps: [
             ['Try a design.', 'Enter your names and date in a demo, then compare plans and prices.'],
             ['Sign in and pay.', 'Sign in or create an account with your email and password. Review your order before paying.'],
