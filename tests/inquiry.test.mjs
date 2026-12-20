@@ -62,7 +62,8 @@ test('home shows the collection, both direct entry points and a demo without inv
       assert.ok(page.includes('href="#' + id + '"'));
     }
     assert.ok(page.indexOf('id="designs"') < page.indexOf('id="introduction"'));
-    assert.match(page, /Coba nama kalian/);
+    assert.match(page, /nama kalian/);
+    assert.match(page, /Coba gratis, tanpa daftar/);
     assert.match(page, /Cek kuota pendampingan/);
     assert.match(page, /Minta demo untuk WO/);
     assert.doesNotMatch(page, /Rp\s*150\.000|sisa [1-5] slot/i);
