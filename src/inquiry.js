@@ -1,5 +1,17 @@
 // Use the same verified price guard as the storefront. Never use demo amounts.
 import { startingPrice } from './publicFunnel.js';
+import { CUSTOM_CONSULTATION_NUMBER } from './customTemplates.js';
+
+// Pass catalog labels only. No names, account data, or referral tags.
+export function orderChat({ design, plan } = {}) {
+  const message = [
+    'Halo Momento, saya tertarik dengan undangan digital.',
+    design && 'Desain pilihan saya ' + design + '.',
+    plan && 'Paket pilihan saya ' + plan + '.',
+    'Bisa bantu jelaskan cara pesan dan ketersediaan bantuan pengisian?',
+  ].filter(Boolean).join(' ');
+  return 'https://wa.me/' + CUSTOM_CONSULTATION_NUMBER + '?text=' + encodeURIComponent(message);
+}
 
 export function priceFor(catalog, packageId) {
   if (!['digital', 'guestbook'].includes(packageId) || !Array.isArray(catalog?.packages)) return null;

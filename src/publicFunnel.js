@@ -56,6 +56,25 @@ export async function recordLandingVisit(appUrl, client = window) {
   }
 }
 
+// A tap opens a composer. Never count it as a sent message or paid order.
+export async function recordOrderChat(appUrl, templateId, client = window) {
+  try {
+    if (client.navigator.doNotTrack === '1' || client.doNotTrack === '1' || client.navigator.globalPrivacyControl) return;
+    if (new URL(appUrl, client.location.origin).origin !== client.location.origin) return;
+    if (templateId != null && !/^[a-z0-9-]{1,80}$/.test(templateId)) return;
+    const store = client.sessionStorage;
+    const key = 'momento.step.v1:whatsapp:' + (templateId || '');
+    if (store.getItem(key)) return;
+    store.setItem(key, '1');
+    const source = aliases.get(store.getItem(SOURCE_KEY)) || 'direct';
+    await client.fetch('/api/builder/commerce/journey', {
+      method: 'POST', mode: 'same-origin', credentials: 'omit', referrerPolicy: 'origin',
+      keepalive: true, headers: { 'Content-Type': 'application/json', 'X-Momento-Request': '1' },
+      body: JSON.stringify({ stage: 'whatsapp', source, ...(templateId ? { templateId } : {}) }),
+    });
+  } catch { /* Optional. Opening chat never depends on the report. */ }
+}
+
 // Never advertise a sandbox, placeholder or disabled price on the public site.
 export function startingPrice(catalog) {
   if (catalog?.demoPrices !== false || catalog.payment?.mode !== 'production' ||

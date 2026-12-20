@@ -9,7 +9,7 @@ const COPY = {
         workflowDescription: 'Lihat contoh dan bandingkan harga sebelum membuat akun.',
         steps: [
             ['Coba desain.', 'Buka demo, lalu pilih “Coba nama”. Kalau sudah cocok, ketuk “Pakai desain ini” dan pilih paket.'],
-            ['Masuk dan bayar.', 'Masuk atau daftar dengan email dan kata sandi. Periksa detail pesanan sebelum membayar.'],
+            ['Periksa pesanan.', 'Isi nama pasangan. Masuk atau daftar dengan email dan kata sandi di halaman yang sama. Periksa total sebelum membayar.'],
             ['Siapkan undangan.', 'Setelah pembayaran terkonfirmasi, buka portal pelanggan. Lengkapi isi, periksa pratinjau, lalu tayangkan dan bagikan.'],
         ],
         faqEyebrow: 'SEBELUM MULAI',
@@ -17,7 +17,7 @@ const COPY = {
         faqDescription: 'Beberapa hal yang mungkin sedang kalian pikirkan.',
         faqLink: 'Lihat pilihan paket',
         questions: [
-            ['Bagaimana cara membuat undangan?', 'Pilih desain reguler dan paket. Masuk atau daftar dengan email aktif dan kata sandi, lalu periksa pesanan dan bayar. Setelah pembayaran terkonfirmasi, pilih Masuk di beranda untuk membuka portal dan mengedit undangan kalian.'],
+            ['Bagaimana cara membuat undangan?', 'Pilih desain dan paket. Isi nama pasangan dan gunakan email aktif untuk daftar atau masuk saat memesan. Periksa detail sebelum membayar. Begitu pembayaran dikonfirmasi, kalian bisa melengkapi foto, tanggal, dan lokasi di portal pelanggan.'],
             ['Bisa pakai foto dan musik sendiri?', 'Bisa. Kalian dapat mengubah isi, mengunggah foto, mengatur galeri, dan memilih musik sesuai cerita kalian. Musik mulai diputar setelah tamu membuka undangan.'],
             ['Apa bedanya undangan dan buku tamu?', 'Paket Undangan Digital mencakup desain, link personal, RSVP, dan ucapan. Paket Undangan + Buku Tamu menambahkan QR, check-in manual, akses petugas, dan laporan kehadiran.'],
             ['Berapa harga paketnya?', 'Harga dan ketersediaan terbaru ada di halaman Paket & harga. Pilih paket sesuai kebutuhan dan periksa rinciannya sebelum membeli.'],
@@ -49,7 +49,7 @@ const COPY = {
         workflowDescription: 'Explore designs and pricing before you sign up.',
         steps: [
             ['Try a design.', 'Enter your names and date in a demo, then compare plans and prices.'],
-            ['Sign in and pay.', 'Sign in or create an account with your email and password. Review your order before paying.'],
+            ['Review your order.', 'Add both names and sign in or register with your email and password on the same page. Check the total before paying.'],
             ['Make it yours.', 'Once payment is confirmed, open the customer portal. Add your details, preview your invitation, then publish and share it.'],
         ],
         faqEyebrow: 'BEFORE YOU BEGIN',

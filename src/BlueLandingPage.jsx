@@ -4,10 +4,10 @@ import { getCustomTemplates } from './customTemplates.js';
 import { Brand } from './Brand.jsx';
 import { Workflow, Faq, Closing } from './BlueLandingSections.jsx';
 import { SEO } from './seo.js';
-import { rememberPublicPrices, startingPrice } from './publicFunnel.js';
+import { recordOrderChat, rememberPublicPrices, startingPrice } from './publicFunnel.js';
 import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
-import { priceFor } from './inquiry.js';
+import { orderChat, priceFor } from './inquiry.js';
 import './storefront.css';
 
 const asset = name => `/assets/landing/${name}`;
@@ -82,12 +82,12 @@ function useStorefrontCatalog() {
 
 const DESIGNS = [
   { id: 'heritage', name: 'Heritage Vows', category: 'classic' },
-  { id: 'jade-dragon', name: 'Jade Dragon', category: 'traditional', image: 'jade-dragon-opening.webp' },
+  { id: 'puspa-jawa', name: 'Puspa Jawa', category: 'traditional', image: 'puspa-jawa-opening.webp' },
   { id: 'eloise', name: 'Eloise', category: 'classic', image: 'eloise-opening.webp' },
   { id: 'sekar-arum', name: 'Sekar Arum', category: 'traditional' },
   { id: 'paradise', name: 'Paradise', category: 'editorial' },
   { id: 'alma', name: 'Alma', category: 'editorial' },
-  { id: 'puspa-jawa', name: 'Puspa Jawa', category: 'traditional', image: 'puspa-jawa-opening.webp' },
+  { id: 'jade-dragon', name: 'Jade Dragon', category: 'traditional', image: 'jade-dragon-opening.webp' },
 ];
 const cover = design => asset(design.image || design.id + '-opening.png');
 const demo = design => app('/demo/' + design.id);
@@ -98,7 +98,7 @@ function Hero({ t, locale, setLocale, catalog }) {
   const active = DESIGNS[index];
   const id = locale === 'id';
   const example = id ? 'Lihat contoh undangan' : 'View sample invitation';
-  const price = startingPrice(catalog);
+  const price = priceFor(catalog, 'digital');
   return <section className="studio" id="top">
     <Header t={t} locale={locale} setLocale={setLocale} />
     <div className="studio-layout bl-container">
@@ -112,7 +112,7 @@ function Hero({ t, locale, setLocale, catalog }) {
         <h1>{id ? 'Undangan digital' : 'A wedding invitation'}<br />
           <em>{id ? 'seindah kisah kalian.' : 'as unique as you.'}</em>
         </h1>
-        <p>{id ? 'Coba nama kalian dan tanggal pernikahan tanpa daftar. Lihat undangannya dari sisi tamu.' : 'See what your guests will see. Try your names and date before signing up or paying.'}</p>
+        <p>{id ? 'Coba nama kalian tanpa daftar. Kirim tautan personal ke tiap tamu dan lihat siapa yang bisa hadir.' : 'Try your names without signing up. Share a personal link with each guest and see who’s coming.'}</p>
       </div>
       <div className="studio-examples" role="group" aria-label={example}>
         <div className="studio-stack">
@@ -133,16 +133,21 @@ function Hero({ t, locale, setLocale, catalog }) {
       <div className="studio-links">
         <div className="studio-actions">
           <a className="studio-primary" href={demo(active) + '?open=1'} aria-label={example + ' ' + active.name}>
-            <Icon name="play" size={19} />{example}
+            <Icon name="play" size={19} /><span className="studio-long">{example}</span>
+            <span className="studio-short">{id ? 'Lihat contoh' : 'View demo'}</span>
           </a>
-          <a href={app('/koleksi')}>{id ? 'Semua desain' : 'All designs'}<Icon name="arrow" size={16} /></a>
+          {price ? <a className="studio-buy" href={app('/portal/beli?template=' + active.id + '&package=digital')}
+            aria-label={(id ? 'Pesan Undangan Digital ' : 'Order Digital Invitation ') + active.name + ' · ' + price}>
+            {id ? 'Pesan' : 'Order'} · {price}
+          </a> : <a className="studio-buy" href={app('/paket?template=' + active.id)}>{t.plans}<Icon name="arrow" size={16} /></a>}
         </div>
         <div className="studio-details">
-          <a className="bl-price-link" href={app('/paket')}>
-            {price ? [t.from, price, id ? '/ acara' : '/ event'].join(' ') : t.plans}
-          </a>
+          <a href={app('/koleksi')}>{id ? 'Semua desain' : 'All designs'}<Icon name="arrow" size={15} /></a>
           <span aria-hidden="true">·</span>
-          <a href="#pendampingan">{id ? 'Minta bantuan' : 'Get help'}<Icon name="arrow" size={15} /></a>
+          <a href={orderChat({ design: active.name, plan: price ? 'Undangan Digital' : null })} target="_blank" rel="noopener noreferrer"
+            onClick={() => recordOrderChat(APP_URL, active.id)}>
+            {id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'}<Icon name="arrow" size={15} />
+          </a>
         </div>
       </div>
     </div>
@@ -229,7 +234,7 @@ function Packages({ catalog, locale, t }) {
   const id = locale === 'id';
   const plans = [
     ['digital', id ? 'Undangan Digital' : 'Digital Invitation',
-      id ? 'Desain reguler, foto, musik, tautan personal, RSVP dan ucapan.' : 'A standard design, photos, music, personal guest links, RSVPs and messages.'],
+      id ? 'Kirim undangan lewat WhatsApp dan lihat siapa yang hadir. Termasuk desain reguler, foto, musik, tautan personal dan ucapan.' : 'Share an invitation on WhatsApp and track RSVPs. Includes standard designs, photos, music, personal guest links and messages.'],
     ['guestbook', id ? 'Undangan + Buku Tamu' : 'Invitation + Guestbook',
       id ? 'Semua fitur undangan, ditambah check-in QR dan manual, akses petugas dan rekap kehadiran.' : 'All invitation features plus QR and manual check-in, staff access and attendance reports.'],
   ];
@@ -240,17 +245,22 @@ function Packages({ catalog, locale, t }) {
         {plans.map(([key, name, summary]) => {
           const price = priceFor(catalog, key);
           if (Array.isArray(catalog?.packages) && !catalog.packages.some(plan => plan?.id === key && plan.active === true)) return null;
-          return <article key={key}>
+          return <article key={key} data-plan={key}>
+            <span className="studio-plan-use">{key === 'digital' ? (id ? 'Kirim undangan & terima RSVP' : 'Invitations & RSVPs')
+              : (id ? 'Sekaligus terima tamu di lokasi' : 'Add check-in at your venue')}</span>
             <h3>{name}</h3>
             {price && <p><strong>{price}</strong> {id ? '/ acara' : '/ event'}</p>}
             <p>{summary}</p>
-            <a href={app(price ? '/koleksi?package=' + key : '/paket')}>
+            <a className="studio-plan-choose" href={app(price ? '/koleksi?package=' + key : '/paket')}>
               {price ? (id ? 'Pilih desain untuk paket ini' : 'See designs for this plan') : t.plans}<Icon name="arrow" size={16} /></a>
+            <a className="studio-plan-chat" href={orderChat({ plan: key === 'digital' ? 'Undangan Digital' : 'Undangan + Buku Tamu' })}
+              onClick={() => recordOrderChat(APP_URL)}
+              target="_blank" rel="noopener noreferrer">{id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'} ↗</a>
           </article>;
         })}
       </div>
       <a className="showroom-all" href={app('/paket')}>{id ? 'Bandingkan detail paket' : 'Compare all features'}<Icon name="arrow" size={16} /></a>
-      <p>{id ? 'Aktif 365 hari sejak aktivasi, termasuk waktu menyiapkan draf. Masuk atau daftar saat memesan.' : 'Active for 365 days from activation, including draft preparation. Sign in or register when ordering.'}</p>
+      <p>{id ? 'Sekali bayar per acara. Aktif 365 hari sejak aktivasi, termasuk waktu menyiapkan draf. Isi nama dan akun saat memesan.' : 'Pay once per event. Active for 365 days from activation, including draft preparation. Enter your names and account details at checkout.'}</p>
     </div>
   </section>;
 }

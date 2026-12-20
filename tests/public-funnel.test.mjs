@@ -3,9 +3,25 @@ import { test } from 'node:test';
 import { createServer } from 'vite';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { createElement } from 'react';
-import { recordLandingVisit, startingPrice } from '../src/publicFunnel.js';
+import { recordLandingVisit, recordOrderChat, startingPrice } from '../src/publicFunnel.js';
 
 const origin = 'https://momento.id';
+
+test('order chat counts taps once per tab and design without storing the message or the phone', async () => {
+  const { client, calls } = fixture('?utm_source=ig&guest=private');
+  await recordLandingVisit(origin, client);
+  await recordOrderChat(origin, 'heritage', client);
+  await recordOrderChat(origin, 'heritage', client);
+  await recordOrderChat(origin, undefined, client);
+  await recordOrderChat(origin, 'private@example.test', client);
+  await recordOrderChat('https://another.example', 'eloise', client);
+  client.navigator.globalPrivacyControl = true;
+  await recordOrderChat(origin, 'eloise', client);
+  assert.deepEqual(calls.slice(1).map(([, request]) => JSON.parse(request.body)), [
+    { stage: 'whatsapp', source: 'instagram', templateId: 'heritage' },
+    { stage: 'whatsapp', source: 'instagram' },
+  ]);
+});
 
 function fixture(search = '', referrer = '') {
   const values = new Map();
@@ -98,7 +114,9 @@ test('SSR provides login, pricing and working catalog routes without archived Ro
     const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
     const page = render();
     assert.match(page, /class="bl-nav-login" href="[^"]*\/akses"/);
-    assert.match(page, /class="bl-price-link" href="[^"]*\/paket"/);
+    assert.match(page, /class="studio-buy" href="[^"]*\/paket\?template=heritage"/);
+    assert.match(page, /class="showroom-all" href="[^"]*\/paket"/);
+    assert.match(page, /href="https:\/\/wa.me\/6285891828747\?text=[^"]+Heritage%20Vows/);
     assert.match(page, /class="bl-button bl-button--white" href="[^"]*\/koleksi"/);
     assert.doesNotMatch(page, /\/demo\/royal|template=royal|Tidak perlu membuat username|Tautan akses undangan dikirim/);
     assert.match(page, /Masuk atau daftar dengan email/);
