@@ -105,6 +105,10 @@
 .try-people img { object-fit: contain; width: 48%; height: 100%; transform: rotate(-7deg); }
 .try-people img + img { transform: rotate(7deg); }
 .try-people svg { width: 17%; position: absolute; top: 0; left: 40%; transform: rotate(-9deg); }
+.try-art > .ed-art { border-radius: inherit; }
+.try-switch [data-sample="velluto"] i { border: 2px solid #84233f; }
+.try-switch [data-sample="after-hours"] i { background-position: center 59%; }
+.showroom .bl-template .bl-template-cover:has(.ed-art),
 .showroom .bl-template .bl-template-cover:has(.try-cover) { display: block; position: relative; }
 .showroom .bl-template .bl-template-cover .try-cover { position: absolute; inset: 0; }
 .showroom .bl-template .try-cover img { min-height: 0; border-radius: 0; }
@@ -123,7 +127,7 @@
   .try-heading h1 { font-size: clamp(30px,8.6vw,42px); line-height: 1.04; }
   .try-heading em { display: block; }
   .try-heading p { margin-top: 6px; font-size: 13px; }
-  .try-art { width: min(70%,clamp(178px,25.5svh,263px)); border-radius: 9px; }
+  .try-art { scroll-margin-block-start: 14px; width: min(70%,clamp(178px,25.5svh,263px)); border-radius: 9px; }
   .try-caption { font-size: 12px; margin-top: 10px; }
   .try-edit { margin: 0; gap: 10px; }
   .try-fields, .try-switch { gap: 8px; }

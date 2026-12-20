@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import { APP_URL } from './config.js';
 import { priceFor, orderChat } from './inquiry.js';
 import { recordOrderChat, recordNameTrial } from './publicFunnel.js';
-import { cleanName, readTrial, rememberTrial, rememberDesign, sampleDay, samples } from './tryInvitation.js';
+import EditionArtwork from './editions/EditionArtwork.jsx';
+import { editions, cleanName, readTrial, rememberTrial, rememberDesign, sampleDay, samples } from './tryInvitation.js';
 import './try-invitation.css';
 
 export function useTrial() {
@@ -42,6 +43,14 @@ export function LiveCover({ design, trial, locale, compact = false }) {
   const id = locale === 'id';
   const names = [cleanName(trial.groomName) || design.names[0], cleanName(trial.brideName) || design.names[1]];
   const day = trial.date || sampleDay(design.day, trial.now);
+  if (design.label) {
+    const date = new Intl.DateTimeFormat(id ? 'id-ID' : 'en-GB', {
+      year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
+    }).format(new Date(day));
+    return <EditionArtwork look={design.id} names={names} src={design.image}
+      second="/assets/try/editions/velluto-scene.webp" seal="/assets/try/editions/velluto-seal.webp"
+      date={date} thumbnail={compact} />;
+  }
   const [year, month, date] = day.split('-');
   const weekday = new Intl.DateTimeFormat(id ? 'id-ID' : 'en-GB', { weekday: 'long', timeZone: 'UTC' }).format(new Date(day));
   const serambi = design.id === 'serambi-biru';
@@ -74,6 +83,7 @@ export function TryInvitation({ locale, catalog, trial }) {
   const id = locale === 'id';
   const { design, groomName, brideName } = trial;
   const [missing, setMissing] = useState('');
+  const artwork = useRef(null);
   const first = useRef(null);
   const second = useRef(null);
   const price = priceFor(catalog, 'digital');
@@ -81,6 +91,14 @@ export function TryInvitation({ locale, catalog, trial }) {
   const order = APP_URL + (price ? '/portal/beli?template=' + design.id + '&package=digital' : '/paket?template=' + design.id);
   const openLabel = id ? 'Buka undangan' : 'Open invitation';
   const empty = !groomName.trim() && !brideName.trim();
+  function choose(sample) {
+    trial.choose(sample.id);
+    // Typing a name can leave the artwork above the keyboard on a small phone.
+    const cover = artwork.current;
+    if (cover && cover.getBoundingClientRect().top < 0 && window.innerWidth <= 760) {
+      cover.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+    }
+  }
   function proceed(event) {
     if (empty) return;
     if (!cleanName(groomName) || !cleanName(brideName)) {
@@ -108,12 +126,12 @@ export function TryInvitation({ locale, catalog, trial }) {
       <p>{id ? 'Coba gratis, tanpa daftar.' : 'Try it free. No sign-up needed.'}</p>
     </div>
     <div className="try-display">
-      <a className="try-art" href={href} onClick={proceed} aria-label={openLabel + ' · ' + design.name}>
+      <a ref={artwork} className="try-art" href={href} onClick={proceed} aria-label={openLabel + ' · ' + design.name}>
         <LiveCover design={design} trial={trial} locale={locale}/>
       </a>
       <div className="try-caption" aria-live="polite" aria-atomic="true">
         <span>{design.name}</span>
-        <span>{({
+        <span>{design.label?.[id ? 0 : 1] || ({
           'puspa-jawa': id ? 'Adat Jawa' : 'Javanese',
           heritage: id ? 'Klasik' : 'Classic',
           'dear-us': id ? 'Buku kenangan' : 'Scrapbook',
@@ -137,9 +155,9 @@ export function TryInvitation({ locale, catalog, trial }) {
         {!empty && <button type="button" onClick={reset}>{id ? 'Hapus nama' : 'Clear names'}</button>}
       </p>}
       <div className="try-switch" role="group" aria-label={id ? 'Ganti desain' : 'Switch design'}>
-        {samples.map(sample => <button key={sample.id} type="button" data-sample={sample.id}
-          aria-pressed={sample === design} onClick={() => trial.choose(sample.id)}>
-          <i aria-hidden="true"/>{sample.name}
+        {(design.label ? editions : [design, ...editions]).map(sample => <button key={sample.id} type="button" data-sample={sample.id}
+          aria-pressed={sample === design} onClick={() => choose(sample)}>
+          <i aria-hidden="true" style={sample.label ? {backgroundImage: 'url(' + sample.image + ')'} : undefined}/>{sample.name}
         </button>)}
       </div>
       <a className="try-open" href={href} onClick={proceed}>{openLabel} <Arrow/></a>

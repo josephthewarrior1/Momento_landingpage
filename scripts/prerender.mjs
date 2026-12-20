@@ -18,7 +18,7 @@ try {
     if (!html.includes('<div id="root"></div>')) throw new Error('Missing prerender root.');
     const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
     const preview = SITE_URL + 'assets/try/momento-preview.jpg';
-    const previewAlt = 'Coba nama kalian di undangan Momento dengan sampul Puspa Jawa dan Serambi Biru.';
+    const previewAlt = 'Coba nama kalian di undangan Momento dengan sampul Villa Fiore, After Hours, Larasati dan Velluto.';
     const metadata = [
         `<link rel="canonical" href="${SITE_URL}" />`,
         '<meta name="robots" content="index, follow, max-image-preview:large" />',

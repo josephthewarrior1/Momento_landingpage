@@ -20,4 +20,8 @@ Font licenses are bundled in `font-licenses/`. The originals are from the offici
 
 ## Homepage preview
 
-The social card at `try/momento-preview.jpg` is a 1200 × 630 render of the live preview design using Momento’s own wordmark, Instrument Serif, Cormorant Garamond, Manrope and the Puspa Jawa and Serambi Biru invitation artwork. Bima, Ayu, Rama and Shinta are fictional sample names. The preview uses no personal information from customers.
+The 1200 × 630 social card at `try/momento-preview.jpg` shows the actual Villa Fiore, After Hours, Larasati and Velluto covers. It uses the supplied Momento wordmark and fictional sample names.
+
+The illustrations, seal and photographs in `try/editions/` are original assets generated specifically for Momento in December 2026 with OpenAI image generation. The complete prompt register and full-sized images are maintained in DashboardWedding under `docs/MOMENTO_EDITIONS.md` and `public/assets/templates/`.
+
+The ten font families under `fonts/editions/` are local Fontsource Latin builds under the SIL Open Font License. Each family includes the original license alongside the WOFF2 files.

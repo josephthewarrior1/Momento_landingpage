@@ -1,6 +1,15 @@
 // Keep sample names and dates aligned with DashboardWedding's public examples.
 // Designs without a customer photo still have a complete opening.
+export const editions = [
+  { id: 'villa-fiore', name: 'Villa Fiore', category: 'floral', image: '/assets/try/editions/villa-fiore.webp', names: ['Adrian', 'Nara'], day: '2027-06-06', label: ['Taman cat air', 'Watercolor'] },
+  { id: 'after-hours', name: 'After Hours', category: 'editorial', image: '/assets/try/editions/after-hours.webp', names: ['Arsen', 'Luna'], day: '2027-09-18', label: ['Foto sinematik', 'Cinematic'] },
+  { id: 'larasati', name: 'Larasati', category: 'traditional', image: '/assets/try/editions/larasati.webp', names: ['Satria', 'Dyah'], day: '2027-10-16', label: ['Adat Jawa', 'Javanese'] },
+  { id: 'velluto', name: 'Velluto', category: 'classic', image: '/assets/try/editions/velluto.webp', names: ['Theo', 'Elise'], day: '2027-11-21', label: ['Surat & foto', 'Photo letter'] },
+];
+
+// Previous campaigns keep their original landing destination when explicitly requested.
 export const samples = [
+  ...editions,
   { id: 'puspa-jawa', name: 'Puspa Jawa', category: 'traditional', image: '/assets/try/garden.webp', names: ['Rama', 'Shinta'], day: '2027-10-10' },
   { id: 'heritage', name: 'Heritage Vows', category: 'classic', image: '/assets/momento-heritage-cover.webp', names: ['Julian', 'Aurelia'], day: '2027-06-20' },
   { id: 'dear-us', name: 'Dear Us', category: 'editorial', image: '/assets/try/groom.webp', names: ['Nino', 'Maya'], day: '2027-09-19' },
@@ -19,7 +28,7 @@ export function sampleDay(day, now) {
 
 // This tab is the entire handoff. Neither URL parameters nor analytics carry names.
 const key = 'momento.demo-details.v1';
-const designKey = 'momento.home-design.v1';
+const designKey = 'momento.home-design.v2';
 const lifetime = 30 * 60 * 1000;
 const empty = () => ({ groomName: '', brideName: '', date: '' });
 
