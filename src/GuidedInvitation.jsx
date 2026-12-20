@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { APP_URL, WHATSAPP_NUMBER } from './config.js';
-import { contactFor, priceFor, requestHelp } from './inquiry.js';
+import { contactFor, orderChat, priceFor, requestHelp } from './inquiry.js';
+import { recordOrderChat } from './publicFunnel.js';
 import './guided-invitation.css';
 
 const language = {
@@ -105,7 +106,11 @@ export default function GuidedInvitation({ locale, catalog }) {
         <a className="gi-price" href={APP_URL + '/paket'}>{price ? <>{partner ? t.book : t.digital} · <strong>{price}</strong> {t.per}</> : t.pricing} ↗</a>
         <div className="gi-actions">
           <a href={APP_URL + (partner ? '/check-in/demo' : '/demo/puspa-jawa')}>{partner ? t.qr : t.trial} →</a>
-          <a href={contact} target="_blank" rel="noopener noreferrer">{contact.startsWith('https://wa.me/') ? t.chat : t.insta} ↗</a>
+          {!partner && !contact.startsWith('https://wa.me/') &&
+            <a href={orderChat({ plan: 'Undangan Digital' })} onClick={() => recordOrderChat(APP_URL)} target="_blank" rel="noopener noreferrer">{t.chat} ↗</a>}
+          <a href={contact} target="_blank" rel="noopener noreferrer"
+            onClick={() => { if (!partner && contact.startsWith('https://wa.me/')) recordOrderChat(APP_URL); }}>
+            {contact.startsWith('https://wa.me/') ? t.chat : t.insta} ↗</a>
         </div>
       </div>
       <div className="gi-fields">

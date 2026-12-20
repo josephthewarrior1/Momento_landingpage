@@ -1,5 +1,5 @@
 // Custom invitations are commissioned with Momento, outside the self-service catalog.
-// This contact belongs to Exclusive Custom only; general site contacts stay in config.js.
+// Momento uses the same public studio line for regular and custom orders.
 export const CUSTOM_CONSULTATION_PHONE = '+62 858-9182-8747';
 export const CUSTOM_CONSULTATION_NUMBER = '6285891828747';
 
