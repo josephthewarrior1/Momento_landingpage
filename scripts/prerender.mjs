@@ -17,6 +17,8 @@ try {
     const html = await readFile(entry, 'utf8');
     if (!html.includes('<div id="root"></div>')) throw new Error('Missing prerender root.');
     const escape = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+    const preview = SITE_URL + 'assets/try/momento-preview.jpg';
+    const previewAlt = 'Coba nama kalian di undangan Momento dengan sampul Puspa Jawa dan Serambi Biru.';
     const metadata = [
         `<link rel="canonical" href="${SITE_URL}" />`,
         '<meta name="robots" content="index, follow, max-image-preview:large" />',
@@ -26,12 +28,16 @@ try {
         `<meta property="og:url" content="${SITE_URL}" />`,
         `<meta property="og:title" content="${escape(SEO.id.title)}" />`,
         `<meta property="og:description" content="${escape(SEO.id.description)}" />`,
-        `<meta property="og:image" content="${SITE_URL}branding/momento-logo-blue.png" />`,
-        '<meta property="og:image:alt" content="Momento Invitation Studio" />',
-        '<meta name="twitter:card" content="summary" />',
+        `<meta property="og:image" content="${preview}" />`,
+        '<meta property="og:image:type" content="image/jpeg" />',
+        '<meta property="og:image:width" content="1200" />',
+        '<meta property="og:image:height" content="630" />',
+        `<meta property="og:image:alt" content="${escape(previewAlt)}" />`,
+        '<meta name="twitter:card" content="summary_large_image" />',
         `<meta name="twitter:title" content="${escape(SEO.id.title)}" />`,
         `<meta name="twitter:description" content="${escape(SEO.id.description)}" />`,
-        `<meta name="twitter:image" content="${SITE_URL}branding/momento-logo-blue.png" />`,
+        `<meta name="twitter:image" content="${preview}" />`,
+        `<meta name="twitter:image:alt" content="${escape(previewAlt)}" />`,
         `<script type="application/ld+json">${JSON.stringify(STRUCTURED_DATA).replaceAll('<', '\\u003c')}</script>`,
     ].join('\n        ');
     const output = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`)
