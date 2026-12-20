@@ -11,18 +11,24 @@ test('prerendered homepage offers immediate viewing, full covers and matching pl
   try {
     const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
     const html = render();
-    const main = html.match(/class="studio-primary" href="[^"]*\/demo\/([a-z0-9-]+)\?open=1"/)?.[1];
-    assert.ok(main);
-    assert.ok(html.includes('data-position="0" href="') && html.includes('Lihat contoh undangan'));
-    assert.match(html, new RegExp('data-position="0" href="[^"]*/demo/' + main + '"'));
+    const main = html.match(/class="try-open" href="([^"]*\/demo\/puspa-jawa\?intro=1)"/)?.[1];
+    assert.ok(main, 'Open invitation plays the cover animation');
+    assert.ok(html.includes('class="try-art" href="' + main + '"'));
+    assert.match(html, /Undangan dengan/);
+    assert.match(html, /Nama pria/);
+    assert.match(html, /Nama wanita/);
+    assert.match(html, /Buka undangan/);
+    assert.deepEqual([...html.matchAll(/data-sample="([a-z-]+)"/g)].map(m => m[1]),
+      ['puspa-jawa', 'heritage', 'dear-us', 'serambi-biru']);
+    assert.doesNotMatch(html, /\/demo\/(?:alsa|eloise|sekar-arum)|open=1|data-position=/);
     assert.match(html, /<form class="showroom-search"[^>]*action="[^"]*\/koleksi" method="get"/);
     const cards = [...html.matchAll(/<article class="bl-template" data-template="([^"]+)">([\s\S]*?)<\/article>/g)];
-    assert.ok(cards.length >= 4);
+    assert.equal(cards.length, 7);
     for (const [, id, card] of cards) {
       assert.match(card, new RegExp('href="[^"]*/demo/' + id + '"'));
       assert.match(card, new RegExp('href="[^"]*/paket\\?template=' + id + '"'));
-      const file = card.match(/src="(\/assets\/landing\/[^"]+)"/)?.[1];
-      assert.ok(file && existsSync('public' + file), id + ' needs its own local sample');
+      const files = [...card.matchAll(/src="(\/assets\/[^"]+)"/g)].map(m => m[1]);
+      assert.ok(files.length && files.every(file => existsSync('public' + file)), id + ' needs its own local sample');
       assert.match(card, /Lihat demo/);
       assert.match(card, /Pakai desain/);
     }

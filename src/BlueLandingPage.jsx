@@ -9,6 +9,8 @@ import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
 import { orderChat, priceFor } from './inquiry.js';
 import './storefront.css';
+import { samples } from './tryInvitation.js';
+import { LiveCover, TryInvitation, useTrial } from './TryInvitation.jsx';
 
 const asset = name => `/assets/landing/${name}`;
 const app = path => `${APP_URL}${path}`;
@@ -81,86 +83,28 @@ function useStorefrontCatalog() {
 }
 
 const DESIGNS = [
-  { id: 'heritage', name: 'Heritage Vows', category: 'classic' },
-  { id: 'puspa-jawa', name: 'Puspa Jawa', category: 'traditional', image: 'puspa-jawa-opening.webp' },
-  { id: 'eloise', name: 'Eloise', category: 'classic', image: 'eloise-opening.webp' },
-  { id: 'sekar-arum', name: 'Sekar Arum', category: 'traditional' },
+  samples[3], samples[0], samples[1], samples[2],
   { id: 'paradise', name: 'Paradise', category: 'editorial' },
   { id: 'alma', name: 'Alma', category: 'editorial' },
   { id: 'jade-dragon', name: 'Jade Dragon', category: 'traditional', image: 'jade-dragon-opening.webp' },
 ];
-const cover = design => asset(design.image || design.id + '-opening.png');
 const demo = design => app('/demo/' + design.id);
+const cover = design => asset(design.image || design.id + '-opening.png');
 
-function Hero({ t, locale, setLocale, catalog }) {
-  const [index, setIndex] = useState(0);
-  const relative = offset => (index + offset + DESIGNS.length) % DESIGNS.length;
-  const active = DESIGNS[index];
-  const id = locale === 'id';
-  const example = id ? 'Lihat contoh undangan' : 'View sample invitation';
-  const price = priceFor(catalog, 'digital');
+function Hero({ t, locale, setLocale, catalog, trial }) {
   return <section className="studio" id="top">
     <Header t={t} locale={locale} setLocale={setLocale} />
-    <div className="studio-layout bl-container">
-      <div className="studio-lead">
-        <span className="studio-caption">
-          <svg viewBox="0 0 40 24" width="35" height="22" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-            <circle cx="13" cy="12" r="10" /><circle cx="27" cy="12" r="10" />
-          </svg>
-          {id ? 'Undangan pernikahan' : 'Momento weddings'}
-        </span>
-        <h1>{id ? 'Undangan digital' : 'A wedding invitation'}<br />
-          <em>{id ? 'seindah kisah kalian.' : 'as unique as you.'}</em>
-        </h1>
-        <p>{id ? 'Coba nama kalian tanpa daftar. Kirim tautan personal ke tiap tamu dan lihat siapa yang bisa hadir.' : 'Try your names without signing up. Share a personal link with each guest and see who’s coming.'}</p>
-      </div>
-      <div className="studio-examples" role="group" aria-label={example}>
-        <div className="studio-stack">
-          {[-1, 0, 1].map(offset => {
-            const design = DESIGNS[relative(offset)];
-            return <a key={design.id} className="studio-paper" data-position={offset}
-              href={demo(design)} aria-label={t.preview + ' ' + design.name}>
-              <img src={cover(design)} width="390" height="780" alt="" fetchPriority={offset === 0 ? 'high' : 'auto'} />
-            </a>;
-          })}
-        </div>
-        <div className="studio-controls">
-          <button type="button" onClick={() => setIndex(relative(-1))} aria-label={id ? 'Desain sebelumnya' : 'Previous design'}><Icon name="arrow" size={17} /></button>
-          <a href={demo(active)} aria-live="polite" aria-atomic="true">{active.name}<span> · {t[active.category]}</span></a>
-          <button type="button" onClick={() => setIndex(relative(1))} aria-label={id ? 'Desain berikutnya' : 'Next design'}><Icon name="arrow" size={17} /></button>
-        </div>
-      </div>
-      <div className="studio-links">
-        <div className="studio-actions">
-          <a className="studio-primary" href={demo(active) + '?open=1'} aria-label={example + ' ' + active.name}>
-            <Icon name="play" size={19} /><span className="studio-long">{example}</span>
-            <span className="studio-short">{id ? 'Lihat contoh' : 'View demo'}</span>
-          </a>
-          {price ? <a className="studio-buy" href={app('/portal/beli?template=' + active.id + '&package=digital')}
-            aria-label={(id ? 'Pesan Undangan Digital ' : 'Order Digital Invitation ') + active.name + ' · ' + price}>
-            {id ? 'Pesan' : 'Order'} · {price}
-          </a> : <a className="studio-buy" href={app('/paket?template=' + active.id)}>{t.plans}<Icon name="arrow" size={16} /></a>}
-        </div>
-        <div className="studio-details">
-          <a href={app('/koleksi')}>{id ? 'Semua desain' : 'All designs'}<Icon name="arrow" size={15} /></a>
-          <span aria-hidden="true">·</span>
-          <a href={orderChat({ design: active.name, plan: price ? 'Undangan Digital' : null })} target="_blank" rel="noopener noreferrer"
-            onClick={() => recordOrderChat(APP_URL, active.id)}>
-            {id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'}<Icon name="arrow" size={15} />
-          </a>
-        </div>
-      </div>
-    </div>
+    <TryInvitation locale={locale} catalog={catalog} trial={trial} />
   </section>;
 }
 
-function Collection({ t, catalog, locale }) {
+function Collection({ t, catalog, locale, trial }) {
   const [category, setCategory] = useState('all');
   const id = locale === 'id';
   const price = startingPrice(catalog);
   const visible = category === 'all' ? DESIGNS : DESIGNS.filter(d => d.category === category);
   const customTemplates = getCustomTemplates(category);
-  const categoryName = { traditional: 'Adat', classic: 'Klasik', editorial: 'Editorial' }[category];
+  const categoryName = { traditional: 'Adat', classic: 'Klasik', floral: 'Floral', editorial: 'Editorial' }[category];
   const catalogLink = app('/koleksi' + (categoryName ? '?category=' + categoryName : ''));
   return <section className="showroom bl-container" id="designs" aria-labelledby="showroom-title">
     <div className="showroom-heading">
@@ -177,7 +121,7 @@ function Collection({ t, catalog, locale }) {
     </div>
     <div className="showroom-toolbar">
       <div className="showroom-options" role="group" aria-label={id ? 'Saring contoh' : 'Filter samples'}>
-        {['all', 'traditional', 'classic', 'editorial', 'exclusive'].map(key =>
+        {['all', 'traditional', 'classic', 'floral', 'editorial', 'exclusive'].map(key =>
           <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === 'exclusive' ? 'Custom' : t[key]}</button>)}
       </div>
       <a className="showroom-all" href={app('/koleksi')}>{t.collectionLink}<Icon name="arrow" size={17} /></a>
@@ -185,7 +129,8 @@ function Collection({ t, catalog, locale }) {
     {!!visible.length && <div className="bl-designs" aria-live="polite">
       {visible.map(design => <article className="bl-template" key={design.id} data-template={design.id}>
         <a className="bl-template-cover" href={demo(design)} aria-label={t.preview + ' ' + design.name}>
-          <img src={cover(design)} alt={design.name + ' — ' + t[design.category]} loading="lazy" width="390" height="780" />
+          {design.names ? <LiveCover design={design} trial={trial} locale={locale} compact /> :
+            <img src={cover(design)} alt={design.name + ' — ' + t[design.category]} loading="lazy" width="390" height="780" />}
         </a>
         <div className="bl-template-info">
           <div className="showroom-name"><h3>{design.name}</h3><span>{t[design.category]}</span></div>
@@ -306,6 +251,7 @@ function BriefDialog({ dialogRef, t, onClose }) {
 export default function BlueLandingPage() {
   const [locale, setLocale] = useState('id');
   const catalog = useStorefrontCatalog();
+  const trial = useTrial();
   const dialogRef = useRef(null);
   const dialogTrigger = useRef(null);
   const t = COPY[locale];
@@ -315,8 +261,8 @@ export default function BlueLandingPage() {
     document.querySelector('meta[name="description"]')?.setAttribute('content', SEO[locale].description);
   }, [locale]);
   function openBrief(e) { dialogTrigger.current = e.currentTarget; dialogRef.current?.showModal(); }
-  return <div className="bl-page"><a className="bl-skip" href="#designs">{t.skip}</a><main><Hero t={t} locale={locale} setLocale={setLocale} catalog={catalog} />
-    <Collection t={t} locale={locale} catalog={catalog} />
+  return <div className="bl-page"><a className="bl-skip" href="#designs">{t.skip}</a><main><Hero trial={trial} t={t} locale={locale} setLocale={setLocale} catalog={catalog} />
+    <Collection trial={trial} t={t} locale={locale} catalog={catalog} />
     <Packages t={t} locale={locale} catalog={catalog} />
     <Workflow locale={locale} />
     <GuidedInvitation locale={locale} catalog={catalog} />

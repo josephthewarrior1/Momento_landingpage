@@ -1,0 +1,71 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { samples, cleanName, rememberTrial, readTrial, rememberDesign, sampleDay } from '../src/tryInvitation.js';
+import { recordNameTrial } from '../src/publicFunnel.js';
+
+const key = 'momento.demo-details.v1';
+const origin = 'https://momento.id';
+function browser() {
+  const data = new Map();
+  const requests = [];
+  return { requests, data, location: { origin }, navigator: {}, fetch: (...args) => requests.push(args),
+    sessionStorage: { setItem: (k,v) => data.set(k,v), getItem: k => data.get(k) ?? null, removeItem: k => data.delete(k) } };
+}
+
+test('names round-trip in the demo handoff, changing designs keeps names and date, no unrelated fields', () => {
+  const client = browser();
+  const pair = { groomName: 'Dimas', brideName: 'Naya', date: '2028-02-29' };
+  const start = Date.now();
+  assert.ok(rememberTrial({ ...pair, groomName: ' Dimas ', url: 'private', gift: 'ignored' }, client));
+  const stored = JSON.parse(client.data.get(key));
+  assert.deepEqual(stored, { ...pair, expires: stored.expires });
+  assert.ok(stored.expires >= start + 1800000 && stored.expires <= Date.now() + 1800000);
+  for (const design of samples) {
+    rememberDesign(design.id, client);
+    assert.deepEqual(readTrial(client), { ...pair, design: design.id });
+  }
+  assert.equal(rememberTrial({ ...pair, groomName: '' }, client), false);
+  assert.equal(client.data.has(key), false);
+  client.data.set(key, JSON.stringify({ ...stored, expires: Date.now() - 1 }));
+  assert.equal(readTrial(client).brideName, '');
+  assert.equal(client.data.has(key), false);
+});
+
+test('a blocked storage API or damaged record cannot break the public preview', () => {
+  const client = { get sessionStorage() { throw new Error('blocked'); } };
+  assert.equal(rememberTrial({ groomName:'A', brideName:'B' }, client), false);
+  assert.doesNotThrow(() => rememberDesign('dear-us', client));
+  assert.equal(readTrial(client).design, 'puspa-jawa');
+  const broken = browser();
+  broken.data.set(key, 'bad JSON');
+  assert.equal(readTrial(broken).groomName, '');
+  assert.equal(cleanName('M. Adi'), 'M. Adi');
+  for (const v of ['bad<>', 'bad\u0001', 'bad\u202E', 'x'.repeat(33), null, 7]) assert.equal(cleanName(v), '');
+});
+
+test('all sample dates stay at least 30 days ahead in WIB without changing the weekday', () => {
+  const now = Date.parse('2031-06-21T18:01:00Z');
+  for (const sample of samples) {
+    const day = sampleDay(sample.day, now);
+    assert.equal(new Date(day).getUTCDay(), new Date(sample.day).getUTCDay());
+    assert.ok(Date.parse(day) >= Date.parse('2031-07-22'));
+  }
+});
+
+test('only the chosen design and coarse channel go into the funnel, once per design', async () => {
+  const client = browser();
+  client.data.set('momento.source.v1', 'threads');
+  rememberTrial({ groomName: 'Dimas', brideName: 'Naya' }, client);
+  await recordNameTrial(origin, 'serambi-biru', client);
+  await recordNameTrial(origin, 'serambi-biru', client);
+  await recordNameTrial('https://example.invalid', 'dear-us', client);
+  await recordNameTrial(origin, 'bad/value', client);
+  client.navigator.globalPrivacyControl = true;
+  await recordNameTrial(origin, 'heritage', client);
+  assert.equal(client.requests.length, 1);
+  const [url, init] = client.requests[0];
+  assert.equal(url, '/api/builder/commerce/journey');
+  assert.equal(init.referrerPolicy, 'origin');
+  assert.equal(init.credentials, 'omit');
+  assert.deepEqual(JSON.parse(init.body), { stage: 'personalize', templateId: 'serambi-biru', source: 'threads' });
+});

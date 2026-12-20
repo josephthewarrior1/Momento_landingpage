@@ -114,9 +114,9 @@ test('SSR provides login, pricing and working catalog routes without archived Ro
     const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
     const page = render();
     assert.match(page, /class="bl-nav-login" href="[^"]*\/akses"/);
-    assert.match(page, /class="studio-buy" href="[^"]*\/paket\?template=heritage"/);
+    assert.match(page, /class="try-price"><a href="[^"]*\/paket\?template=puspa-jawa"/);
     assert.match(page, /class="showroom-all" href="[^"]*\/paket"/);
-    assert.match(page, /href="https:\/\/wa.me\/6285891828747\?text=[^"]+Heritage%20Vows/);
+    assert.match(page, /href="https:\/\/wa.me\/6285891828747\?text=[^"]+Puspa%20Jawa/);
     assert.match(page, /class="bl-button bl-button--white" href="[^"]*\/koleksi"/);
     assert.doesNotMatch(page, /\/demo\/royal|template=royal|Tidak perlu membuat username|Tautan akses undangan dikirim/);
     assert.match(page, /Masuk atau daftar dengan email/);
