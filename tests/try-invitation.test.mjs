@@ -69,3 +69,38 @@ test('only the chosen design and coarse channel go into the funnel, once per des
   assert.equal(init.credentials, 'omit');
   assert.deepEqual(JSON.parse(init.body), { stage: 'personalize', templateId: 'serambi-biru', source: 'threads' });
 });
+
+test('campaign links select only supported covers, never names, dates or checkout details', () => {
+  const client = browser();
+  const names = { groomName: 'Fajar', brideName: 'Laras', date: '2028-09-10' };
+  rememberTrial(names, client);
+  rememberDesign('dear-us', client);
+  for (const sample of samples) {
+    client.location.search = '?utm_source=threads&template=' + sample.id + '&groomName=Other&date=2028-02-29&package=guestbook';
+    assert.deepEqual(readTrial(client), { ...names, design: sample.id });
+  }
+  for (const search of ['?template=alsa', '?template=missing', '?template=', '?template=heritage&template=dear-us', '']) {
+    client.location.search = search;
+    assert.deepEqual(readTrial(client), { ...names, design: 'dear-us' });
+  }
+});
+
+test('changing a campaign cover survives Back and reload even without web storage', () => {
+  const initial = new URL('https://momento.id/?template=serambi-biru&utm_source=threads&ref=WO778#top');
+  const client = {
+    location: initial, get sessionStorage() { throw Error('blocked'); },
+    history: { state: { untouched: 1 }, replaceState(state, title, href) {
+      assert.deepEqual(state, { untouched: 1 });
+      client.location = new URL(href);
+    } },
+  };
+  assert.equal(readTrial(client).design, 'serambi-biru');
+  rememberDesign('heritage', client);
+  assert.equal(client.location.href, 'https://momento.id/?template=heritage&utm_source=threads&ref=WO778#top');
+  assert.equal(readTrial(client).design, 'heritage');
+  rememberDesign('not-a-template', client);
+  assert.equal(readTrial(client).design, 'heritage');
+  client.location = new URL('https://momento.id/?utm_source=instagram');
+  rememberDesign('serambi-biru', client);
+  assert.equal(client.location.href, 'https://momento.id/?utm_source=instagram');
+});

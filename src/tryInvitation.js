@@ -38,12 +38,20 @@ function details(input) {
   return { groomName, brideName, date: valid ? day : '' };
 }
 
+// A campaign can point to one live cover. Names and dates never come from the URL.
+const isSample = id => samples.some(sample => sample.id === id);
+function linkedDesign(search) {
+  const ids = new URLSearchParams(search).getAll('template');
+  return ids.length === 1 && isSample(ids[0]) ? ids[0] : '';
+}
+
 export function readTrial(client = window) {
-  const result = { ...empty(), design: samples[0].id };
+  const requested = linkedDesign(client.location?.search);
+  const result = { ...empty(), design: requested || samples[0].id };
   try {
     const storage = client.sessionStorage;
     const design = storage.getItem(designKey);
-    if (samples.some(s => s.id === design)) result.design = design;
+    if (!requested && isSample(design)) result.design = design;
     const stored = JSON.parse(storage.getItem(key));
     if (Number.isFinite(stored?.expires) && stored.expires > Date.now()) {
       return { ...result, ...details(stored) };
@@ -54,9 +62,17 @@ export function readTrial(client = window) {
 }
 
 export function rememberDesign(id, client = window) {
+  if (!isSample(id)) return;
+  try { client.sessionStorage.setItem(designKey, id); }
+  catch { /* Switching designs always works. */ }
+  // Keep back/reload consistent after switching, without adding a history entry.
+  // Leave regular visits, campaign sources, partner codes and anchors alone.
+  if (!linkedDesign(client.location?.search)) return;
   try {
-    if (samples.some(s => s.id === id)) client.sessionStorage.setItem(designKey, id);
-  } catch { /* Switching designs always works. */ }
+    const url = new URL(client.location.href);
+    url.searchParams.set('template', id);
+    client.history.replaceState(client.history.state, '', url.href);
+  } catch { /* Some embedded browsers only allow in-memory switching. */ }
 }
 
 export function rememberTrial(input, client = window) {

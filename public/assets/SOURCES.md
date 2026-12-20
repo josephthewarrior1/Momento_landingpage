@@ -17,3 +17,7 @@ Font licenses are bundled in `font-licenses/`. The originals are from the offici
 
 - Inclusive Sans: https://raw.githubusercontent.com/google/fonts/main/ofl/inclusivesans/OFL.txt
 - Instrument Serif: https://raw.githubusercontent.com/google/fonts/main/ofl/instrumentserif/OFL.txt
+
+## Homepage preview
+
+The social card at `try/momento-preview.jpg` is a 1200 × 630 render of the live preview design using Momento’s own wordmark, Instrument Serif, Cormorant Garamond, Manrope and the Puspa Jawa and Serambi Biru invitation artwork. Bima, Ayu, Rama and Shinta are fictional sample names. The preview uses no personal information from customers.
