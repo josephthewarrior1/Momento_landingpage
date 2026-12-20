@@ -35,7 +35,7 @@ test('a blocked storage API or damaged record cannot break the public preview', 
   const client = { get sessionStorage() { throw new Error('blocked'); } };
   assert.equal(rememberTrial({ groomName:'A', brideName:'B' }, client), false);
   assert.doesNotThrow(() => rememberDesign('dear-us', client));
-  assert.equal(readTrial(client).design, 'puspa-jawa');
+  assert.equal(readTrial(client).design, 'villa-fiore');
   const broken = browser();
   broken.data.set(key, 'bad JSON');
   assert.equal(readTrial(broken).groomName, '');

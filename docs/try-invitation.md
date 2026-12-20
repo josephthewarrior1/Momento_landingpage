@@ -1,6 +1,6 @@
 # Wedding preview
 
-The homepage renders an editable sample before sign-up. Its local WebP assets come from the corresponding Momento designs in DashboardWedding. The garden and lace envelope belong to Puspa Jawa, both portrait cutouts to Dear Us, and the peacock doors to Serambi Biru. The last illustration was generated specifically for Momento in December 2026. Heritage Vows uses the existing Momento cover photograph.
+The homepage renders Villa Fiore, After Hours, Larasati and Velluto before sign-up. The React artwork and its stylesheet in `src/editions/` are shared with the DashboardWedding guest renderer. Keep them in sync when changing typography, visual composition or envelope layers. The sole price source is the public catalog. Existing campaign URLs for earlier designs remain supported. A new visit starts with Villa Fiore unless this tab already selected a design from this release or the link requests a specific design.
 
 Build with VITE_MOMENTO_APP_URL set to the canonical checkout origin. Release together with the matching DashboardWedding app. The public catalog must confirm live prices before the homepage displays any amount. The preview works without the price service.
 

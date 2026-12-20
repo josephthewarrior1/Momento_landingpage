@@ -9,7 +9,7 @@ import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
 import { orderChat, priceFor } from './inquiry.js';
 import './storefront.css';
-import { samples } from './tryInvitation.js';
+import { editions } from './tryInvitation.js';
 import { LiveCover, TryInvitation, useTrial } from './TryInvitation.jsx';
 
 const asset = name => `/assets/landing/${name}`;
@@ -82,14 +82,8 @@ function useStorefrontCatalog() {
   return catalog;
 }
 
-const DESIGNS = [
-  samples[3], samples[0], samples[1], samples[2],
-  { id: 'paradise', name: 'Paradise', category: 'editorial' },
-  { id: 'alma', name: 'Alma', category: 'editorial' },
-  { id: 'jade-dragon', name: 'Jade Dragon', category: 'traditional', image: 'jade-dragon-opening.webp' },
-];
+const DESIGNS = editions;
 const demo = design => app('/demo/' + design.id);
-const cover = design => asset(design.image || design.id + '-opening.png');
 
 function Hero({ t, locale, setLocale, catalog, trial }) {
   return <section className="studio" id="top">
@@ -109,8 +103,8 @@ function Collection({ t, catalog, locale, trial }) {
   return <section className="showroom bl-container" id="designs" aria-labelledby="showroom-title">
     <div className="showroom-heading">
       <div>
-        <h2 id="showroom-title">{id ? 'Contoh undangan' : 'Sample invitations'}</h2>
-        <p>{id ? 'Ketuk sampul untuk melihat demo. Pilih “Pakai desain” untuk melihat paketnya.' : 'Tap a cover to preview it. Choose “Use design” to see your plan options.'}</p>
+        <h2 id="showroom-title">{id ? 'Empat gaya undangan' : 'Four invitation styles'}</h2>
+        <p>{id ? 'Nama kalian langsung tampil di keempat desain. Ketuk sampul untuk membuka undangan lengkap.' : 'Tap a cover to see the full invitation. We’ll use your names across all four styles.'}</p>
       </div>
       <form className="showroom-search" action={app('/koleksi')} method="get" role="search">
         <input type="search" name="q" maxLength={80}
@@ -129,8 +123,7 @@ function Collection({ t, catalog, locale, trial }) {
     {!!visible.length && <div className="bl-designs" aria-live="polite">
       {visible.map(design => <article className="bl-template" key={design.id} data-template={design.id}>
         <a className="bl-template-cover" href={demo(design)} aria-label={t.preview + ' ' + design.name}>
-          {design.names ? <LiveCover design={design} trial={trial} locale={locale} compact /> :
-            <img src={cover(design)} alt={design.name + ' — ' + t[design.category]} loading="lazy" width="390" height="780" />}
+          <LiveCover design={design} trial={trial} locale={locale} compact />
         </a>
         <div className="bl-template-info">
           <div className="showroom-name"><h3>{design.name}</h3><span>{t[design.category]}</span></div>
@@ -143,11 +136,11 @@ function Collection({ t, catalog, locale, trial }) {
           </div>
         </div>
       </article>)}
-      <a className="bl-catalog-tile" href={catalogLink}>
+      {categoryName && <a className="bl-catalog-tile" href={catalogLink}>
         <img src={asset('atelier-couple-3.webp')} alt="" loading="lazy" />
         <strong>{t.more}</strong>
         <span>{categoryName ? (id ? 'Semua ' : 'All ') + t[category] : t.collectionLink}<Icon name="arrow" size={16} /></span>
-      </a>
+      </a>}
     </div>}
     {!!customTemplates.length && customTemplates.map(design =>
       <article className="studio-custom" data-template={design.id} key={design.id}>
@@ -165,12 +158,7 @@ function Collection({ t, catalog, locale, trial }) {
         </div>
       </article>)}
     <nav className="showroom-more" aria-label={t.collectionLink}>
-      <a href={app('/koleksi?category=Floral')}>Floral</a>
-      <a href={app('/demo/ulos-batak')}>Ulos Batak</a>
-      <a href={app('/demo/bali-pawiwahan')}>Pawiwahan Bali</a>
-      <a href={app('/demo/minang')}>Pusako Minang</a>
-      <a href={app('/demo/dear-us')}>Dear Us</a>
-      <a href={app('/demo/love-on-repeat')}>Love on Repeat</a>
+      {editions.map(design => <a key={design.id} href={demo(design)}>{design.name}</a>)}
     </nav>
   </section>;
 }
@@ -265,6 +253,6 @@ export default function BlueLandingPage() {
     <Collection trial={trial} t={t} locale={locale} catalog={catalog} />
     <Packages t={t} locale={locale} catalog={catalog} />
     <Workflow locale={locale} />
-    <GuidedInvitation locale={locale} catalog={catalog} />
+    <GuidedInvitation design={trial.design} locale={locale} catalog={catalog} />
     <Introduction t={t} locale={locale} /><Features t={t} /><Guestbook t={t} /><Faq locale={locale} /><Closing locale={locale} onBrief={openBrief} /></main><BriefDialog dialogRef={dialogRef} t={t} onClose={() => dialogTrigger.current?.focus()} /></div>;
 }

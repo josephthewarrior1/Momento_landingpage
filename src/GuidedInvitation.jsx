@@ -11,7 +11,7 @@ const language = {
     title: 'Kami bantu sampai siap sebar.', teamTitle: 'Satu daftar tamu untuk tim kalian.',
     detail: 'Coba desain dengan nama kalian sebelum bayar. Setelah kuota dikonfirmasi dan paket digital dibeli, tim kami bantu pilih desain, isi undangan dan revisi sebelum tayang tanpa biaya tambahan.',
     teamDetail: 'Tawarkan undangan dengan sapaan personal dan RSVP. Jika pasangan memilih Buku Tamu, petugas juga bisa check-in lewat QR atau secara manual dan melihat rekap kehadiran.',
-    trial: 'Coba Puspa Jawa', qr: 'Coba check-in tamu', pricing: 'Lihat harga', per: 'per acara', digital: 'Undangan Digital', book: 'Undangan + Buku Tamu',
+    trial: 'Coba', qr: 'Coba check-in tamu', pricing: 'Lihat harga', per: 'per acara', digital: 'Undangan Digital', book: 'Undangan + Buku Tamu',
     email: 'Email untuk balasan', need: 'Tanggal acara dan gaya yang disukai', agency: 'Nama WO, kota dan kebutuhan tim',
     example: 'Misalnya, 6 Juni 2027, adat Jawa dengan foto prewedding.', teamExample: 'Misalnya, WO di Bekasi ingin mencoba alur check-in sebelum menawarkan paket.',
     consent: 'Tim akan membalas melalui email untuk mengonfirmasi kuota. Permintaan ini belum memesan paket.',
@@ -31,7 +31,7 @@ const language = {
     title: 'Let us help you get ready to share.', teamTitle: 'One guest list for your team.',
     detail: 'Preview your names before paying. Once your place is confirmed and you buy a digital invitation, we’ll help you choose a design, fill in the details and make edits before publishing at no extra cost.',
     teamDetail: 'Offer invitations with personal greetings and RSVPs. Add Guestbook for QR and manual check-in and an attendance report for the team.',
-    trial: 'Try Puspa Jawa', qr: 'Try guest check-in', pricing: 'See pricing', per: 'per event', digital: 'Digital Invitation', book: 'Invitation + Guestbook',
+    trial: 'Try', qr: 'Try guest check-in', pricing: 'See pricing', per: 'per event', digital: 'Digital Invitation', book: 'Invitation + Guestbook',
     email: 'Contact email', need: 'Wedding date and preferred style', agency: 'Organization, city and what you need',
     example: 'For example, a Javanese wedding on June 6, 2027 with a photo gallery.', teamExample: 'For example, we plan weddings in Bekasi and would like to see guest check-in.',
     consent: 'Our team will confirm availability by email. This request does not place an order.', teamConsent: 'We will reply by email. Please leave out client and guest details.',
@@ -73,7 +73,7 @@ function ContactForm({ partner, t }) {
   </form>;
 }
 
-export default function GuidedInvitation({ locale, catalog }) {
+export default function GuidedInvitation({ locale, catalog, design }) {
   const [partner, setPartner] = useState(false);
   const [config, setConfig] = useState(null);
   const t = language[locale];
@@ -105,7 +105,7 @@ export default function GuidedInvitation({ locale, catalog }) {
         <p>{partner ? t.teamDetail : t.detail}</p>
         <a className="gi-price" href={APP_URL + '/paket'}>{price ? <>{partner ? t.book : t.digital} · <strong>{price}</strong> {t.per}</> : t.pricing} ↗</a>
         <div className="gi-actions">
-          <a href={APP_URL + (partner ? '/check-in/demo' : '/demo/puspa-jawa')}>{partner ? t.qr : t.trial} →</a>
+          <a href={APP_URL + (partner ? '/check-in/demo' : '/demo/' + design.id)}>{partner ? t.qr : t.trial + ' ' + design.name} →</a>
           {!partner && !contact.startsWith('https://wa.me/') &&
             <a href={orderChat({ plan: 'Undangan Digital' })} onClick={() => recordOrderChat(APP_URL)} target="_blank" rel="noopener noreferrer">{t.chat} ↗</a>}
           <a href={contact} target="_blank" rel="noopener noreferrer"
