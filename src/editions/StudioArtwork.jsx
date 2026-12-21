@@ -90,9 +90,11 @@ export default function StudioArtwork({ design, names, title, eyebrow, titleProp
     </PremiumArtwork>;
     const number = date?.match(/^\d{1,2}\b/)?.[0];
     const props = { design, names, Mark, attributes: attrs };
+    const centered = setting => !setting || (setting.objectPosition === '50% 50%' && setting.transform === 'scale(1)');
+    const wideSample = ['black-type', 'emerald', 'road'].includes(layout)
+        && primary === studioImage(design, 'cover', studioRoot, thumbnail) && centered(imageStyle);
     const focus = (url, setting) => {
-        if (!url || !url.startsWith(studioRoot + '/') || (setting &&
-            (setting.objectPosition !== '50% 50%' || setting.transform !== 'scale(1)'))) return setting;
+        if (!url || !url.startsWith(studioRoot + '/') || !centered(setting)) return setting;
         // Landscape cutouts need more headroom than the editor's centered crop.
         const position = {
             news: 2, daily: 10, film: 3, concert: 2, stone: 0, corners: 3,
@@ -101,7 +103,8 @@ export default function StudioArtwork({ design, names, title, eyebrow, titleProp
         return position == null ? setting : { ...setting, objectPosition: '50% ' + position + '%' };
     };
     const lights = ['castles', 'drawing'].includes(group) || ['prism','celestial','rose-noir','sable','sky','fan','pearl','storybook'].includes(layout);
-    return <div className="ed-art" data-edition={id} data-thumb={thumbnail || undefined} {...studioAttributes(id)}>
+    return <div className="ed-art" data-edition={id} data-thumb={thumbnail || undefined}
+        data-wide-sample={wideSample || undefined} {...studioAttributes(id)}>
         {background && <div className="st-field" aria-hidden="true">
             <img {...attrs} className="st-painting" src={background} alt=""/>
         </div>}

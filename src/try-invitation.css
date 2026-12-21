@@ -103,7 +103,7 @@
 .try-cover[data-look="dear-us"] .try-overline { font-size: 3.45cqi; letter-spacing: .13em; }
 .try-cover[data-look="dear-us"]::after { border: 1px dashed #82243c5c; }
 .try-people { position: absolute; inset: 32% 8% 25%; display: flex; justify-content: center; align-items: center; }
-.try-people img { object-fit: contain; width: 48%; height: 100%; transform: rotate(-7deg); }
+.try-people img { object-fit: cover; width: 48%; aspect-ratio: 1; border-radius: 50%; border: 1.1cqi solid #fffdf5; outline: .35cqi solid #82243c; transform: rotate(-7deg); }
 .try-people img + img { transform: rotate(7deg); }
 .try-people svg { width: 17%; position: absolute; top: 0; left: 40%; transform: rotate(-9deg); }
 .try-art > .ed-art { border-radius: inherit; }

@@ -57,6 +57,7 @@ export function LiveCover({ design, trial, locale, compact = false }) {
   const weekday = new Intl.DateTimeFormat(id ? 'id-ID' : 'en-GB', { weekday: 'long', timeZone: 'UTC' }).format(new Date(day));
   const serambi = design.id === 'serambi-biru';
   const dear = design.id === 'dear-us';
+  const [first, second] = dear ? [names[1], names[0]] : names;
   const widest = Math.max(...names.map(v => [...v].length));
   const length = names.join('').length;
   const stacked = serambi || length > 14;
@@ -66,8 +67,8 @@ export function LiveCover({ design, trial, locale, compact = false }) {
   return <div className="try-cover" data-look={design.id} data-stacked={stacked || undefined}
     style={{ '--name-size': size + 'cqi' }} aria-hidden="true">
     {dear ? <span className="try-people">
-        <img src={design.image} alt="" loading={loading}/>
         <img src="/assets/try/bride.webp" alt="" loading={loading}/>
+        <img src={design.image} alt="" loading={loading}/>
         <svg viewBox="0 0 80 70" fill="none" aria-hidden="true"><path d="M38 62C23 43 4 32 7 17c3-14 17-14 29 4C44-3 72 0 72 16c0 17-19 27-34 46Z" stroke="currentColor" strokeLinecap="round" strokeWidth="4.5"/></svg>
       </span> :
       <img className="try-paper" key={design.id} src={design.image} loading={loading} alt=""
@@ -75,7 +76,7 @@ export function LiveCover({ design, trial, locale, compact = false }) {
     {design.id === 'puspa-jawa' && <img className="try-envelope" src="/assets/try/envelope.webp" alt="" loading={loading} />}
     <span className="try-invitation-title">
       <span className="try-overline">{dear ? 'Two hearts, one happy day' : id ? 'Pernikahan' : 'The wedding of'}</span>
-      <span className="try-pair"><bdi>{names[0]}</bdi> <i>&amp;</i> <bdi>{names[1]}</bdi></span>
+      <span className="try-pair"><bdi>{first}</bdi> <i>&amp;</i> <bdi>{second}</bdi></span>
     </span>
     <time dateTime={day}><span>{weekday}</span><span>{date}<i/>{month}<i/>{year}</span></time>
   </div>;

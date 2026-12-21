@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { categories, editions, findDesigns, quickChoices, showroom, samples, cleanName, rememberTrial, readTrial, rememberDesign, sampleDay } from '../src/tryInvitation.js';
@@ -121,6 +122,21 @@ test('125 live designs have local covers and working quick choices in both langu
     assert.equal(new Set(choices).size, 4);
     assert.ok(choices.includes(design));
     assert.ok(findDesigns('all', design.name, false).includes(design));
+  }
+});
+
+test('the 82 photo previews open on distinct local WebP photographs', () => {
+  const portraits = editions.filter(design => !design.noPhoto);
+  assert.equal(portraits.length, 82);
+  const seen = new Set();
+  for (const design of portraits) {
+    const image = readFileSync('public' + design.image);
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+    assert.ok(image.length <= 216000, design.image);
+    const digest = createHash('sha256').update(image).digest('hex');
+    assert.ok(!seen.has(digest), design.id);
+    seen.add(digest);
+    if (design.second) assert.notDeepEqual(image, readFileSync('public' + design.second));
   }
 });
 

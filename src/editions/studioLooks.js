@@ -60,7 +60,7 @@ export const studioLooks = [
     },
     {
         id: 'lido', name: 'Lido', category: 'Editorial', layout: 'plein', group: 'posters',
-        palette: 'sea', face: 'fraunces', album: 'riviera', names: ['Mario', 'Vina'], day: '2027-08-22',
+        palette: 'sea', face: 'fraunces', album: 'riviera', alternateCover: true, names: ['Mario', 'Vina'], day: '2027-08-22',
         shortDescription: 'Foto pesisir memenuhi layar dengan judul majalah musim panas.', keywords: 'laut pantai biru italia',
     },
     {
@@ -80,7 +80,7 @@ export const studioLooks = [
     },
     {
         id: 'maple', name: 'Maple', category: 'Floral', layout: 'arch', group: 'frames',
-        palette: 'wine', face: 'allura', art: 'maple', album: 'orchard', names: ['Elo', 'Mira'], day: '2027-09-19',
+        palette: 'wine', face: 'allura', art: 'maple', album: 'maple', names: ['Elo', 'Mira'], day: '2027-09-19',
         shortDescription: 'Foto lengkung dalam dedaunan maple musim gugur.', keywords: 'merah coklat arch',
     },
     {
@@ -90,7 +90,7 @@ export const studioLooks = [
     },
     {
         id: 'petal-room', name: 'Petal Room', category: 'Floral', layout: 'window', group: 'frames',
-        palette: 'rose', face: 'ballet', art: 'lilac', album: 'hills', names: ['Elio', 'Yuna'], day: '2027-10-03',
+        palette: 'rose', face: 'ballet', art: 'lilac', album: 'maple', alternateCover: true, names: ['Elio', 'Yuna'], day: '2027-10-03',
         shortDescription: 'Foto dalam jendela tinggi yang dibuka seperti daun pintu.', keywords: 'ungu kupu jendela bunga',
     },
     {
@@ -100,7 +100,7 @@ export const studioLooks = [
     },
     {
         id: 'dalila', name: 'Dalila', category: 'Floral', layout: 'scallop', group: 'frames',
-        palette: 'sun', face: 'fraunces', art: 'daisy', album: 'orchard', names: ['Bimo', 'Cici'], day: '2027-10-17',
+        palette: 'sun', face: 'fraunces', art: 'daisy', album: 'indigo', alternateCover: true, names: ['Bimo', 'Cici'], day: '2027-10-17',
         shortDescription: 'Foto bertepi renda dan bunga daisy kuning.', keywords: 'romantis ceria pastel',
     },
     {
@@ -110,12 +110,12 @@ export const studioLooks = [
     },
     {
         id: 'solena', name: 'Solena', category: 'Floral', layout: 'medallion', group: 'frames',
-        palette: 'sun', face: 'allura', art: 'daisy', album: 'riviera', names: ['Ivan', 'Kalya'], day: '2027-10-31',
+        palette: 'sun', face: 'allura', art: 'daisy', album: 'riviera', alternateCover: true, names: ['Ivan', 'Kalya'], day: '2027-10-31',
         shortDescription: 'Bingkai perangko dengan bunga mentega dan cahaya pesisir.', keywords: 'kuning bunga retro perangko',
     },
     {
         id: 'blok-m', name: 'Blok M', category: 'Editorial', layout: 'grid', group: 'letters',
-        palette: 'slate', face: 'gilda', album: 'urban', names: ['Glen', 'Cia'], day: '2027-11-06',
+        palette: 'slate', face: 'gilda', album: 'city', names: ['Glen', 'Cia'], day: '2027-11-06',
         shortDescription: 'Potret hitam putih berbingkai kotak-kotak kertas milimeter.', keywords: 'kota jalan grafik modern monokrom',
     },
     {
@@ -125,7 +125,7 @@ export const studioLooks = [
     },
     {
         id: 'montagne', name: 'Montagne', category: 'Alam', layout: 'summit', group: 'frames',
-        palette: 'pine', face: 'prata', art: 'puncak', album: 'hills', names: ['Zaki', 'Kezia'], day: '2027-11-20',
+        palette: 'pine', face: 'prata', art: 'puncak', album: 'hills', alternateCover: true, names: ['Zaki', 'Kezia'], day: '2027-11-20',
         shortDescription: 'Lengkung puncak bersalju dengan potret di sela pinus.', keywords: 'pegunungan hijau kabut alam',
     },
     {
@@ -150,7 +150,7 @@ export const studioLooks = [
     },
     {
         id: 'rosetta', name: 'Rosetta', category: 'Floral', layout: 'blossom', group: 'posters',
-        palette: 'wine', face: 'cinzel', art: 'maple', album: 'cinema', names: ['Adri', 'Salsa'], day: '2027-06-20',
+        palette: 'wine', face: 'cinzel', art: 'maple', album: 'chemise', alternateCover: true, names: ['Adri', 'Salsa'], day: '2027-06-20',
         shortDescription: 'Daun merah menyibak potret dengan inisial berlapis.', keywords: 'mawar merah romantis sinema',
     },
     {
@@ -180,17 +180,17 @@ export const studioLooks = [
     },
     {
         id: 'bioskop', name: 'Bioskop', category: 'Editorial', layout: 'credits', group: 'posters',
-        palette: 'sepia', face: 'prata', album: 'cinema', names: ['Edo', 'Alma'], day: '2027-08-01',
+        palette: 'sepia', face: 'prata', album: 'cinema', alternateCover: true, names: ['Edo', 'Alma'], day: '2027-08-01',
         shortDescription: 'Poster film dengan judul bersusun dan semburat cahaya hangat.', keywords: 'film malam sinema coklat klasik',
     },
     {
         id: 'opalin', name: 'Opalin', category: 'Floral', layout: 'pearl', group: 'frames',
-        palette: 'lilac', face: 'wind', art: 'pearl', album: 'studio', names: ['Arsa', 'Celine'], day: '2027-08-07',
+        palette: 'lilac', face: 'wind', art: 'pearl', album: 'paper', names: ['Arsa', 'Celine'], day: '2027-08-07',
         shortDescription: 'Kilau mutiara, anggrek pastel dan potret studio dalam oval.', keywords: 'mutiara hologram ungu pastel',
     },
     {
         id: 'edisi-satu', name: 'Edisi Satu', category: 'Editorial', layout: 'magazine', group: 'posters',
-        palette: 'slate', face: 'bodoni', album: 'noir', names: ['Vincent', 'Lara'], day: '2027-08-15',
+        palette: 'slate', face: 'bodoni', album: 'matte', names: ['Vincent', 'Lara'], day: '2027-08-15',
         shortDescription: 'Sampul majalah monokrom dengan judul besar dan tanggal di sisi.', keywords: 'majalah fashion hitam putih minimalis',
     },
     {
@@ -201,7 +201,7 @@ export const studioLooks = [
     {
         id: 'melati-sore', name: 'Melati Sore', category: 'Adat', layout: 'garland', group: 'frames',
         palette: 'rose', face: 'great', art: 'rosewood', album: 'sunda', names: ['Rangga', 'Ratih'], day: '2027-08-29',
-        shortDescription: 'Siger Sunda dalam lingkar bunga merah muda.', keywords: 'sunda siger kebaya adat pink',
+        shortDescription: 'Potret pernikahan Sunda dalam lingkar bunga merah muda.', keywords: 'sunda siger kebaya adat pink',
     },
     {
         id: 'zaitun', name: 'Zaitun', category: 'Klasik', layout: 'olive', group: 'frames',
@@ -210,7 +210,7 @@ export const studioLooks = [
     },
     {
         id: 'garis', name: 'Garis', category: 'Minimalis', layout: 'mat', group: 'letters',
-        palette: 'linen', face: 'italiana', album: 'studio', names: ['Umar', 'Shana'], day: '2027-09-12',
+        palette: 'linen', face: 'italiana', album: 'studio', alternateCover: true, names: ['Umar', 'Shana'], day: '2027-09-12',
         shortDescription: 'Satu foto, sepasang garis dan ruang putih yang lapang.', keywords: 'modern simple putih bersih',
     },
     {
@@ -230,12 +230,12 @@ export const studioLooks = [
     },
     {
         id: 'colombe', name: 'Colombe', category: 'Floral', layout: 'dove', group: 'frames',
-        palette: 'rose', face: 'pinyon', art: 'meadow', album: 'orchard', names: ['Liam', 'Diandra'], day: '2027-10-10',
+        palette: 'rose', face: 'pinyon', art: 'meadow', album: 'ivory', alternateCover: true, names: ['Liam', 'Diandra'], day: '2027-10-10',
         shortDescription: 'Potret oval ditemani merpati dan bunga kosmos.', keywords: 'burung pink pastel romantis',
     },
     {
         id: 'midnight-ball', name: 'Midnight Ball', category: 'Luxury', layout: 'deco', group: 'frames',
-        palette: 'onyx', face: 'cinzel', art: 'onyx', album: 'noir', names: ['Reza', 'Naomi'], day: '2027-10-16',
+        palette: 'onyx', face: 'cinzel', art: 'onyx', album: 'chemise', names: ['Reza', 'Naomi'], day: '2027-10-16',
         shortDescription: 'Batu pualam hitam dan garis geometris emas membingkai foto.', keywords: 'art deco hitam emas pesta',
     },
     {
@@ -250,7 +250,7 @@ export const studioLooks = [
     },
     {
         id: 'halaman', name: 'Halaman', category: 'Minimalis', layout: 'fade', group: 'letters',
-        palette: 'linen', face: 'allura', album: 'studio', names: ['Ben', 'Irma'], day: '2027-11-07',
+        palette: 'linen', face: 'allura', album: 'silk', alternateCover: true, names: ['Ben', 'Irma'], day: '2027-11-07',
         shortDescription: 'Potret studio memudar perlahan ke kertas berwarna gading.', keywords: 'putih gradasi natural simple',
     },
     {
@@ -260,12 +260,12 @@ export const studioLooks = [
     },
     {
         id: 'kelabu', name: 'Kelabu', category: 'Editorial', layout: 'grain', group: 'posters',
-        palette: 'slate', face: 'wind', album: 'hills', names: ['Damar', 'Malika'], day: '2027-11-21',
+        palette: 'slate', face: 'wind', album: 'hills', alternateCover: true, names: ['Damar', 'Malika'], day: '2027-11-21',
         shortDescription: 'Tulisan tangan di atas film berbutir dengan bayang kelabu.', keywords: 'analog slate abu fotografi',
     },
     {
         id: 'serambi', name: 'Serambi', category: 'Luxury', layout: 'mihrab', group: 'frames',
-        palette: 'sand', face: 'viaoda', art: 'arabesque', album: 'hijab', names: ['Rafi', 'Alika'], day: '2027-11-27',
+        palette: 'sand', face: 'viaoda', art: 'arabesque', album: 'porch', names: ['Rafi', 'Alika'], day: '2027-11-27',
         shortDescription: 'Potret di bawah lengkung istana dengan pola bintang delapan.', keywords: 'muslim islami arab hijab krem akbar',
     },
     {
@@ -275,22 +275,22 @@ export const studioLooks = [
     },
     {
         id: 'elips', name: 'Elips', category: 'Minimalis', layout: 'sketch', group: 'frames',
-        palette: 'linen', face: 'alex', album: 'orchard', names: ['Kevin', 'Lia'], day: '2027-06-05',
+        palette: 'linen', face: 'alex', album: 'sitting', alternateCover: true, names: ['Kevin', 'Lia'], day: '2027-06-05',
         shortDescription: 'Garis oval yang digambar tangan di atas kertas putih.', keywords: 'sketsa tinta sederhana simple',
     },
     {
         id: 'falak', name: 'Falak', category: 'Luxury', layout: 'celestial', group: 'frames',
-        palette: 'navy', face: 'cinzel', art: 'falak', album: 'hijab', names: ['Ihsan', 'Humaira'], day: '2027-06-13',
+        palette: 'navy', face: 'cinzel', art: 'falak', album: 'porch', alternateCover: true, names: ['Ihsan', 'Humaira'], day: '2027-06-13',
         shortDescription: 'Sabit bulan dan sulur emas membingkai pasangan di langit biru malam.', keywords: 'islami hijab muslim bulan bintang',
     },
     {
         id: 'sahara', name: 'Sahara', category: 'Klasik', layout: 'sandstone', group: 'frames',
-        palette: 'sand', face: 'gilda', album: 'palace', names: ['Hafiz', 'Tasya'], day: '2027-06-19',
+        palette: 'sand', face: 'gilda', album: 'palace', alternateCover: true, names: ['Hafiz', 'Tasya'], day: '2027-06-19',
         shortDescription: 'Sepasang lengkung berlapis dan foto berlatar batu pasir.', keywords: 'coklat pasir krem elegan klasik',
     },
     {
         id: 'beatrice', name: 'Beatrice', category: 'Klasik', layout: 'cameo-line', group: 'frames',
-        palette: 'linen', face: 'bodoni', album: 'riviera', names: ['Tio', 'Beata'], day: '2027-06-27',
+        palette: 'linen', face: 'bodoni', album: 'volga', names: ['Tio', 'Beata'], day: '2027-06-27',
         shortDescription: 'Oval ramping, untaian manik dan garis halus di atas gading.', keywords: 'putih oval klasik art deco',
     },
     {
@@ -305,12 +305,12 @@ export const studioLooks = [
     },
     {
         id: 'hanami', name: 'Hanami', category: 'Floral', layout: 'sakura', group: 'frames',
-        palette: 'rose', face: 'paris', art: 'sakura', album: 'studio', names: ['Hiro', 'Nami'], day: '2027-07-17',
+        palette: 'rose', face: 'paris', art: 'sakura', album: 'paper', alternateCover: true, names: ['Hiro', 'Nami'], day: '2027-07-17',
         shortDescription: 'Bunga sakura gugur di sekeliling foto dalam bingkai emas.', keywords: 'putri jepang pink musim semi',
     },
     {
         id: 'jam-biru', name: 'Jam Biru', category: 'Editorial', layout: 'indigo', group: 'letters',
-        palette: 'navy', face: 'corinthia', album: 'night', names: ['Arga', 'Vivi'], day: '2027-07-25',
+        palette: 'navy', face: 'corinthia', album: 'night', alternateCover: true, names: ['Arga', 'Vivi'], day: '2027-07-25',
         shortDescription: 'Robekan kertas biru tua membingkai foto setelah matahari tenggelam.', keywords: 'malam indigo biru kolase',
     },
     {
@@ -325,17 +325,17 @@ export const studioLooks = [
     },
     {
         id: 'rossa-luce', name: 'Rossa Luce', category: 'Luxury', layout: 'rose-arch', group: 'court',
-        palette: 'linen', face: 'moontime', art: 'ruby', album: 'vows', names: ['Dennis', 'Celine'], day: '2027-07-10',
+        palette: 'linen', face: 'moontime', art: 'ruby', album: 'vows', alternateCover: true, names: ['Dennis', 'Celine'], day: '2027-07-10',
         shortDescription: 'Mawar rubi, lengkung mutiara dan potret yang memudar ke putih.', keywords: 'putih merah mawar klasik',
     },
     {
         id: 'cabaret', name: 'Cabaret', category: 'Luxury', layout: 'rose-noir', group: 'court',
-        palette: 'black', face: 'ballet', art: 'gala', album: 'ballroom', names: ['Andre', 'Clarissa'], day: '2027-07-18',
+        palette: 'black', face: 'ballet', art: 'gala', album: 'ballroom', alternateCover: true, names: ['Andre', 'Clarissa'], day: '2027-07-18',
         shortDescription: 'Potret bergaya panggung dalam oval hitam dengan mawar merah.', keywords: 'hitam emas formal pesta',
     },
     {
         id: 'prameswari', name: 'Prameswari', category: 'Adat', layout: 'court', group: 'court',
-        palette: 'bronze', face: 'garamond', art: 'pendopo', album: 'keraton', names: ['Satya', 'Ajeng'], day: '2027-07-24',
+        palette: 'bronze', face: 'garamond', art: 'pendopo', album: 'joglo', names: ['Satya', 'Ajeng'], day: '2027-07-24',
         shortDescription: 'Atap joglo dan ornamen biru membingkai foto adat Jawa.', keywords: 'surakarta solo pengantin jawa tradisi',
     },
     {
@@ -355,28 +355,28 @@ export const studioLooks = [
     },
     {
         id: 'harian', name: 'Harian', category: 'Editorial', layout: 'daily', group: 'gallery',
-        palette: 'sand', face: 'garamond', album: 'library', names: ['Omar', 'Sila'], day: '2027-08-21',
+        palette: 'sand', face: 'garamond', album: 'library', alternateCover: true, names: ['Omar', 'Sila'], day: '2027-08-21',
         shortDescription: 'Masthead ala koran, inisial besar dan kertas warna kopi.', keywords: 'berita koran majalah vintage',
     },
     {
         id: 'house-of-two', name: 'House of Two', category: 'Editorial', layout: 'runway', group: 'gallery',
         palette: 'black', face: 'bodoni', album: 'mode', names: ['Deon', 'Yeri'], day: '2027-08-29',
-        shortDescription: 'Hitam, kacamata, dan tipografi runway di atas potret.', keywords: 'fashion minimalis hitam putih',
+        shortDescription: 'Paduan hitam putih dan kacamata gelap bergaya runway.', keywords: 'fashion minimalis hitam putih',
     },
     {
         id: 'lembar-kota', name: 'Lembar Kota', category: 'Minimalis', layout: 'news', group: 'gallery',
-        palette: 'linen', face: 'enca', album: 'urban', names: ['Gilang', 'Anna'], day: '2027-09-04',
+        palette: 'linen', face: 'enca', album: 'city', alternateCover: true, names: ['Gilang', 'Anna'], day: '2027-09-04',
         shortDescription: 'Potret lebar dan cetakan tebal seperti halaman koran.', keywords: 'koran tipografi putih kota',
     },
     {
         id: 'giada', name: 'Giada', category: 'Floral', layout: 'jade', group: 'court',
-        palette: 'emerald', face: 'infant', art: 'botanica', album: 'studio', names: ['Alwin', 'Nabila'], day: '2027-09-12',
+        palette: 'emerald', face: 'infant', art: 'botanica', album: 'silk', names: ['Alwin', 'Nabila'], day: '2027-09-12',
         shortDescription: 'Putih melati dan hijau zamrud dengan inisial senada.', keywords: 'hijau bunga putih',
     },
     {
         id: 'semburat', name: 'Semburat', category: 'Minimalis', layout: 'mist', group: 'suite',
         palette: 'linen', face: 'carattere', album: 'sitting', names: ['Gibran', 'Dewi'], day: '2027-09-18',
-        shortDescription: 'Foto duduk dan kaligrafi tipis di antara bayangan lembut.', keywords: 'romantis terang duduk studio',
+        shortDescription: 'Foto di bangku taman dan kaligrafi tipis di antara bayangan lembut.', keywords: 'romantis terang duduk studio',
     },
     {
         id: 'pop-date', name: 'Pop Date', category: 'Editorial', layout: 'concert', group: 'gallery',
@@ -385,47 +385,47 @@ export const studioLooks = [
     },
     {
         id: 'seruni-langit', name: 'Seruni Langit', category: 'Floral', layout: 'sky', group: 'court',
-        palette: 'ice', face: 'estonia', art: 'sky', album: 'orchard', names: ['David', 'Selvi'], day: '2027-10-02',
+        palette: 'ice', face: 'estonia', art: 'sky', album: 'garden', alternateCover: true, names: ['David', 'Selvi'], day: '2027-10-02',
         shortDescription: 'Bingkai awan dan seruni biru di sekeliling foto taman.', keywords: 'bunga biru muda pastel',
     },
     {
         id: 'hortensia', name: 'Hortensia', category: 'Floral', layout: 'wreath', group: 'court',
-        palette: 'sage', face: 'garamond', art: 'hydra', album: 'garden', names: ['Rizal', 'Elma'], day: '2027-10-10',
+        palette: 'sage', face: 'garamond', art: 'hydra', album: 'orchard', alternateCover: true, names: ['Rizal', 'Elma'], day: '2027-10-10',
         shortDescription: 'Karangan hydrangea mengitari potret kebun yang bundar.', keywords: 'hijau pastel bunga',
     },
     {
         id: 'aksen', name: 'Aksen', category: 'Minimalis', layout: 'black-type', group: 'suite',
-        palette: 'linen', face: 'italiana', album: 'sitting', names: ['Vito', 'Uma'], day: '2027-10-16',
+        palette: 'linen', face: 'italiana', album: 'silk', alternateCover: true, names: ['Vito', 'Uma'], day: '2027-10-16',
         shortDescription: 'Inisial hitam bertumpuk di atas foto warna kapur.', keywords: 'modern monogram hitam',
     },
     {
         id: 'kontras', name: 'Kontras', category: 'Editorial', layout: 'white-type', group: 'suite',
-        palette: 'black', face: 'italiana', album: 'mode', names: ['Faris', 'Anet'], day: '2027-10-24',
+        palette: 'black', face: 'italiana', album: 'chemise', alternateCover: true, names: ['Faris', 'Anet'], day: '2027-10-24',
         shortDescription: 'Inisial putih dengan cahaya lampu studio di atas hitam.', keywords: 'minimalis monogram fashion',
     },
     {
         id: 'haluan', name: 'Haluan', category: 'Klasik', layout: 'caption', group: 'suite',
-        palette: 'slate', face: 'gilda', album: 'noir', names: ['Erwin', 'Della'], day: '2027-10-30',
+        palette: 'slate', face: 'gilda', album: 'matte', alternateCover: true, names: ['Erwin', 'Della'], day: '2027-10-30',
         shortDescription: 'Keterangan kecil dan lambang nama di atas foto monokrom.', keywords: 'inisial putih hitam elegan',
     },
     {
         id: 'merak-langit', name: 'Merak Langit', category: 'Floral', layout: 'blue-bird', group: 'court',
-        palette: 'china', face: 'infant', art: 'peacock', album: 'sunda', names: ['Ramdan', 'Amira'], day: '2027-11-07',
+        palette: 'china', face: 'infant', art: 'peacock', album: 'sumedang', names: ['Ramdan', 'Amira'], day: '2027-11-07',
         shortDescription: 'Merak biru dan taman cat air membingkai gerbang berinisial.', keywords: 'gerbang biru merak adat sunda',
     },
     {
         id: 'merak-senja', name: 'Merak Senja', category: 'Floral', layout: 'pink-bird', group: 'court',
-        palette: 'rose', face: 'prata', art: 'dahlia', album: 'orchard', names: ['Ravel', 'Tia'], day: '2027-11-13',
+        palette: 'rose', face: 'prata', art: 'dahlia', album: 'jasmine', names: ['Ravel', 'Tia'], day: '2027-11-13',
         shortDescription: 'Gerbang merah muda dan taman dahlia menemani foto.', keywords: 'merak pink gerbang bunga',
     },
     {
         id: 'veloce', name: 'Veloce', category: 'Editorial', layout: 'road', group: 'gallery',
         palette: 'onyx', face: 'viaoda', album: 'road', names: ['Ian', 'Ghea'], day: '2027-11-21',
-        shortDescription: 'Lampu belakang merah dan potret berkendara di jalan pesisir.', keywords: 'mobil merah otomotif roadtrip',
+        shortDescription: 'Mobil klasik beratap terbuka dan aksen merah bergaya poster perjalanan.', keywords: 'mobil merah otomotif roadtrip',
     },
     {
         id: 'agave', name: 'Agave', category: 'Alam', layout: 'jungle', group: 'court',
-        palette: 'pine', face: 'gilda', art: 'palm', album: 'garden', names: ['Pandu', 'Asri'], day: '2027-11-27',
+        palette: 'pine', face: 'gilda', art: 'palm', album: 'garden', alternateCover: true, names: ['Pandu', 'Asri'], day: '2027-11-27',
         shortDescription: 'Lengkung hijau gelap di antara anggrek dan palem.', keywords: 'tropis hijau tanaman minimal',
     },
     {
@@ -435,12 +435,12 @@ export const studioLooks = [
     },
     {
         id: 'bara', name: 'Bara', category: 'Luxury', layout: 'emblem', group: 'court',
-        palette: 'sepia', face: 'infant', art: 'gala', album: 'cinema', names: ['Iqbal', 'Anjani'], day: '2027-07-03',
+        palette: 'sepia', face: 'infant', art: 'gala', album: 'cinema', alternateCover: true, names: ['Iqbal', 'Anjani'], day: '2027-07-03',
         shortDescription: 'Ornamen emas dan potret bercahaya di atas latar warna kopi.', keywords: 'hitam emas gelap',
     },
     {
         id: 'kelana-daun', name: 'Kelana Daun', category: 'Alam', layout: 'cutout', group: 'court',
-        palette: 'sage', face: 'petit', art: 'palm', album: 'hijab', names: ['Naufal', 'Raisa'], day: '2027-07-11',
+        palette: 'sage', face: 'petit', art: 'palm', album: 'indigo', names: ['Naufal', 'Raisa'], day: '2027-07-11',
         shortDescription: 'Lengkung daun zaitun dan pasangan berhijab di atas kertas gading.', keywords: 'islami muslim hijab daun hijau',
     },
     {
@@ -450,7 +450,7 @@ export const studioLooks = [
     },
     {
         id: 'biru-embun', name: 'Biru Embun', category: 'Floral', layout: 'corners', group: 'court',
-        palette: 'ice', face: 'viaoda', art: 'sky', album: 'studio', names: ['Nadim', 'Aulia'], day: '2027-07-25',
+        palette: 'ice', face: 'viaoda', art: 'sky', album: 'satin', alternateCover: true, names: ['Nadim', 'Aulia'], day: '2027-07-25',
         shortDescription: 'Biru dan perak di sudut kertas dengan judul asimetris.', keywords: 'bunga biru salju',
     },
     {
@@ -460,22 +460,22 @@ export const studioLooks = [
     },
     {
         id: 'taru', name: 'Taru', category: 'Klasik', layout: 'pastel', group: 'suite',
-        palette: 'lilac', face: 'infant', art: 'abstract', album: 'sitting', names: ['Chandra', 'Rani'], day: '2027-08-08',
+        palette: 'lilac', face: 'infant', art: 'abstract', album: 'sitting', alternateCover: true, names: ['Chandra', 'Rani'], day: '2027-08-08',
         shortDescription: 'Cetakan studio dalam bingkai persegi lembut warna lavender.', keywords: 'lilac pink ungu pastel',
     },
     {
         id: 'kembang-teh', name: 'Kembang Teh', category: 'Adat', layout: 'emerald', group: 'gallery',
-        palette: 'forest', face: 'alex', album: 'tea', names: ['Agung', 'Citra'], day: '2027-08-14',
-        shortDescription: 'Kebaya hijau dan album yang terbuka seperti lembar kontak.', keywords: 'sunda jawa kebaya hijau foto',
+        palette: 'forest', face: 'alex', album: 'batik', names: ['Agung', 'Citra'], day: '2027-08-14',
+        shortDescription: 'Potret berkebaya dan batik dalam album hijau yang terbuka seperti lembar kontak.', keywords: 'batik jawa kebaya hijau foto',
     },
     {
         id: 'milieu', name: 'Milieu', category: 'Editorial', layout: 'quiet', group: 'gallery',
-        palette: 'slate', face: 'moontime', album: 'urban', names: ['Johan', 'Feli'], day: '2027-08-22',
+        palette: 'slate', face: 'moontime', album: 'urban', alternateCover: true, names: ['Johan', 'Feli'], day: '2027-08-22',
         shortDescription: 'Tulisan tangan putih dengan dua garis pada foto kota.', keywords: 'abu hitam modern',
     },
     {
         id: 'sinema-kota', name: 'Sinema Kota', category: 'Editorial', layout: 'strip', group: 'gallery',
-        palette: 'onyx', face: 'alex', album: 'ballroom', names: ['Ryo', 'Lola'], day: '2027-08-28',
+        palette: 'onyx', face: 'alex', album: 'ballroom', alternateCover: true, names: ['Ryo', 'Lola'], day: '2027-08-28',
         shortDescription: 'Tiga bingkai film melintang di atas kertas gelap.', keywords: 'film analog hitam foto kolase',
     },
     {
@@ -485,42 +485,42 @@ export const studioLooks = [
     },
     {
         id: 'dusk', name: 'Dusk', category: 'Alam', layout: 'paper-sun', group: 'suite',
-        palette: 'sand', face: 'garamond', album: 'sunset', names: ['Noel', 'Kania'], day: '2027-09-11',
+        palette: 'sand', face: 'garamond', album: 'dusk', names: ['Noel', 'Kania'], day: '2027-09-11',
         shortDescription: 'Pemandangan pantai pada kartu bersudut lengkung.', keywords: 'senja pasir sunset',
     },
     {
         id: 'pualam', name: 'Pualam', category: 'Minimalis', layout: 'stone', group: 'suite',
-        palette: 'sand', face: 'italiana', art: 'ivory', album: 'studio', names: ['Ferdi', 'Karen'], day: '2027-09-19',
+        palette: 'sand', face: 'italiana', art: 'ivory', album: 'satin', names: ['Ferdi', 'Karen'], day: '2027-09-19',
         shortDescription: 'Nama berinisial tipis dan potret pada lempeng pualam.', keywords: 'marmer putih emas',
     },
     {
         id: 'madera', name: 'Madera', category: 'Klasik', layout: 'botany', group: 'court',
-        palette: 'sepia', face: 'corinthia', art: 'twigs', album: 'tea', names: ['Aris', 'Ria'], day: '2027-09-25',
+        palette: 'sepia', face: 'corinthia', art: 'twigs', album: 'tea', alternateCover: true, names: ['Aris', 'Ria'], day: '2027-09-25',
         shortDescription: 'Daun kering dan lengkung cokelat tua untuk foto tradisional.', keywords: 'daun bumi hangat kayu',
     },
     {
         id: 'malam-laut', name: 'Malam Laut', category: 'Klasik', layout: 'twilight', group: 'court',
-        palette: 'navy', face: 'pinyon', art: 'delft', album: 'palace', names: ['Aren', 'Louisa'], day: '2027-10-03',
+        palette: 'navy', face: 'pinyon', art: 'delft', album: 'palace', alternateCover: true, names: ['Aren', 'Louisa'], day: '2027-10-03',
         shortDescription: 'Tinta biru malam dengan ukiran putih dan potret berkubah.', keywords: 'navy sulur daun',
     },
     {
         id: 'juliet', name: 'Juliet', category: 'Floral', layout: 'rose-light', group: 'gallery',
         palette: 'wine', face: 'moontime', album: 'ruby', names: ['Marco', 'Julia'], day: '2027-10-09',
-        shortDescription: 'Potret di taman mawar merah dengan kaligrafi putih.', keywords: 'merah roses romantis',
+        shortDescription: 'Potret di bawah pepohonan dengan bingkai mawar dan kaligrafi putih.', keywords: 'merah roses romantis',
     },
     {
         id: 'sage-house', name: 'Sage House', category: 'Minimalis', layout: 'terrace', group: 'suite',
-        palette: 'sage', face: 'prata', art: 'sprig', album: 'hijab', names: ['Aziz', 'Qiana'], day: '2027-10-17',
+        palette: 'sage', face: 'prata', art: 'sprig', album: 'ivory', names: ['Aziz', 'Qiana'], day: '2027-10-17',
         shortDescription: 'Ranting sage di tepi lengkung putih dengan bingkai tipis.', keywords: 'hijab daun hijau minimal putih',
     },
     {
         id: 'pasir-senja', name: 'Pasir Senja', category: 'Alam', layout: 'quartz', group: 'suite',
-        palette: 'peach', face: 'estonia', art: 'abstract', album: 'sunset', names: ['Mika', 'Anisa'], day: '2027-10-23',
+        palette: 'peach', face: 'estonia', art: 'abstract', album: 'dusk', alternateCover: true, names: ['Mika', 'Anisa'], day: '2027-10-23',
         shortDescription: 'Potret senja di atas kertas dengan sapuan terakota.', keywords: 'coklat krem abstrak pastel',
     },
     {
         id: 'benang', name: 'Benang', category: 'Minimalis', layout: 'ribbon-strip', group: 'gallery',
-        palette: 'linen', face: 'infant', album: 'studio', names: ['Arman', 'Stella'], day: '2027-10-31',
+        palette: 'linen', face: 'infant', album: 'studio', alternateCover: true, names: ['Arman', 'Stella'], day: '2027-10-31',
         shortDescription: 'Jajaran cetakan kecil di tepi foto berlatar putih.', keywords: 'kolase album bersih putih',
     },
     {
@@ -689,7 +689,11 @@ export function studioAttributes(id) {
 // Only internal catalog IDs form file paths. Never derive filenames from a query.
 export function studioFile(look, role) {
     if (role === 'art' || (role === 'cover' && !look.album)) return 'art/' + look.art;
-    if (look.album) return 'albums/' + look.album + '/' + role;
+    if (look.album) {
+        // A session can share portraits while each design opens on its own photograph.
+        const file = role === 'cover' && look.alternateCover ? 'cover-' + look.id : role;
+        return 'albums/' + look.album + '/' + file;
+    }
     if (role === 'scene') return 'views/' + look.art;
     return 'studies/' + look.study + '/' + role;
 }
