@@ -1,6 +1,13 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useLayoutEffect, useRef, version } from 'react';
+import { studioLook } from './studioLooks.js';
+import StudioArtwork from './StudioArtwork.jsx';
 import './edition-artwork.css';
+import './studio-artwork.css';
+import './studio-frames.css';
+import './studio-editorial.css';
+import './studio-suite.css';
+import './studio-motion.css';
 
 const useMeasure = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const priority = version.startsWith('18.') ? 'fetchpriority' : 'fetchPriority';
@@ -21,9 +28,9 @@ function Lettering({ word, look }) {
     return <bdi><em style={{ marginRight: gap / 100 + 'em' }}>{capital}</em>{word.slice(1)}</bdi>;
 }
 
-export function EditionNames({ look, names, title }) {
+export function EditionNames({ look, names, title, stack = false }) {
     const words = (title ? [title] : names).filter(Boolean);
-    const stacked = words.length === 2 && (look === 'after-hours' || words.join('').length > 14);
+    const stacked = words.length === 2 && (stack || look === 'after-hours' || words.join('').length > 14);
     const ref = useRef(null);
     const label = words.join(' & ');
     useMeasure(() => {
@@ -35,7 +42,7 @@ export function EditionNames({ look, names, title }) {
         const fit = () => {
             if (!active || !box?.clientWidth) return;
             box.style.removeProperty('--ed-fit');
-            const width = box.clientWidth * (look === 'velluto' ? .88 : .95);
+            const width = box.clientWidth * (look === 'velluto' || studioLook(look) ? .88 : .95);
             const scale = Array.from(box.children).reduce((min, child) => {
                 if (child.tagName !== 'SPAN') return min;
                 const styles = getComputedStyle(child);
@@ -78,7 +85,11 @@ function Envelope({ src, second, seal, loading, imageStyle, secondStyle, date })
 // Kept identical in the storefront and guest renderer. Only the page owns
 // navigation, music, guest identity, image URLs and the price of an order.
 export default function EditionArtwork({ look, names, title, eyebrow, titleProps, eyebrowProps, date, src,
-    imageStyle, secondStyle, second, seal, thumbnail = false, children, heading = 'div' }) {
+    imageStyle, secondStyle, second, seal, thumbnail = false, children, heading = 'div', studioRoot }) {
+    const design = studioLook(look);
+    if (design) return <StudioArtwork {...{ design, names, title, eyebrow, titleProps, eyebrowProps, date,
+        src, imageStyle, secondStyle, second, thumbnail, heading, studioRoot, priority }}
+        Names={EditionNames} Mark={EditionMark}>{children}</StudioArtwork>;
     const veil = look === 'velluto';
     const film = look === 'after-hours';
     const headingText = eyebrow || (look === 'larasati' ? 'Pernikahan' : 'The Wedding of');

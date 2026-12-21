@@ -1,11 +1,61 @@
+import { studioHighlights, studioImage, studioLooks, twoPrints } from './editions/studioLooks.js';
+
+export const studioRoot = '/assets/try/studio';
+export const categories = {
+  traditional: ['Adat', 'Traditional'], floral: ['Floral', 'Floral'], editorial: ['Editorial', 'Editorial'],
+  illustration: ['Ilustrasi', 'Illustrated'], classic: ['Klasik', 'Classic'], luxury: ['Luxury', 'Luxury'],
+  minimal: ['Minimalis', 'Minimal'], nature: ['Alam', 'Nature'],
+};
+
+const labels = Object.keys(categories);
+const looks = studioLooks.map(look => {
+  const category = labels.find(key => categories[key][0] === look.category);
+  return {
+    id: look.id, name: look.name, names: look.names, day: look.day,
+    category, label: categories[category], noPhoto: !look.album,
+    keywords: [look.keywords, look.shortDescription].join(' '),
+    image: studioImage(look, 'cover', studioRoot),
+    swatch: studioImage(look, look.art ? 'art' : 'cover', studioRoot, true),
+    second: twoPrints(look) ? studioImage(look, 'scene', studioRoot) : undefined,
+  };
+});
+
 // Keep sample names and dates aligned with DashboardWedding's public examples.
 // Designs without a customer photo still have a complete opening.
-export const editions = [
-  { id: 'villa-fiore', name: 'Villa Fiore', category: 'floral', image: '/assets/try/editions/villa-fiore.webp', names: ['Adrian', 'Nara'], day: '2027-06-06', label: ['Taman cat air', 'Watercolor'] },
+const originals = [
+  { id: 'villa-fiore', noPhoto: true, name: 'Villa Fiore', category: 'floral', image: '/assets/try/editions/villa-fiore.webp', names: ['Adrian', 'Nara'], day: '2027-06-06', label: ['Taman cat air', 'Watercolor'] },
   { id: 'after-hours', name: 'After Hours', category: 'editorial', image: '/assets/try/editions/after-hours.webp', names: ['Arsen', 'Luna'], day: '2027-09-18', label: ['Foto sinematik', 'Cinematic'] },
-  { id: 'larasati', name: 'Larasati', category: 'traditional', image: '/assets/try/editions/larasati.webp', names: ['Satria', 'Dyah'], day: '2027-10-16', label: ['Adat Jawa', 'Javanese'] },
-  { id: 'velluto', name: 'Velluto', category: 'classic', image: '/assets/try/editions/velluto.webp', names: ['Theo', 'Elise'], day: '2027-11-21', label: ['Surat & foto', 'Photo letter'] },
+  { id: 'larasati', noPhoto: true, name: 'Larasati', category: 'traditional', image: '/assets/try/editions/larasati.webp', names: ['Satria', 'Dyah'], day: '2027-10-16', label: ['Adat Jawa', 'Javanese'] },
+  { id: 'velluto', second: '/assets/try/editions/velluto-scene.webp', name: 'Velluto', category: 'classic', image: '/assets/try/editions/velluto.webp', names: ['Theo', 'Elise'], day: '2027-11-21', label: ['Surat & foto', 'Photo letter'] },
 ];
+
+const top = studioHighlights.map(id => looks.find(look => look.id === id));
+export const editions = [...top, ...originals, ...looks.filter(look => !studioHighlights.includes(look.id))];
+export const quickDesigns = top.slice(0, 4);
+
+export function quickChoices(design) {
+  return quickDesigns.includes(design) ? quickDesigns : [...quickDesigns.slice(0, 3), design];
+}
+
+// The first row always spans several styles. Keep the rest of the catalog
+// out of the landing page HTML until a visitor asks to see a category.
+export function showroom(category) {
+  if (category === 'all') return [...quickDesigns, top[5], top[7], top[11], originals[3]];
+  return editions.filter(d => d.category === category).slice(0, 7);
+}
+
+const normalize = value => value.trim().toLocaleLowerCase('id').normalize('NFD')
+  .replace(/\p{M}/gu, '').replace(/-/g, ' ');
+const searchTerms = new Map(editions.map(d => [d.id, normalize([
+  d.name, d.id, ...d.label, ...categories[d.category], d.keywords,
+  d.noPhoto ? 'tanpa foto no photo' : '',
+].join(' '))]));
+
+export function findDesigns(category, query, noPhoto) {
+  const words = normalize(query).split(/\s+/);
+  return editions.filter(d => (category === 'all' || d.category === category)
+    && (!noPhoto || d.noPhoto) && words.every(word => searchTerms.get(d.id).includes(word)));
+}
 
 // Previous campaigns keep their original landing destination when explicitly requested.
 export const samples = [

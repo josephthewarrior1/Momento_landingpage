@@ -9,7 +9,7 @@ import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
 import { orderChat, priceFor } from './inquiry.js';
 import './storefront.css';
-import { editions } from './tryInvitation.js';
+import { categories, showroom } from './tryInvitation.js';
 import { LiveCover, TryInvitation, useTrial } from './TryInvitation.jsx';
 
 const asset = name => `/assets/landing/${name}`;
@@ -82,7 +82,6 @@ function useStorefrontCatalog() {
   return catalog;
 }
 
-const DESIGNS = editions;
 const demo = design => app('/demo/' + design.id);
 
 function Hero({ t, locale, setLocale, catalog, trial }) {
@@ -96,15 +95,15 @@ function Collection({ t, catalog, locale, trial }) {
   const [category, setCategory] = useState('all');
   const id = locale === 'id';
   const price = startingPrice(catalog);
-  const visible = category === 'all' ? DESIGNS : DESIGNS.filter(d => d.category === category);
+  const visible = showroom(category);
   const customTemplates = getCustomTemplates(category);
-  const categoryName = { traditional: 'Adat', classic: 'Klasik', floral: 'Floral', editorial: 'Editorial' }[category];
+  const categoryName = categories[category]?.[0];
   const catalogLink = app('/koleksi' + (categoryName ? '?category=' + categoryName : ''));
   return <section className="showroom bl-container" id="designs" aria-labelledby="showroom-title">
     <div className="showroom-heading">
       <div>
-        <h2 id="showroom-title">{id ? 'Empat gaya undangan' : 'Four invitation styles'}</h2>
-        <p>{id ? 'Nama kalian langsung tampil di keempat desain. Ketuk sampul untuk membuka undangan lengkap.' : 'Tap a cover to see the full invitation. We’ll use your names across all four styles.'}</p>
+        <h2 id="showroom-title">{id ? 'Desain pilihan' : 'Featured designs'}</h2>
+        <p>{id ? 'Ketuk sampul untuk melihat undangan lengkap dengan nama kalian.' : 'Tap a cover to open the full invitation with your names.'}</p>
       </div>
       <form className="showroom-search" action={app('/koleksi')} method="get" role="search">
         <input type="search" name="q" maxLength={80}
@@ -115,8 +114,8 @@ function Collection({ t, catalog, locale, trial }) {
     </div>
     <div className="showroom-toolbar">
       <div className="showroom-options" role="group" aria-label={id ? 'Saring contoh' : 'Filter samples'}>
-        {['all', 'traditional', 'classic', 'floral', 'editorial', 'exclusive'].map(key =>
-          <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === 'exclusive' ? 'Custom' : t[key]}</button>)}
+        {['all', ...Object.keys(categories), 'exclusive'].map(key =>
+          <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === 'exclusive' ? 'Custom' : (categories[key]?.[id ? 0 : 1] || t[key])}</button>)}
       </div>
       <a className="showroom-all" href={app('/koleksi')}>{t.collectionLink}<Icon name="arrow" size={17} /></a>
     </div>
@@ -126,7 +125,7 @@ function Collection({ t, catalog, locale, trial }) {
           <LiveCover design={design} trial={trial} locale={locale} compact />
         </a>
         <div className="bl-template-info">
-          <div className="showroom-name"><h3>{design.name}</h3><span>{t[design.category]}</span></div>
+          <div className="showroom-name"><h3>{design.name}</h3><span>{categories[design.category][id ? 0 : 1]}</span></div>
           <a className="showroom-price" href={app('/paket?template=' + design.id)}>
             {price ? (id ? 'Mulai ' : 'From ') + price : t.plans}
           </a>
@@ -139,7 +138,7 @@ function Collection({ t, catalog, locale, trial }) {
       {categoryName && <a className="bl-catalog-tile" href={catalogLink}>
         <img src={asset('atelier-couple-3.webp')} alt="" loading="lazy" />
         <strong>{t.more}</strong>
-        <span>{categoryName ? (id ? 'Semua ' : 'All ') + t[category] : t.collectionLink}<Icon name="arrow" size={16} /></span>
+        <span>{categoryName ? (id ? 'Semua ' : 'All ') + categories[category][id ? 0 : 1] : t.collectionLink}<Icon name="arrow" size={16} /></span>
       </a>}
     </div>}
     {!!customTemplates.length && customTemplates.map(design =>
@@ -158,7 +157,7 @@ function Collection({ t, catalog, locale, trial }) {
         </div>
       </article>)}
     <nav className="showroom-more" aria-label={t.collectionLink}>
-      {editions.map(design => <a key={design.id} href={demo(design)}>{design.name}</a>)}
+      {showroom('all').map(design => <a key={design.id} href={demo(design)}>{design.name}</a>)}
     </nav>
   </section>;
 }

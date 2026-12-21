@@ -1,6 +1,7 @@
+import { existsSync } from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { samples, cleanName, rememberTrial, readTrial, rememberDesign, sampleDay } from '../src/tryInvitation.js';
+import { categories, editions, findDesigns, quickChoices, showroom, samples, cleanName, rememberTrial, readTrial, rememberDesign, sampleDay } from '../src/tryInvitation.js';
 import { recordNameTrial } from '../src/publicFunnel.js';
 
 const key = 'momento.demo-details.v1';
@@ -35,7 +36,7 @@ test('a blocked storage API or damaged record cannot break the public preview', 
   const client = { get sessionStorage() { throw new Error('blocked'); } };
   assert.equal(rememberTrial({ groomName:'A', brideName:'B' }, client), false);
   assert.doesNotThrow(() => rememberDesign('dear-us', client));
-  assert.equal(readTrial(client).design, 'villa-fiore');
+  assert.equal(readTrial(client).design, 'astra');
   const broken = browser();
   broken.data.set(key, 'bad JSON');
   assert.equal(readTrial(broken).groomName, '');
@@ -103,4 +104,39 @@ test('changing a campaign cover survives Back and reload even without web storag
   client.location = new URL('https://momento.id/?utm_source=instagram');
   rememberDesign('serambi-biru', client);
   assert.equal(client.location.href, 'https://momento.id/?utm_source=instagram');
+});
+
+test('119 live designs have local covers and working quick choices in both languages', () => {
+  assert.equal(editions.length, 119);
+  assert.equal(new Set(editions.map(d => d.id)).size, editions.length);
+  assert.equal(new Set(editions.map(d => d.name)).size, editions.length);
+  for (const design of editions) {
+    assert.ok(design.label[0] && design.label[1]);
+    assert.ok(categories[design.category]);
+    for (const url of [design.image, design.swatch, design.second].filter(Boolean)) {
+      assert.match(url, /^\/assets\/try\/[a-z0-9/-]+\.webp$/);
+      assert.ok(existsSync('public' + url), url);
+    }
+    const choices = quickChoices(design);
+    assert.equal(new Set(choices).size, 4);
+    assert.ok(choices.includes(design));
+    assert.ok(findDesigns('all', design.name, false).includes(design));
+  }
+});
+
+test('the gallery filters by both tradition and photo preference', () => {
+  const ids = (...params) => findDesigns(...params).map(d => d.id).sort();
+  assert.equal(ids('all', '', true).length, 39);
+  assert.deepEqual(ids('traditional', 'Minang', true), ['ranah']);
+  assert.deepEqual(ids('traditional', 'Yue', true), ['yue']);
+  assert.deepEqual(ids('traditional', 'Bali', false), ['purisari']);
+  assert.deepEqual(ids('traditional', 'Bali', true), []);
+  assert.deepEqual(ids('all', 'airmail', true), []);
+  assert.deepEqual(ids('all', '  OPera  rossa ', false), ['opera-rossa']);
+  assert.deepEqual(ids('all', 'kebaya hijau', false), ['kembang-teh']);
+  for (const key of Object.keys(categories)) {
+    const cards = showroom(key);
+    assert.ok(cards.length && cards.length < 9);
+    assert.ok(cards.every(card => card.category === key));
+  }
 });

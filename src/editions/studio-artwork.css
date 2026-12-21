@@ -1,0 +1,158 @@
+@font-face { font-family: 'ED Ballet'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/ballet.woff2') format('woff2'); }
+@font-face { font-family: 'ED Alex Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/alex-brush.woff2') format('woff2'); }
+@font-face { font-family: 'ED Corinthia'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/corinthia.woff2') format('woff2'); }
+@font-face { font-family: 'ED Viaoda Libre'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/viaoda-libre.woff2') format('woff2'); }
+@font-face { font-family: 'ED Cinzel'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/cinzel.woff2') format('woff2'); }
+@font-face { font-family: 'ED Great Vibes'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/great-vibes.woff2') format('woff2'); }
+@font-face { font-family: 'ED WindSong'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/windsong.woff2') format('woff2'); }
+@font-face { font-family: 'ED Birthstone'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/birthstone.woff2') format('woff2'); }
+@font-face { font-family: 'ED Allura'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/allura.woff2') format('woff2'); }
+@font-face { font-family: 'ED Prata'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/prata.woff2') format('woff2'); }
+@font-face { font-family: 'ED Fraunces'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/fraunces.woff2') format('woff2'); }
+@font-face { font-family: 'ED Parisienne'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/parisienne.woff2') format('woff2'); }
+@font-face { font-family: 'ED Gilda Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/gilda-display.woff2') format('woff2'); }
+@font-face { font-family: 'ED Petit Formal Script'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/petit-formal-script.woff2') format('woff2'); }
+@font-face { font-family: 'ED Lora'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/lora.woff2') format('woff2'); }
+@font-face { font-family: 'ED Playball'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/playball.woff2') format('woff2'); }
+@font-face { font-family: 'ED Rye'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/rye.woff2') format('woff2'); }
+@font-face { font-family: 'ED Carattere'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/carattere.woff2') format('woff2'); }
+@font-face { font-family: 'ED Cormorant Infant'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/cormorant-infant.woff2') format('woff2'); }
+@font-face { font-family: 'ED Cormorant Garamond'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/cormorant-garamond.woff2') format('woff2'); }
+@font-face { font-family: 'ED Outfit'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/outfit.woff2') format('woff2'); }
+@font-face { font-family: 'ED Estonia'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/estonia.woff2') format('woff2'); }
+@font-face { font-family: 'ED Syncopate'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/syncopate.woff2') format('woff2'); }
+@font-face { font-family: 'ED Mrs Saint Delafield'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/mrs-saint-delafield.woff2') format('woff2'); }
+@font-face { font-family: 'ED Encode Sans Condensed'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/encode-sans-condensed.woff2') format('woff2'); }
+
+/* One scaled page for a thumbnail, a hero, and the guest's phone. All geometry
+   here is relative to the actual printable area, never to the browser window. */
+.ed-art[data-studio] {
+    --st-line: max(.55px, .22cqw);
+    --st-gold: #eac685;
+    --st-type: 31%;
+    --st-margin: 8%;
+    --st-size: min(12.5cqw, 7.4cqh);
+    --st-text: var(--ed-ink);
+    --st-photo: min(66cqw, 38cqh);
+    --st-height: 41%;
+    --st-center: 31%;
+    --st-radius: 0%;
+    --st-mat: var(--ed-paper);
+    --st-rule: color-mix(in srgb, var(--ed-accent) 73%, transparent);
+    --st-weight: 400;
+    --st-tilt: 0deg;
+    --st-edge: 0%;
+    font-synthesis: none;
+}
+.ed-art[data-studio][data-lettering='script'] { --st-size: min(15.5cqw,8.8cqh); }
+.ed-art[data-face='ballet'], .ed-art[data-face='moontime'] { --st-size: min(14cqw,7.3cqh); }
+.ed-art[data-studio] .ed-type {
+    inset-inline: var(--st-margin);
+    top: var(--st-type);
+    color: var(--st-text);
+    text-align: center;
+    z-index: 4;
+    text-shadow: var(--st-shadow,none);
+}
+.ed-art[data-studio] .ed-title { font: var(--st-weight) var(--st-size)/1.08 var(--ed-display); }
+.ed-art[data-studio] .ed-line { font-size: min(3.16cqw, 1.85cqh); letter-spacing: .19em; margin-bottom: min(2.7cqw, 1.5cqh); }
+.ed-art[data-studio] .ed-date { font-size: min(3.45cqw, 2.15cqh); letter-spacing: .1em; margin-top: min(2.7cqw, 1.4cqh); }
+.ed-art[data-studio] .ed-names i { font: italic .67em/1 'ED Instrument Serif', serif; }
+.ed-art[data-studio] .ed-names.ed-two > i { font-size: calc(.55em * var(--ed-fit,1)); line-height: .7; }
+.ed-art[data-studio] .ed-mark { text-transform: uppercase; color: inherit; margin: 0 0 1.6cqh; font-size: min(12cqw,7cqh); }
+.ed-art[data-studio] .ed-mark > i { font: inherit; }
+.ed-art[data-studio] .st-ornament { position: relative; width: min(29cqw,16cqh); display: block; margin: 0 auto 1.9cqh; color: var(--st-text); }
+.ed-art[data-studio] .ed-type:has(.ed-authored) .st-ornament { display: none; }
+.ed-art[data-studio] .st-field, .ed-art[data-studio] .st-painting, .st-light, .st-stars {
+    position: absolute; inset: 0; height: 100%; width: 100%; max-width: none; pointer-events: none;
+}
+.ed-art[data-studio] .st-painting { display: block; object-fit: fill; }
+.ed-art[data-studio] .st-field { z-index: 0; }
+.st-light, .st-stars { z-index: 2; }
+.st-stars i {
+    position: absolute; width: min(.95cqw,.58cqh); aspect-ratio: 1; border-radius: 50%;
+    background: #fffcd5; box-shadow: 0 0 1.9cqw .3cqw #ffd876b3; opacity: .55;
+}
+.st-stars i:nth-child(3n)::before, .st-stars i:nth-child(3n)::after {
+    content: ''; position: absolute; width: 480%; height: 60%; left: -190%; top: 20%;
+    background: linear-gradient(90deg, transparent, white, transparent); border-radius: 100%;
+}
+.st-stars i:nth-child(3n)::after { transform: rotate(90deg); }
+.st-plate {
+    position: absolute; z-index: 1; left: var(--st-left,50%); top: var(--st-center);
+    width: var(--st-photo); height: var(--st-height);
+    transform: translate(-50%,-50%) rotate(var(--st-tilt)); border-radius: var(--st-radius);
+    color: var(--st-rule); background: var(--st-mat);
+}
+.st-frame {
+    position: absolute; inset: var(--st-edge); overflow: hidden; isolation: isolate;
+    display: grid; align-items: center; justify-items: center; border-radius: inherit;
+}
+.ed-art[data-studio] .st-frame img, .ed-art[data-studio] .st-contact img {
+    position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+    object-fit: cover; object-position: 50% 42%; display: block; max-width: none;
+}
+.st-plate::before, .st-plate::after { position: absolute; inset: -1.4cqw; border-radius: inherit; border: var(--st-line) solid; z-index: 1; }
+.ed-art[data-studio] .st-plate .st-ornament {
+    position: absolute; z-index: 2; top: 100%; left: 50%; transform: translate(-50%, -30%);
+    width: min(31cqw,16cqh); color: currentColor; margin: 0;
+}
+.ed-art[data-studio] .st-second { z-index: 1; }
+.st-number { position: absolute; z-index: 3; color: var(--st-text); font-family: var(--ed-display); font-variant-numeric: lining-nums; line-height: .92; }
+.ed-art[data-studio] .ed-type:has(.ed-two) .ed-line { margin-bottom: min(1.4cqw,.8cqh); }
+.ed-art[data-studio] .ed-type:has(.ed-two) .ed-date { margin-top: min(1.4cqw,.8cqh); }
+
+/* The paintings have open sky above the scene. Titles use live, fitted glyphs. */
+.ed-art:is([data-family='scenes'], [data-family='castles'], [data-studio='ribbon']) { --st-margin: 11%; --st-type: 30%; }
+.ed-art[data-family='castles'] .ed-type { --st-size: min(15.5cqw,8.7cqh); }
+.ed-art[data-family='castles'] .ed-type .st-ornament { color: var(--ed-accent); }
+.ed-art[data-studio='castle'] .ed-type { --st-type: 30.5%; --st-size: min(16.4cqw,9.5cqh); --st-shadow: 0 .3cqw 2cqw #03081980; }
+.ed-art:is([data-studio='snow'], [data-studio='reef']) .st-stars i {
+    border: var(--st-line) solid #ffffff9c; width: 1.7cqw; background: #fff3; box-shadow: 0 0 2cqw #fff4;
+}
+.ed-art[data-studio='snow'] .st-stars i { background: white; opacity: .91; }
+.ed-art[data-studio='reef'] .ed-type { --st-size: min(13cqw, 7.5cqh); letter-spacing: .04em; text-transform: uppercase; }
+.ed-art[data-studio='reef'] .st-stars i::before, .ed-art[data-studio='reef'] .st-stars i::after { content: none; }
+.ed-art[data-studio='lantern'] .ed-type { --st-type: 29%; --st-size: min(12cqw,6.4cqh); --st-margin: 14%; }
+.ed-art[data-studio='lantern'] .ed-mark { font-family: 'ED Cinzel', serif; border: solid var(--st-line); padding: .13em .23em; font-size: min(6.8cqw,3cqh); }
+.ed-art[data-studio='lantern'] .ed-type > .st-ornament { display: none; }
+.ed-art[data-studio='forest'] .st-stars i { background: #ffed84; box-shadow: 0 0 2cqw .5cqw #ffdb4d9e; }
+.ed-art[data-studio='bridge'] .ed-type { --st-type: 32%; --st-size: min(13cqw,7cqh); transform: translateY(-50%) rotate(-4deg); }
+.ed-art[data-studio='ribbon'] .ed-type { --st-type: 31%; --st-size: min(17.8cqw,9.5cqh); }
+.ed-art[data-studio='ribbon'] .ed-type .st-ornament { display: none; }
+.ed-art[data-studio='bunny'] .ed-type, .ed-art[data-studio='storybook'] .ed-type { --st-size: min(18cqw, 10cqh); --st-type: 29%; }
+.ed-art:is([data-studio='temple'],[data-studio='gadang'],[data-studio='shadow']) .ed-type { --st-size: min(12.4cqw,6.6cqh); }
+.ed-art[data-studio='gadang'] .ed-date, .ed-art[data-studio='shadow'] .ed-date { margin-top: 2.4cqh; }
+.ed-art[data-studio='shadow'] .ed-type { --st-type: 28%; --st-margin: 16%; }
+.ed-art[data-studio='island'] .ed-type { --st-size: min(18cqw,9cqh); transform: translateY(-50%) rotate(-3deg); }
+.ed-art[data-studio='landscape'] .ed-type { --st-type: 26%; --st-size: min(16.7cqw,8cqh); }
+.ed-art[data-studio='garden'] .ed-date::before, .ed-art[data-studio='island'] .ed-date::before,
+.ed-art[data-studio='daffodil'] .ed-date::before, .ed-art[data-studio='shadow'] .ed-date::before {
+    content: ''; display: block; width: 12%; margin: 1.6cqh auto; border-top: var(--st-line) solid currentColor;
+}
+.ed-art[data-studio='meadow'] .ed-type { --st-size: min(14cqw,7.6cqh); --st-type: 32%; }
+.ed-art[data-studio='cottage'] .ed-type { --st-size: min(19.2cqw, 10.2cqh); --st-type: 26%; }
+.ed-art[data-studio='daffodil'] .ed-type { --st-size: min(14cqw,8cqh); --st-type: 31%; transform: translateY(-50%) rotate(-3deg); }
+.ed-art[data-family='border'] { --st-type: 34%; --st-margin: 12%; }
+.ed-art:is([data-studio='monogram'],[data-studio='crest'],[data-studio='fan'],[data-studio='foil']) .ed-type { --st-type: 40%; --st-margin: 15%; }
+.ed-art:is([data-studio='monogram'],[data-studio='crest'],[data-studio='fan'],[data-studio='foil'],[data-studio='toile']) .ed-mark {
+    color: var(--ed-accent); font-size: min(17cqw,10cqh); border: var(--st-line) solid currentColor;
+    border-radius: 50%; width: 1.61em; aspect-ratio: .83; padding: .09em .2em .22em 0; margin-bottom: 3.3cqh;
+    outline: var(--st-line) solid currentColor; outline-offset: .8cqw;
+}
+.ed-art[data-studio='crest'] .ed-mark { border-radius: 50% 50% 14% 14%; font-family: 'ED Monsieur La Doulaise', cursive; }
+.ed-art[data-studio='monogram'] .ed-date { margin-top: 3.5cqh; }
+.ed-art[data-studio='foil'] .ed-mark { width: 2em; color: #8c6327; aspect-ratio: 1; }
+.ed-art[data-studio='toile'] .ed-type { --st-type: 28%; --st-size: min(11cqw,6cqh); }
+.ed-art[data-studio='toile'] .ed-mark { font-size: min(10.3cqw,6.1cqh); }
+.ed-art[data-studio='fan'] .ed-mark { border-radius: 0; padding: 0; transform: rotate(45deg); aspect-ratio: 1; margin-bottom: 6cqh; }
+.ed-art[data-studio='fan'] .ed-mark i { transform: rotate(-45deg); margin: -.15em 0 0 -.08em; }
+.ed-art[data-studio='fan'] .ed-mark i+i { margin: .32em 0 0 -.27em; }
+.ed-art[data-studio='vellum'] .ed-type {
+    --st-type: 30%; --st-size: min(10cqw,6cqh); --st-margin: 12%;
+    padding: min(12cqw,6cqh) 3cqw; background: #fffcf1b3; outline: var(--st-line) solid #fff9ed;
+    border: var(--st-line) solid #6c735178; outline-offset: 1.3cqw; box-shadow: 0 1cqh 4cqw #21361918;
+}
+.ed-art[data-studio='portal'] .ed-type { --st-type: 38%; --st-margin: 16%; }
+.ed-art[data-studio='trellis'] .ed-type { --st-type: 33%; --st-margin: 14%; text-transform: uppercase; }
+.ed-art[data-studio='wave'] .ed-type { --st-type: 31%; --st-margin: 16%; --st-size: min(16cqw,8cqh); }
