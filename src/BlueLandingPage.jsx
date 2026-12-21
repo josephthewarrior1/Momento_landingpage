@@ -4,12 +4,12 @@ import { getCustomTemplates } from './customTemplates.js';
 import { Brand } from './Brand.jsx';
 import { Workflow, Faq, Closing } from './BlueLandingSections.jsx';
 import { SEO } from './seo.js';
-import { recordOrderChat, rememberPublicPrices, startingPrice } from './publicFunnel.js';
+import { recordOrderChat, rememberPublicPrices } from './publicFunnel.js';
 import './blue-landing.css';
 import GuidedInvitation from './GuidedInvitation.jsx';
 import { orderChat, priceFor } from './inquiry.js';
 import './storefront.css';
-import { categories, showroom } from './tryInvitation.js';
+import { categories, showroom, tiers, tierFor } from './tryInvitation.js';
 import { LiveCover, TryInvitation, useTrial } from './TryInvitation.jsx';
 
 const asset = name => `/assets/landing/${name}`;
@@ -94,10 +94,10 @@ function Hero({ t, locale, setLocale, catalog, trial }) {
 function Collection({ t, catalog, locale, trial }) {
   const [category, setCategory] = useState('all');
   const id = locale === 'id';
-  const price = startingPrice(catalog);
+  const filters = { ...tiers, ...categories };
   const visible = showroom(category);
   const customTemplates = getCustomTemplates(category);
-  const categoryName = categories[category]?.[0];
+  const categoryName = filters[category]?.[0];
   const catalogLink = app('/koleksi' + (categoryName ? '?category=' + categoryName : ''));
   return <section className="showroom bl-container" id="designs" aria-labelledby="showroom-title">
     <div className="showroom-heading">
@@ -114,8 +114,8 @@ function Collection({ t, catalog, locale, trial }) {
     </div>
     <div className="showroom-toolbar">
       <div className="showroom-options" role="group" aria-label={id ? 'Saring contoh' : 'Filter samples'}>
-        {['all', ...Object.keys(categories), 'exclusive'].map(key =>
-          <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === 'exclusive' ? 'Custom' : (categories[key]?.[id ? 0 : 1] || t[key])}</button>)}
+        {['all', ...Object.keys(filters), 'exclusive'].map(key =>
+          <button key={key} type="button" aria-pressed={category === key} onClick={() => setCategory(key)}>{key === 'exclusive' ? 'Custom' : (filters[key]?.[id ? 0 : 1] || t[key])}</button>)}
       </div>
       <a className="showroom-all" href={app('/koleksi')}>{t.collectionLink}<Icon name="arrow" size={17} /></a>
     </div>
@@ -127,7 +127,7 @@ function Collection({ t, catalog, locale, trial }) {
         <div className="bl-template-info">
           <div className="showroom-name"><h3>{design.name}</h3><span>{categories[design.category][id ? 0 : 1]}</span></div>
           <a className="showroom-price" href={app('/paket?template=' + design.id)}>
-            {price ? (id ? 'Mulai ' : 'From ') + price : t.plans}
+            {tiers[tierFor(design)][id ? 0 : 1]} · {priceFor(catalog, 'digital', design.premium) || t.plans}
           </a>
           <div className="bl-template-actions">
             <a className="bl-template-preview" href={demo(design)} aria-label={t.preview + ' ' + design.name}>{t.preview}</a>
@@ -138,7 +138,7 @@ function Collection({ t, catalog, locale, trial }) {
       {categoryName && <a className="bl-catalog-tile" href={catalogLink}>
         <img src={asset('atelier-couple-3.webp')} alt="" loading="lazy" />
         <strong>{t.more}</strong>
-        <span>{categoryName ? (id ? 'Semua ' : 'All ') + categories[category][id ? 0 : 1] : t.collectionLink}<Icon name="arrow" size={16} /></span>
+        <span>{(id ? 'Semua ' : 'All ') + filters[category][id ? 0 : 1]}<Icon name="arrow" size={16} /></span>
       </a>}
     </div>}
     {!!customTemplates.length && customTemplates.map(design =>
@@ -165,27 +165,32 @@ function Collection({ t, catalog, locale, trial }) {
 function Packages({ catalog, locale, t }) {
   const id = locale === 'id';
   const plans = [
-    ['digital', id ? 'Undangan Digital' : 'Digital Invitation',
-      id ? 'Kirim undangan lewat WhatsApp dan lihat siapa yang hadir. Termasuk desain reguler, foto, musik, tautan personal dan ucapan.' : 'Share an invitation on WhatsApp and track RSVPs. Includes standard designs, photos, music, personal guest links and messages.'],
+    ['digital', id ? 'Undangan Digital Standar' : 'Standard Invitation',
+      id ? 'Pilih desain Standar, isi foto dan musik, lalu kirim tautan personal. Termasuk RSVP dan ucapan tamu.' : 'Choose a standard design, add your photos and music, and share personal links. Includes RSVPs and messages.', 'Standar'],
+    ['digital', id ? 'Undangan Digital Premium' : 'Premium Invitation',
+      id ? 'Semua fitur Standar dengan pilihan ilustrasi atau album foto, animasi pembuka dan musik khusus tiap desain.' : 'All standard features with illustrated scenes or photo albums, signature openings and music for each design.', 'Premium'],
     ['guestbook', id ? 'Undangan + Buku Tamu' : 'Invitation + Guestbook',
-      id ? 'Semua fitur undangan, ditambah check-in QR dan manual, akses petugas dan rekap kehadiran.' : 'All invitation features plus QR and manual check-in, staff access and attendance reports.'],
+      id ? 'Desain Standar atau Premium, ditambah check-in QR dan manual, akses petugas dan rekap kehadiran.' : 'Standard or Premium designs with QR and manual check-in, staff access and attendance reports.'],
   ];
   return <section className="studio-pricing" id="paket" aria-labelledby="pricing-title">
     <div className="bl-container">
       <h2 id="pricing-title">{id ? 'Paket & harga' : 'Plans & pricing'}</h2>
       <div className="studio-plans">
-        {plans.map(([key, name, summary]) => {
-          const price = priceFor(catalog, key);
+        {plans.map(([key, name, summary, tier]) => {
+          const premium = tier === 'Premium';
+          const price = priceFor(catalog, key, premium);
+          const path = '/koleksi?package=' + key + (tier ? '&category=' + tier : '');
           if (Array.isArray(catalog?.packages) && !catalog.packages.some(plan => plan?.id === key && plan.active === true)) return null;
-          return <article key={key} data-plan={key}>
-            <span className="studio-plan-use">{key === 'digital' ? (id ? 'Kirim undangan & terima RSVP' : 'Invitations & RSVPs')
+          return <article key={tier || key} data-plan={key} data-tier={tier}>
+            <span className="studio-plan-use">{premium ? (id ? 'Ilustrasi & animasi khusus' : 'Signature art & animation')
+              : key === 'digital' ? (id ? 'Kirim undangan & terima RSVP' : 'Invitations & RSVPs')
               : (id ? 'Sekaligus terima tamu di lokasi' : 'Add check-in at your venue')}</span>
             <h3>{name}</h3>
             {price && <p><strong>{price}</strong> {id ? '/ acara' : '/ event'}</p>}
             <p>{summary}</p>
-            <a className="studio-plan-choose" href={app(price ? '/koleksi?package=' + key : '/paket')}>
-              {price ? (id ? 'Pilih desain untuk paket ini' : 'See designs for this plan') : t.plans}<Icon name="arrow" size={16} /></a>
-            <a className="studio-plan-chat" href={orderChat({ plan: key === 'digital' ? 'Undangan Digital' : 'Undangan + Buku Tamu' })}
+            <a className="studio-plan-choose" href={app(price ? path : '/paket')}>
+              {price ? (id ? 'Pilih desain ' + (tier || 'dengan QR') : 'See designs for this plan') : t.plans}<Icon name="arrow" size={16} /></a>
+            <a className="studio-plan-chat" href={orderChat({ plan: tier ? 'Undangan Digital ' + tier : 'Undangan + Buku Tamu' })}
               onClick={() => recordOrderChat(APP_URL)}
               target="_blank" rel="noopener noreferrer">{id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'} ↗</a>
           </article>;

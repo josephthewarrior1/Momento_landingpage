@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
-import { categories, editions, findDesigns } from './tryInvitation.js';
+import { categories, findDesigns, tierFor, tiers } from './tryInvitation.js';
+import { priceFor } from './inquiry.js';
 import './DesignGallery.css';
 
 const batchSize = 12;
 
-export default function DesignGallery({ locale, trial, onChoose, onClose, Cover }) {
+export default function DesignGallery({ locale, trial, onChoose, onClose, Cover, catalog }) {
   const id = locale === 'id';
   const dialog = useRef(null);
   const dismiss = useRef(null);
@@ -14,8 +15,8 @@ export default function DesignGallery({ locale, trial, onChoose, onClose, Cover 
   const [category, setCategory] = useState('all');
   const [noPhoto, setNoPhoto] = useState(false);
   const [limit, setLimit] = useState(batchSize);
-  const available = Object.keys(categories).filter(key =>
-    !noPhoto || editions.some(d => d.category === key && d.noPhoto));
+  const available = filters => Object.keys(filters).filter(key =>
+    !noPhoto || findDesigns(key, '', true).length);
   const results = findDesigns(category, query, noPhoto);
   const hasMore = results.length > limit;
 
@@ -50,7 +51,7 @@ export default function DesignGallery({ locale, trial, onChoose, onClose, Cover 
 
   function toggle(checked) {
     setNoPhoto(checked);
-    if (checked && !editions.some(d => d.category === category && d.noPhoto)) setCategory('all');
+    if (checked && !findDesigns(category, '', true).length) setCategory('all');
     startOver();
   }
 
@@ -75,7 +76,12 @@ export default function DesignGallery({ locale, trial, onChoose, onClose, Cover 
         <select aria-label={id ? 'Kategori desain' : 'Design category'} value={category}
           onChange={e => { setCategory(e.target.value); startOver(); }}>
           <option value="all">{id ? 'Semua gaya' : 'All styles'}</option>
-          {available.map(key => <option key={key} value={key}>{categories[key][id ? 0 : 1]}</option>)}
+          <optgroup label={id ? 'Paket' : 'Plans'}>
+            {available(tiers).map(key => <option key={key} value={key}>{tiers[key][id ? 0 : 1]}</option>)}
+          </optgroup>
+          <optgroup label={id ? 'Gaya' : 'Styles'}>
+            {available(categories).map(key => <option key={key} value={key}>{categories[key][id ? 0 : 1]}</option>)}
+          </optgroup>
         </select>
         <label className="tg-no-photo"><input type="checkbox" checked={noPhoto} onChange={e => toggle(e.target.checked)}/>
           {id ? 'Tanpa foto' : 'No photo'}</label>
@@ -87,6 +93,7 @@ export default function DesignGallery({ locale, trial, onChoose, onClose, Cover 
               aria-label={(id ? 'Coba ' : 'Try ') + design.name} onClick={() => onChoose(design)}>
               <span className="tg-cover" aria-hidden="true"><Cover design={design} trial={trial} locale={locale} compact /></span>
               <span className="tg-name">{design.name}</span>
+              <span className="tg-price">{tiers[tierFor(design)][id ? 0 : 1]} {priceFor(catalog, 'digital', design.premium)}</span>
               <span className="tg-tag">{categories[design.category][id ? 0 : 1]}{design.noPhoto ? (id ? ' · Tanpa foto' : ' · No photo') : ''}</span>
             </button>)}
         </div>

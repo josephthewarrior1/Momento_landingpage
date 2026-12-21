@@ -1,3 +1,11 @@
+@font-face { font-family: 'ED Playfair Display'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/playfair-display.woff2') format('woff2'); }
+@font-face { font-family: 'ED Playfair Display'; font-style: italic; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/playfair-display-italic.woff2') format('woff2'); }
+@font-face { font-family: 'ED Jost'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/jost.woff2') format('woff2'); }
+@font-face { font-family: 'ED Italianno'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/italianno.woff2') format('woff2'); }
+@font-face { font-family: 'ED Marcellus'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/marcellus.woff2') format('woff2'); }
+@font-face { font-family: 'ED Quicksand'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/quicksand.woff2') format('woff2'); }
+@font-face { font-family: 'ED Cormorant Unicase'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/cormorant-unicase.woff2') format('woff2'); }
+@font-face { font-family: 'ED Montserrat'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/montserrat.woff2') format('woff2'); }
 @font-face { font-family: 'ED Ballet'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/ballet.woff2') format('woff2'); }
 @font-face { font-family: 'ED Alex Brush'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/alex-brush.woff2') format('woff2'); }
 @font-face { font-family: 'ED Corinthia'; font-style: normal; font-weight: 400; font-display: swap; src: url('/assets/fonts/editions/corinthia.woff2') format('woff2'); }

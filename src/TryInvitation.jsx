@@ -89,7 +89,7 @@ export function TryInvitation({ locale, catalog, trial }) {
   const artwork = useRef(null);
   const first = useRef(null);
   const second = useRef(null);
-  const price = priceFor(catalog, 'digital');
+  const price = priceFor(catalog, 'digital', design.premium);
   const href = APP_URL + '/demo/' + design.id + '?intro=1' + (price ? '&package=digital' : '');
   const order = APP_URL + (price ? '/portal/beli?template=' + design.id + '&package=digital' : '/paket?template=' + design.id);
   const openLabel = id ? 'Buka undangan' : 'Open invitation';
@@ -136,7 +136,7 @@ export function TryInvitation({ locale, catalog, trial }) {
       </a>
       <div className="try-browse">
         <div className="try-caption" aria-live="polite" aria-atomic="true">
-        <span>{design.name}</span>
+        <span>{design.name}{design.premium && ' · Premium'}</span>
         <span>{design.label?.[id ? 0 : 1] || ({
           'puspa-jawa': id ? 'Adat Jawa' : 'Javanese',
           heritage: id ? 'Klasik' : 'Classic',
@@ -179,17 +179,17 @@ export function TryInvitation({ locale, catalog, trial }) {
       </a>
       <div className="try-price">
         <a href={order} onClick={proceed}>{price ?
-          <>{id ? 'Pesan Digital' : 'Order Digital'} <strong>{price}</strong> {id ? 'per acara' : 'per event'}</> :
+          <>{id ? 'Pesan' : 'Order'} {design.premium ? 'Premium' : id ? 'Standar' : 'Standard'} <strong>{price}</strong> {id ? 'per acara' : 'per event'}</> :
           (id ? 'Lihat paket & harga' : 'View plans & pricing')} <Arrow/></a>
       </div>
       <div className="try-links">
         <a href={APP_URL + '/koleksi'}>{id ? 'Koleksi lengkap' : 'Full collection'}</a>
         <span aria-hidden="true">·</span>
-        <a href={orderChat({ design: design.name, plan: price ? 'Undangan Digital' : null })} target="_blank" rel="noopener noreferrer"
+        <a href={orderChat({ design: design.name, plan: price ? (design.premium ? 'Undangan Digital Premium' : 'Undangan Digital Standar') : null })} target="_blank" rel="noopener noreferrer"
           onClick={() => recordOrderChat(APP_URL, design.id)}>{id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'}</a>
       </div>
     </div>
-    {browsing && <DesignGallery locale={locale} trial={trial} Cover={LiveCover}
+    {browsing && <DesignGallery locale={locale} trial={trial} Cover={LiveCover} catalog={catalog}
       onClose={() => setBrowsing(false)}
       onChoose={sample => { setBrowsing(false); choose(sample); }} />}
   </div>;
