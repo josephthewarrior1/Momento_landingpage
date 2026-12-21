@@ -72,6 +72,15 @@
 .ed-art[data-studio='emerald'] .ed-type { --st-type: 65%; --st-size: min(14cqw,7.5cqh); }
 .ed-art[data-studio='emerald'] .ed-mark, .ed-art[data-studio='gallery'] .ed-mark { color: #f0ce96; border-bottom: var(--st-line) solid; padding: 0 .3em .16em; }
 .ed-art[data-studio='emerald'] .st-light { background: linear-gradient(transparent 32%,#052819 92%); }
+/* Preserve both faces in landscape sample shots. A customer's photo and crop
+   always keep the full canvas, including in the editor and catalog preview. */
+.ed-art[data-wide-sample] .st-plate {
+    --st-height: min(62cqh, 130cqw);
+    --st-center: calc(var(--st-height) * .5);
+    mask-image: linear-gradient(black 65%, transparent);
+}
+.ed-art[data-wide-sample][data-studio='black-type'] .st-plate { --st-height: min(49cqh, 91cqw); }
+.ed-art[data-wide-sample][data-studio='road'] .st-plate { --st-height: min(66cqh, 135cqw); }
 .ed-art[data-studio='quiet'] .ed-type, .ed-art[data-studio='rose-light'] .ed-type { --st-size: min(17.9cqw,9cqh); --st-type: 63%; }
 .ed-art[data-studio='quiet'] .ed-date { border-block: var(--st-line) solid; width: 58%; padding: .97cqh 0; }
 .ed-art[data-studio='rose-light'] .st-light { background: linear-gradient(transparent 32%,#2f0205a6 73%,#4507178c); }

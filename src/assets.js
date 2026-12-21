@@ -1,5 +1,4 @@
-// Local Momento demo photography, copied from the invitation studio's own
-// generated examples. These fictional couples are not customer testimonials.
+// Pexels photographs for local invitation demos. Names and stories are examples.
 const local = (filename) => `/assets/${filename}`;
 
 export const ASSETS = {
