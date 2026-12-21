@@ -1,3 +1,5 @@
+import { premiumLooks } from './premiumLooks.js';
+
 // Shared with the Momento storefront. Each look has a painted plate or a
 // photographic album. Framed portraits can also carry a fixed background.
 export const studioLooks = [
@@ -576,14 +578,21 @@ export const studioLooks = [
         palette: 'sage', face: 'great', art: 'white-pair', study: 'sage', names: ['Wahyu', 'Hani'], day: '2027-08-07',
         shortDescription: 'Sepasang pengantin dengan buket di lorong daun sage.', keywords: 'hijab kartun daun hijau putih',
     },
+    ...premiumLooks,
 ];
 
 const byId = new Map(studioLooks.map(look => [look.id, look]));
 export const studioLook = id => byId.get(id);
-export const studioHighlights = ['astra', 'opera-rossa', 'airmail', 'kanigara', 'dua-huruf', 'tavola', 'pop-date', 'niskala', 'merak-langit', 'lido', 'rimba', 'millefleur'];
+export const studioHighlights = ['astra', 'mayura', 'airmail', 'opera-rossa', 'dua-huruf', 'pendar-jawa', 'kanigara', 'chateau-violette', 'aurum-elegant', 'linen-noir', 'tavola', 'bahtera-bintang'];
 export const twoPrints = look => ['prints', 'film', 'tear', 'letterpress', 'beads', 'double', 'soft-book', 'strip', 'ribbon-strip', 'gallery'].includes(look?.layout);
 
 const palettes = {
+    'olive-gold': ['#f8f3e7', '#303b28', '#7d5a23', '#213328'],
+    teak: ['#30201b', '#fff1d7', '#edc077', '#241612'],
+    lavender: ['#f9f2f8', '#493153', '#805981', '#45234b'],
+    'night-sea': ['#07253b', '#fff2ce', '#f7c77a', '#041a2c'],
+    champagne: ['#fffff0', '#3e2723', '#835c28', '#482921'],
+    cotton: ['#f6f4ef', '#1b1b19', '#625348', '#181715'],
     black: ['#080808', '#fffefa', '#dfdfd8', '#0b0a09'],
     emerald: ['#073c2b', '#f7f1df', '#e3c993', '#153c2a'],
     cobalt: ['#101f83', '#fffaf2', '#ffdf7d', '#142473'],
@@ -614,6 +623,8 @@ const palettes = {
     sand: ['#f7efdf', '#51361e', '#795329', '#533925'],
 };
 const lettering = {
+    playfair: 'Playfair Display',
+    italian: 'Italianno',
     infant: 'Cormorant Infant',
     garamond: 'Cormorant Garamond',
     outfit: 'Outfit',
@@ -642,7 +653,7 @@ const lettering = {
     italiana: 'Italiana',
     bodoni: 'Bodoni Moda',
 };
-const scriptFaces = new Set(['moontime', 'estonia', 'alex', 'allura', 'ballet', 'birth', 'carattere', 'corinthia', 'great', 'paris', 'petit', 'pinyon', 'play', 'wind']);
+const scriptFaces = new Set(['italian', 'moontime', 'estonia', 'alex', 'allura', 'ballet', 'birth', 'carattere', 'corinthia', 'great', 'paris', 'petit', 'pinyon', 'play', 'wind']);
 
 export function studioColors(look) {
     const [paper, ink, accent, deep] = palettes[look.palette];
@@ -657,7 +668,7 @@ export function studioAttributes(id) {
     const { paper, ink, accent, deep } = studioColors(look);
     const { face, group, layout } = look;
     const type = scriptFaces.has(face) ? 'script' : 'serif';
-    const body = {
+    const body = look.body || {
         gallery: 'Outfit', suite: 'Cormorant Garamond', court: 'Cormorant Infant', type: 'Outfit', drawing: 'Lora',
         castles: 'Cambo', frames: 'Baskervville', letters: 'Lora',
         posters: 'Cambo', border: 'Baskervville', scenes: 'Cambo',
@@ -669,7 +680,8 @@ export function studioAttributes(id) {
             '--ed-paper': paper, '--ed-ink': ink, '--ed-accent': accent, '--ed-deep': deep,
             '--ed-text': "'ED " + body + "', Georgia, serif",
             '--ed-display': "'ED " + lettering[face] + "', Georgia, serif",
-            '--ed-small': ['gallery', 'type'].includes(group) ? "'ED Outfit', Arial, sans-serif" : group === 'posters' ? "'ED Gilda Display', Georgia, serif" : "'ED Cambo', Georgia, serif",
+            '--ed-small': look.small ? "'ED " + look.small + "', Georgia, serif"
+                : ['gallery', 'type'].includes(group) ? "'ED Outfit', Arial, sans-serif" : group === 'posters' ? "'ED Gilda Display', Georgia, serif" : "'ED Cambo', Georgia, serif",
         },
     };
 }

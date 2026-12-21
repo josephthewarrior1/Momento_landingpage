@@ -106,8 +106,8 @@ test('changing a campaign cover survives Back and reload even without web storag
   assert.equal(client.location.href, 'https://momento.id/?utm_source=instagram');
 });
 
-test('119 live designs have local covers and working quick choices in both languages', () => {
-  assert.equal(editions.length, 119);
+test('125 live designs have local covers and working quick choices in both languages', () => {
+  assert.equal(editions.length, 125);
   assert.equal(new Set(editions.map(d => d.id)).size, editions.length);
   assert.equal(new Set(editions.map(d => d.name)).size, editions.length);
   for (const design of editions) {
@@ -126,7 +126,7 @@ test('119 live designs have local covers and working quick choices in both langu
 
 test('the gallery filters by both tradition and photo preference', () => {
   const ids = (...params) => findDesigns(...params).map(d => d.id).sort();
-  assert.equal(ids('all', '', true).length, 39);
+  assert.equal(ids('all', '', true).length, 43);
   assert.deepEqual(ids('traditional', 'Minang', true), ['ranah']);
   assert.deepEqual(ids('traditional', 'Yue', true), ['yue']);
   assert.deepEqual(ids('traditional', 'Bali', false), ['purisari']);

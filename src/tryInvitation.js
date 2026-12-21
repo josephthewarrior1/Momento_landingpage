@@ -1,6 +1,8 @@
 import { studioHighlights, studioImage, studioLooks, twoPrints } from './editions/studioLooks.js';
 
 export const studioRoot = '/assets/try/studio';
+export const tiers = { premium: ['Premium', 'Premium'], standard: ['Standar', 'Standard'] };
+export const tierFor = design => design.premium ? 'premium' : 'standard';
 export const categories = {
   traditional: ['Adat', 'Traditional'], floral: ['Floral', 'Floral'], editorial: ['Editorial', 'Editorial'],
   illustration: ['Ilustrasi', 'Illustrated'], classic: ['Klasik', 'Classic'], luxury: ['Luxury', 'Luxury'],
@@ -12,7 +14,7 @@ const looks = studioLooks.map(look => {
   const category = labels.find(key => categories[key][0] === look.category);
   return {
     id: look.id, name: look.name, names: look.names, day: look.day,
-    category, label: categories[category], noPhoto: !look.album,
+    category, label: categories[category], noPhoto: !look.album, premium: look.group === 'premium',
     keywords: [look.keywords, look.shortDescription].join(' '),
     image: studioImage(look, 'cover', studioRoot),
     swatch: studioImage(look, look.art ? 'art' : 'cover', studioRoot, true),
@@ -39,21 +41,25 @@ export function quickChoices(design) {
 
 // The first row always spans several styles. Keep the rest of the catalog
 // out of the landing page HTML until a visitor asks to see a category.
+function matchesCategory(design, category) {
+  return category === 'all' || tierFor(design) === category || design.category === category;
+}
+
 export function showroom(category) {
-  if (category === 'all') return [...quickDesigns, top[5], top[7], top[11], originals[3]];
-  return editions.filter(d => d.category === category).slice(0, 7);
+  if (category === 'all') return [...quickDesigns, top[4], top[5], top[7], top[11]];
+  return editions.filter(d => matchesCategory(d, category)).slice(0, 7);
 }
 
 const normalize = value => value.trim().toLocaleLowerCase('id').normalize('NFD')
   .replace(/\p{M}/gu, '').replace(/-/g, ' ');
 const searchTerms = new Map(editions.map(d => [d.id, normalize([
-  d.name, d.id, ...d.label, ...categories[d.category], d.keywords,
+  d.name, d.id, ...d.label, ...categories[d.category], ...tiers[tierFor(d)], d.keywords,
   d.noPhoto ? 'tanpa foto no photo' : '',
 ].join(' '))]));
 
 export function findDesigns(category, query, noPhoto) {
   const words = normalize(query).split(/\s+/);
-  return editions.filter(d => (category === 'all' || d.category === category)
+  return editions.filter(d => matchesCategory(d, category)
     && (!noPhoto || d.noPhoto) && words.every(word => searchTerms.get(d.id).includes(word)));
 }
 

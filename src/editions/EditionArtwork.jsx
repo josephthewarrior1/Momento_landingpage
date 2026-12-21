@@ -8,6 +8,7 @@ import './studio-frames.css';
 import './studio-editorial.css';
 import './studio-suite.css';
 import './studio-motion.css';
+import './premium-artwork.css';
 
 const useMeasure = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const priority = version.startsWith('18.') ? 'fetchpriority' : 'fetchPriority';

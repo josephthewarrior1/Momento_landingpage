@@ -13,9 +13,13 @@ export function orderChat({ design, plan } = {}) {
   return 'https://wa.me/' + CUSTOM_CONSULTATION_NUMBER + '?text=' + encodeURIComponent(message);
 }
 
-export function priceFor(catalog, packageId) {
+export function priceFor(catalog, packageId, premium = false) {
   if (!['digital', 'guestbook'].includes(packageId) || !Array.isArray(catalog?.packages)) return null;
-  return startingPrice({ ...catalog, packages: catalog.packages.filter(item => item?.id === packageId) });
+  const plan = catalog.packages.find(item => item?.id === packageId);
+  if (!plan) return null;
+  if (packageId !== 'digital' || !premium) return startingPrice({ ...catalog, packages: [plan] });
+  if (!Number.isSafeInteger(plan.price) || plan.price < 1000 || !(plan.premiumPrice >= plan.price)) return null;
+  return startingPrice({ ...catalog, packages: [{ ...plan, price: plan.premiumPrice }] });
 }
 
 export function contactFor(config, fallbackNumber) {

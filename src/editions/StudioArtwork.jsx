@@ -1,5 +1,6 @@
 /* eslint-disable react/prop-types */
 import { studioAttributes, studioImage, twoPrints } from './studioLooks.js';
+import PremiumArtwork from './PremiumArtwork.jsx';
 
 const marks = new Set([
     'monogram', 'crest', 'foil', 'fan', 'toile', 'lantern', 'blossom', 'palace', 'book',
@@ -83,6 +84,10 @@ export default function StudioArtwork({ design, names, title, eyebrow, titleProp
     const alternate = sampleUrl(design, 'scene', second, studioRoot, thumbnail);
     const background = album ? art && studioImage(design, 'art', studioRoot, thumbnail) : primary;
     const label = eyebrow || (design.category === 'Adat' ? 'Pernikahan' : 'The Wedding of');
+    if (group === 'premium') return <PremiumArtwork {...{ design, names, title, label, titleProps, eyebrowProps,
+        date, imageStyle, thumbnail, Heading, studioRoot, attrs, Names, Mark }} src={primary}>
+        {children}
+    </PremiumArtwork>;
     const number = date?.match(/^\d{1,2}\b/)?.[0];
     const props = { design, names, Mark, attributes: attrs };
     const focus = (url, setting) => {

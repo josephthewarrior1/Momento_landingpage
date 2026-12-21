@@ -5,6 +5,12 @@ import './opening-label.css';
 // from the homepage to the actual invitation. Hosts retain their own link/button,
 // text, gesture handling and audio permissions.
 const designs = {
+    'mayura': ['gala', 'plume', '#203c2c', '#fff7df', '#ebc67e'],
+    'pendar-jawa': ['batik', 'joglo', '#471c16', '#fff2d3', '#efbc68'],
+    'chateau-violette': ['sprig', 'lavande', '#4e305e', '#fff6fc', '#efd2fa'],
+    'bahtera-bintang': ['stars', 'pinisi', '#ffdfa4', '#08253e', '#5a4025'],
+    'aurum-elegant': ['cameo', 'jasmine', '#f9e9ce', '#3e2723', '#78571e'],
+    'linen-noir': ['press', 'folds', '#171716', '#fffdf8', '#dddbd1'],
     'opera-rossa': ['marquee', 'theatre', '#650f23', '#fff2cd', '#ecc484'],
     'millefleur': ['sprig', 'rose', '#fff5e3', '#3f5036', '#7b733c'],
     'tavola': ['ribbon', 'bow', '#fff1d5', '#911824', '#a9222a'],
@@ -131,6 +137,12 @@ const designs = {
 };
 
 const drawings = {
+    plume: 'M3 22Q6 16 13 12C25 9 21 1 17 2C11 2 5 8 6 16L4 12M8 15Q13 16 16 13M7 18L12 17M18 6C15 4 12 7 12 10C16 10 19 9 18 6Z',
+    joglo: 'M1 15L6 12L10 5L12 3L14 5L18 12L23 15H1ZM6 12H18M5 15V21M19 15V21M9 21V15M15 15V21M2 21H22M8 5H16',
+    lavande: 'M9 22Q12 14 13 7M13 7Q10 4 14 1Q16 6 13 7ZM12 10Q7 10 8 5Q12 7 12 10ZM12 11Q14 6 18 7Q17 11 12 11ZM11 15Q6 14 6 10Q11 10 11 15ZM11 15Q15 10 18 12Q16 16 11 15ZM10 20Q13 16 20 17L10 20L4 15',
+    pinisi: 'M3 17H22L18 21H7ZM12 17V2M12 3L3 14H12M15 5L20 14H15V5ZM3 22Q6 20 9 22T15 22T21 22',
+    jasmine: 'M12 9C4 0 20 0 12 9C19-1 27 12 15 12C27 14 17 26 13 15C16 27 2 22 9 14C-2 21 0 5 10 11ZM12 11A1 1 0 1 0 12 13A1 1 0 1 0 12 11Z',
+    folds: 'M2 5H22V19H2ZM2 5L13 14L22 5M2 19L10 12M22 19L15 12M5 5L13 11L19 5',
     theatre: 'M2 3H22V21H2ZM2 4Q5 12 12 4Q19 12 22 4M8 7Q8 13 2 15Q5 15 6 21M16 7Q16 13 22 15Q19 15 18 21M12 10L13 13L16 14L13 15L12 18L11 15L8 14L11 13Z',
     rose: 'M12 13Q4 14 4 5Q10 1 16 6Q17 12 10 10Q7 9 9 6Q13 5 13 8M11 13Q18 15 20 6L16 7M12 13Q10 18 12 22M11 19Q12 15 20 15Q18 20 11 19ZM10 17Q5 18 3 13Q7 12 10 17Z',
     bow: 'M10 10Q-1 -3 3 13Q4 16 10 12M14 10Q25 -3 21 13Q20 16 14 12M10 10Q12 8 14 10V12Q12 14 10 12ZM11 13Q11 19 4 21L5 17M13 13Q13 19 20 21L19 17',
