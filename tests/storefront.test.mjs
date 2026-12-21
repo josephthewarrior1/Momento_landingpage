@@ -11,21 +11,21 @@ test('prerendered homepage offers immediate viewing, full covers and matching pl
   try {
     const { render } = await server.ssrLoadModule('/src/entry-server.jsx');
     const html = render();
-    const main = html.match(/class="try-open" href="([^"]*\/demo\/villa-fiore\?intro=1)"/)?.[1];
+    const main = html.match(/class="try-open" href="([^"]*\/demo\/astra\?intro=1)"/)?.[1];
     assert.ok(main, 'Open invitation plays the cover animation');
     assert.ok(html.includes('class="try-art" href="' + main + '"'));
     assert.match(html, /Undangan dengan/);
-    assert.match(html, /Coba Villa Fiore/);
+    assert.match(html, /Coba 119 desain/);
     assert.match(html, /Nama pria/);
     assert.match(html, /Nama wanita/);
     assert.match(html, /Buka undangan/);
     assert.deepEqual([...html.matchAll(/data-sample="([a-z-]+)"/g)].map(m => m[1]),
-      ['villa-fiore', 'after-hours', 'larasati', 'velluto']);
+      ['astra', 'opera-rossa', 'airmail', 'kanigara']);
     assert.doesNotMatch(html, /\/demo\/(?:alsa|eloise|sekar-arum|puspa-jawa|serambi-biru|dear-us|heritage)|open=1|data-position=/);
     assert.match(html, /<form class="showroom-search"[^>]*action="[^"]*\/koleksi" method="get"/);
     const cards = [...html.matchAll(/<article class="bl-template" data-template="([^"]+)">([\s\S]*?)<\/article>/g)];
-    assert.deepEqual(cards.map(item => item[1]), ['villa-fiore', 'after-hours', 'larasati', 'velluto']);
-    assert.match(html, /data-edition="villa-fiore"/);
+    assert.deepEqual(cards.map(item => item[1]), ['astra', 'opera-rossa', 'airmail', 'kanigara', 'tavola', 'niskala', 'millefleur', 'velluto']);
+    assert.match(html, /data-edition="astra"/);
     assert.doesNotMatch(html, /data-sample="(?:puspa-jawa|serambi-biru|dear-us|heritage)"/);
     for (const [, id, card] of cards) {
       assert.match(card, new RegExp('href="[^"]*/demo/' + id + '"'));

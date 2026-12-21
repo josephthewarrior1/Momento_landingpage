@@ -49,7 +49,7 @@ test('actual homepage links to the interactive custom preview and consultation w
     assert.match(customCard, /aria-label="Lihat Preview Forever"/);
     assert.doesNotMatch(customCard, /Tonton Preview|Watch Preview|Lihat demo|View demo|\/demo\/forever-exclusive|<iframe/);
     assert.doesNotMatch(customCard, /\/paket|\/portal\/beli|\/builder|Pilih desain/);
-    for (const id of ['villa-fiore', 'after-hours', 'larasati', 'velluto']) {
+    for (const id of ['astra', 'opera-rossa', 'airmail', 'kanigara', 'tavola', 'niskala', 'millefleur', 'velluto']) {
       assert.match(markup, new RegExp(`/demo/${id}`));
       assert.match(markup, new RegExp(`/paket\\?template=${id}`));
     }

@@ -48,8 +48,9 @@
 .try-switch button:hover { border-color: var(--cream); }
 .try-switch [aria-pressed=true] { background: #f0d3a11a; border-color: var(--foil); box-shadow: inset 0 0 0 .5px var(--foil); color: var(--foil); }
 .try-switch [aria-pressed=true]::after { content: ''; margin-left: auto; width: 6px; height: 11px; flex: none; border: solid var(--foil); border-width: 0 1.6px 1.6px 0; transform: translateY(-2px) rotate(45deg); }
-.try-open { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 13px 20px; border-radius: 30px; min-height: 54px; background: var(--cream); color: var(--night); font: 700 16px/1.3 var(--font-sans); }
-.try-open:hover { background: #ffe7be; }
+.try-open { display: flex; justify-content: center; color: var(--cream); text-decoration: none; touch-action: manipulation; }
+.try-open .ed-invite { width: 100%; min-height: 54px; font-size: 17px; }
+.try-open:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
 .try-price, .try-links { display: flex; justify-content: center; color: var(--muted); font: 500 13px/1.45 var(--font-sans); gap: 12px; align-items: center; margin-top: -11px; }
 .try-price a, .try-links a { display: inline-flex; min-height: 40px; gap: .35em; align-items: center; color: inherit; }
 .try-price a { color: var(--cream); font-size: 14px; }
@@ -135,7 +136,7 @@
   .try-fields input { min-height: 44px; padding-inline: 10px; }
   .try-switch button { min-height: 42px; font-size: 12px; padding: 5px 9px; }
   .try-switch i { height: 27px; width: 20px; }
-  .try-open { min-height: 48px; padding-block: 10px; font-size: 15px; }
+  .try-open .ed-invite { min-height: 48px; font-size: 16px; }
   .try-price, .try-links { margin-top: -9px; }
   .try-price a { font-size: 13px; }
   .try-links a { font-size: 12px; }
@@ -153,7 +154,7 @@
   .try-switch button { font-size: 11.5px; gap: 5px; padding-inline: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .try-open, .try-switch button { transition: background-color .18s, border-color .18s; }
+  .try-switch button { transition: background-color .18s, border-color .18s; }
   .try-art:hover .try-envelope { transform: rotate(-3deg) translateY(-1.5%); }
   .try-envelope { transition: transform .35s ease; }
 }

@@ -1,0 +1,32 @@
+/* The name and image enter once. Nothing loops in the catalog. */
+@media (prefers-reduced-motion: no-preference) {
+    .ed-art[data-studio]:not([data-thumb]) .ed-type > :is(.ed-line,.ed-title,.ed-date,.ed-mark) {
+        animation: st-arrive .52s cubic-bezier(.17,.71,.34,1) backwards;
+    }
+    .ed-art[data-studio]:not([data-thumb]) .ed-type > .ed-title { animation-delay: .06s; }
+    .ed-art[data-studio]:not([data-thumb]) .ed-type > .ed-date { animation-delay: .15s; }
+    .ed-art[data-studio]:not([data-thumb]) .st-plate { animation: st-arrive .58s ease-out backwards; }
+    .ed-art[data-studio]:not([data-thumb]) .st-stars i { animation: st-glisten 2.8s calc(var(--lag) * .25) ease-out 1 backwards; }
+    .ed-cover[data-studio][data-opening-state='opening'] { animation-duration: .8s; }
+    .ed-cover[data-studio][data-opening-state='opening'] .ed-art { animation: ed-vanish .46s .33s ease-in-out both; }
+    .ed-cover[data-studio][data-opening-state='opening'] .ed-art .ed-type { animation: ed-vanish .27s ease-out both; }
+    .ed-cover[data-studio][data-opening-state='opening'] .st-plate { animation: st-unfold .73s ease-in-out both; }
+    .ed-cover[data-studio][data-opening-state='opening'] .st-field { animation: st-fade .68s .08s ease-out both; }
+    .ed-cover[data-studio][data-opening-state='opening'] :is(.st-mail-back,.st-pocket) { animation: st-letter .66s ease-in both; }
+    .ed-cover[data-studio][data-opening-state='opening'] .st-pocket .ed-mark { animation: ed-vanish .22s both; }
+    .ed-cover[data-studio='curtain'][data-opening-state='opening'] .st-field { animation: st-part .75s ease-in-out both; }
+    .ed-cover[data-studio='window'][data-opening-state='opening'] .st-window { animation: st-window .53s ease-in-out both; }
+}
+.ed-art[data-studio='curtain'] .st-field:first-child { clip-path: inset(0 49.9% 0 0); --st-shift: -35%; }
+.ed-art[data-studio='curtain'] .st-field:nth-child(2) { clip-path: inset(0 0 0 50%); --st-shift: 35%; }
+@keyframes st-arrive { from { opacity: .06; translate: 0 min(1.45cqh,10px); } }
+@keyframes st-fade { to { opacity: .2; } }
+@keyframes st-glisten { 0%, 100% { opacity: .55; } 50% { opacity: .93; } }
+@keyframes st-letter { to { translate: 0 40cqh; opacity: 0; } }
+@keyframes st-unfold { to { translate: 0 -3.4cqh; opacity: .16; } }
+@keyframes st-part { to { translate: var(--st-shift) 0; } }
+@keyframes st-window { to { rotate: y 83deg; } }
+.ew-animation-none .ed-art[data-studio] *, [data-motion-disabled='true'] .ed-art[data-studio] * { animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+    .ed-art[data-studio], .ed-art[data-studio] * { animation: none !important; transition: none !important; }
+}

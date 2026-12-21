@@ -1,0 +1,199 @@
+/* Letters, covers and photographic spreads */
+.ed-art[data-family='suite']:not([data-studio='mist'],[data-studio='white-type'],[data-studio='black-type']) { --st-type: 65%; }
+.ed-art[data-studio='letterpress'] { --st-photo: min(47cqw,26cqh); --st-height: 26%; --st-center: 38%; --st-left: 42%; --st-edge: 1.1cqw; --st-tilt: -9deg; }
+.ed-art[data-studio='letterpress'] .st-second { --st-left: 61%; --st-tilt: 9deg; --st-center: 36%; }
+.ed-art[data-studio='letterpress'] :is(.st-mail-back,.st-pocket) { --mail: #edd2a9; --dark: #ae7e48; --flap: #f3dfbe; width: min(77cqw,44cqh); top: 38%; height: 28%; }
+.ed-art[data-studio='letterpress'] .st-mail-back { top: 23%; height: 43%; }
+.ed-art[data-studio='letterpress'] .ed-type { --st-type: 13%; --st-size: min(10.3cqw, 6cqh); text-transform: uppercase; }
+.ed-art[data-studio='letterpress'] .ed-date { position: absolute; top: calc(100% + 53cqh); inset-inline: 0; }
+.ed-art[data-studio='letterpress'] .ed-type:has(.ed-two) .ed-date { top: calc(100% + 50cqh); }
+.ed-art[data-studio='letterpress'] .st-pocket .ed-mark { background: #124760; outline-color: #123a4f; color: #faf0d4; }
+.ed-art[data-studio='beads'] { --st-photo: min(46cqw,26cqh); --st-height: 32%; --st-center: 28%; --st-left: 37%; --st-radius: 50%; }
+.ed-art[data-studio='beads'] .st-second { --st-left: 63%; --st-center: 38%; z-index: 2; }
+.ed-art[data-studio='beads'] .st-plate { box-shadow: 0 0 0 .7cqw #fafafa,0 0 0 1cqw #c0b8ab, 0 .4cqh 2cqw #73512e66; }
+.ed-art[data-studio='beads'] .st-plate::after { content: ''; inset: -2cqw; border: 1.8cqw dotted white; }
+.ed-art[data-studio='mist'] .st-light { background: linear-gradient(transparent 28%,#f7f4edb8 61%,#f6f5efdd); }
+.ed-art[data-studio='mist'] .ed-type { --st-text: var(--ed-ink); --st-shadow: none; --st-size: min(17cqw,9.2cqh); }
+.ed-art:is([data-studio='black-type'],[data-studio='white-type']) .ed-type { --st-type: 59%; --st-size: min(9cqw,4.8cqh); }
+.ed-art[data-studio='black-type'] .st-light { background: linear-gradient(transparent 13%,#f8f4f299 48%,#fff7eecc); }
+.ed-art[data-studio='white-type'] .st-light { background: linear-gradient(#0505052b 0%,#050505cb); }
+.ed-art[data-studio='black-type'] .ed-type { --st-text: #171512; --st-shadow: none; }
+.ed-art:is([data-studio='black-type'],[data-studio='white-type'],[data-studio='pure-mark'],[data-studio='gilt-mark'],[data-studio='stone']) .ed-mark {
+    font: 400 min(36cqw,19cqh)/.9 'ED Italiana',serif; letter-spacing: -.08em; margin: 0 auto 3.6cqh; padding-right: .13em;
+}
+.ed-art:is([data-studio='black-type'],[data-studio='white-type'],[data-studio='pure-mark'],[data-studio='gilt-mark'],[data-studio='stone']) .ed-mark i+i { margin: 0 0 0 -.04em; }
+.ed-art[data-studio='white-type'] .ed-mark i+i { font-family: 'ED Pinyon Script', serif; margin-left: -.16em; }
+.ed-art[data-studio='caption'] { --st-center: 36%; --st-photo: min(71cqw,42cqh); --st-height: 41%; --st-radius: 45% 45% 0 0 / 36% 36% 0 0; }
+.ed-art[data-studio='caption'] .ed-mark { display: none; }
+.ed-art[data-studio='caption'] .ed-type { --st-type: 68%; --st-size: min(11cqw,5.5cqh); }
+.ed-art[data-studio='caption'] .ed-line { position: absolute; inset: auto 0 58cqh; margin: 0; }
+.ed-art[data-studio='pastel'] { --st-center: 32%; --st-radius: 4cqw; --st-edge: 2cqw; --st-height: 40%; --st-photo: min(69cqw,39cqh); }
+.ed-art[data-studio='pastel'] .st-plate { transform: translate(-50%,-50%) rotate(3deg); box-shadow: 0 .8cqh 2.5cqh #553d6a3b; }
+.ed-art[data-studio='pastel'] .ed-type { --st-size: min(12.5cqw,6.2cqh); text-transform: uppercase; }
+.ed-art[data-studio='soft-book'] { --st-photo: min(41cqw,23cqh); --st-height: 30%; --st-left: 29%; --st-center: 33%; --st-edge: 1.3cqw; --st-tilt: -4deg; }
+.ed-art[data-studio='soft-book'] .st-second { --st-left: 71%; --st-center: 37%; --st-tilt: 4deg; }
+.ed-art[data-studio='soft-book'] .ed-type { --st-type: 64%; }
+.ed-art[data-studio='paper-sun'] { --st-photo: 100%; --st-height: 66%; --st-center: 33%; }
+.ed-art[data-studio='paper-sun'] .ed-type { --st-margin: 7%; --st-type: 65.5%; background: var(--ed-paper); padding: 5cqh 2cqw 3cqh; border-radius: 45% 45% 0 0 / 27% 27% 0 0; }
+.ed-art[data-studio='paper-sun'] .ed-type:has(.ed-two) { --st-size: min(10.2cqw,5.5cqh); }
+.ed-art[data-studio='stone'] { --st-center: 66%; --st-photo: min(62cqw,33cqh); --st-height: 23%; }
+.ed-art[data-studio='stone'] .ed-type { --st-type: 31%; --st-size: min(10.4cqw,5.4cqh); }
+.ed-art[data-studio='stone'] .ed-mark { color: #916926; font-size: min(25cqw,13cqh); }
+.ed-art[data-studio='stone'] .st-plate { filter: grayscale(1); }
+.ed-art[data-studio='terrace'] { --st-height: 39%; --st-center: 31%; --st-radius: 50% 50% 0 0 / 32% 32% 0 0; --st-edge: 1.2cqw; }
+.ed-art[data-studio='terrace'] .st-plate::before { content:''; inset: -2cqw; border-bottom: 0; }
+.ed-art[data-studio='terrace'] .ed-type { --st-size: min(10cqw,5.6cqh); }
+.ed-art[data-studio='quartz'] { --st-center: 31%; --st-height: 40%; --st-photo: min(65cqw,40cqh); --st-tilt: 2deg; --st-edge: 2cqw; }
+.ed-art[data-studio='quartz'] .st-plate { background: #fffef9; box-shadow: -3cqw 1.7cqw 0 #b87755, 0 1cqh 2cqh #77231242; }
+.ed-art[data-studio='quartz'] .ed-type { --st-size: min(18cqw,8.9cqh); }
+.ed-art[data-studio='double'] { --st-photo: 100%; --st-height: 50%; --st-center: 25%; --st-text: white; }
+.ed-art[data-studio='double'] .st-second { --st-center: 75%; filter: saturate(.48); }
+.ed-art[data-studio='double'] .ed-type { --st-type: 50%; --st-size: min(11.5cqw,6.3cqh); }
+.ed-art[data-studio='double'] .st-light { background: linear-gradient(transparent 23%,#09080bbb 46% 55%, transparent 80%); }
+.ed-art[data-studio='daily'] { --st-photo: 100%; --st-height: 47%; --st-center: 30%; }
+.ed-art[data-studio='daily'] .ed-type { --st-type: 67%; --st-size: min(11.8cqw,6.2cqh); text-transform: uppercase; }
+.ed-art[data-studio='daily'] .ed-mark { position: absolute; bottom: 24cqh; left: 50%; transform: translate(-50%,50%); font: 400 min(18cqw,9cqh)/1 'ED Bodoni Moda',serif; color: white; text-shadow: 0 .3cqh 1cqh #23191177; }
+.ed-art[data-studio='daily'] .ed-line { border-block: var(--st-line) solid; padding: .6cqh 0; }
+.ed-art[data-studio='daily'] .st-number { font: 400 min(6.2cqw,3.6cqh)/1 'ED Rye', serif; top: 1.6%; right: 7%; }
+.ed-art[data-studio='runway'] .ed-type { --st-type: 64%; --st-margin: 3%; --st-size: min(15cqw,7.8cqh); text-transform: uppercase; letter-spacing: -.045em; }
+.ed-art[data-studio='runway'] .ed-line, .ed-art[data-studio='quiet'] .ed-line { letter-spacing: .4em; }
+.ed-art[data-studio='news'] { --st-center: 31%; --st-photo: 84%; --st-height: 31%; --st-type: 62%; }
+.ed-art[data-studio='news'] .ed-type { text-transform: uppercase; --st-size: min(14cqw,7.9cqh); border-block: .6cqw solid; padding: 2cqh 0; }
+.ed-art[data-studio='news'] .st-number { font-size: min(14cqw,8cqh); border: .4cqw solid; width: min(17cqw,9cqh); height: min(17cqw,9cqh); border-radius: 100%; line-height: 1.04; top: 8%; right: 9%; background: var(--ed-paper); }
+.ed-art[data-studio='concert'] { --st-height: 51%; --st-photo: 100%; --st-center: 25.5%; --st-type: 65%; --st-text: white; }
+.ed-art[data-studio='concert'] .ed-type { --st-size: min(10.8cqw,5.8cqh); right: 35%; text-align: left; text-transform: uppercase; }
+.ed-art[data-studio='concert'] .ed-line { font-family: 'ED Syncopate', sans-serif; font-size: min(2.5cqw,1.48cqh); letter-spacing: .1em; }
+.ed-art[data-studio='concert'] .ed-names > i { text-align: left; }
+.ed-art[data-studio='concert'] .st-number { top: 55%; right: 5%; font-size: min(30cqw,16cqh); letter-spacing: -.1em; color: #fff33b; transform: rotate(6deg); }
+.ed-art[data-studio='road'] .ed-type { --st-size: min(13.5cqw,7cqh); --st-type: 63%; --st-margin: 13%; }
+.ed-art[data-studio='road'] .ed-date { border-top: var(--st-line) solid; padding-top: 1.6cqh; }
+.ed-art[data-studio='sunbeam'] .ed-type { left: 14%; --st-type: 60%; }
+.ed-art[data-studio='sunbeam'] .st-light { background: linear-gradient(215deg,transparent 20%,#7a3b113b 65%,#160906be); }
+.ed-art[data-studio='emerald'] .ed-type { --st-type: 65%; --st-size: min(14cqw,7.5cqh); }
+.ed-art[data-studio='emerald'] .ed-mark, .ed-art[data-studio='gallery'] .ed-mark { color: #f0ce96; border-bottom: var(--st-line) solid; padding: 0 .3em .16em; }
+.ed-art[data-studio='emerald'] .st-light { background: linear-gradient(transparent 32%,#052819 92%); }
+.ed-art[data-studio='quiet'] .ed-type, .ed-art[data-studio='rose-light'] .ed-type { --st-size: min(17.9cqw,9cqh); --st-type: 63%; }
+.ed-art[data-studio='quiet'] .ed-date { border-block: var(--st-line) solid; width: 58%; padding: .97cqh 0; }
+.ed-art[data-studio='rose-light'] .st-light { background: linear-gradient(transparent 32%,#2f0205a6 73%,#4507178c); }
+.st-contact { position: absolute; display: flex; width: 110%; gap: 1.2cqw; left: -5%; height: 20%; top: 22%; z-index: 2; }
+.ed-art[data-studio] .st-contact img { position: relative; width: calc((100% - 2.4cqw) / 3); flex: none; }
+.ed-art[data-studio] .st-contact img:last-child { filter: grayscale(1); }
+.ed-art:is([data-studio='strip'],[data-studio='ribbon-strip'],[data-studio='gallery']) .st-second { display: none; }
+.ed-art[data-studio='strip'] { --st-type: 61%; --st-photo: 100%; --st-center: 50%; --st-height: 100%; }
+.ed-art[data-studio='strip'] .st-plate { opacity: .24; }
+.ed-art[data-studio='strip'] .st-contact { height: min(25cqh,46cqw); top: 18%; transform: rotate(-4deg); width: 123%; left: -11.5%; }
+.ed-art[data-studio='strip'] .ed-type { --st-size: min(16cqw,8cqh); }
+.ed-art[data-studio='ribbon-strip'] { --st-center: 26%; --st-height: 52%; --st-photo: 100%; --st-type: 68%; }
+.ed-art[data-studio='ribbon-strip'] .st-contact { height: 13%; width: 59%; left: 20.5%; top: 45%; padding: 1.2cqw; background: #fff9ed; }
+.ed-art[data-studio='ribbon-strip'] .ed-type { --st-size: min(11.8cqw,6.5cqh); --st-margin: 8%; }
+.ed-art[data-studio='gallery'] .st-contact { height: 14%; width: 63%; top: 50%; left: 18.5%; border-block: .2cqw solid #fff4c080; padding: 1.4cqw 0; }
+.ed-art[data-studio='gallery'] .ed-type { --st-type: 72%; --st-size: min(9cqw,5cqh); }
+.ed-art[data-studio='gallery'] .ed-mark { position: absolute; left: 50%; top: -55cqh; transform: translateX(-50%); }
+.ed-art[data-studio='gallery'] .ed-line { display: none; }
+
+/* Floral, cultural and hand illustrated stationery */
+.ed-art[data-family='court']:not([data-studio='balinese']) {
+    --st-type: 65%; --st-photo: min(58cqw,32cqh); --st-height: 38%; --st-center: 32%;
+    --st-radius: 50% 50% 3% 3% / 36% 36% 2% 2%;
+}
+.ed-art[data-family='court']:not([data-studio='balinese']) .st-plate::before { content: ''; }
+.ed-art[data-family='court'] .ed-type { --st-size: min(11.7cqw,6.4cqh); }
+.ed-art[data-family='court'][data-lettering='script'] .ed-type { --st-size: min(15.2cqw,8cqh); }
+.ed-art[data-family='court'] .ed-type:has(.ed-two) { --st-size: min(10.8cqw,5.1cqh); }
+.ed-art:is([data-studio='rose-arch'],[data-studio='rose-noir'],[data-studio='court'],[data-studio='florist'],
+[data-studio='blue-bird'],[data-studio='pink-bird'],[data-studio='jungle'],[data-studio='crimson'],[data-studio='cutout']) .ed-type { --st-type: 17%; }
+.ed-art:is([data-studio='rose-arch'],[data-studio='rose-noir'],[data-studio='court'],[data-studio='florist'],
+[data-studio='blue-bird'],[data-studio='pink-bird'],[data-studio='jungle'],[data-studio='crimson'],[data-studio='cutout']) .st-plate { --st-center: 53%; --st-height: 43%; }
+.ed-art:is([data-studio='rose-noir'],[data-studio='rose-arch']) .st-plate {
+    --st-photo: min(61cqw,35cqh); --st-radius: 50%; --st-edge: .8cqw;
+    box-shadow: 0 0 0 .42cqw #cfaf78, 0 0 0 1.3cqw #503425, 0 0 0 1.7cqw #e5c98d,0 1cqw 4cqw 2cqw #34160c66;
+}
+.ed-art:is([data-studio='rose-noir'],[data-studio='rose-arch']) .st-plate::after { content: ''; inset:-3.8cqw; border: 1.4cqw dotted #f9ddae; }
+.ed-art[data-studio='rose-arch'] .st-plate { --st-radius: 50% 50% 6% 6% / 32% 32% 5% 5%; }
+.ed-art[data-studio='rose-noir'] .ed-type { --st-text: #f6d8a0; --st-size: min(14cqw,7.6cqh); }
+.ed-art[data-studio='court'] .ed-type { --st-type: 19%; --st-shadow: 0 0 1cqw #fffcf1; text-transform: uppercase; }
+.ed-art[data-studio='court'] .st-plate { --st-center: 52%; --st-height: 39%; --st-radius: 50% 50% 0 0 / 39% 39% 0 0; --st-rule: #ae7e3c; box-shadow: 0 0 0 .8cqw #efd6a0; }
+.ed-art[data-studio='florist'] .st-plate { --st-radius: 50%; --st-center: 51%; --st-height: 41%; --st-edge: .7cqw; }
+.ed-art[data-studio='florist'] .st-plate::after, .ed-art[data-studio='wreath'] .st-plate::after { content:''; inset:-2.8cqw; border-width:.4cqw; }
+.ed-art[data-studio='florist'] .ed-type, .ed-art[data-studio='cutout'] .ed-type { --st-shadow: 0 0 1cqw white; --st-margin: 14%; }
+.ed-art:is([data-studio='jade'],[data-studio='sky'],[data-studio='wreath'],[data-studio='emblem']) .st-plate { --st-radius: 50%; }
+.ed-art[data-studio='jade'] .st-plate { --st-rule: #89714a; --st-photo: min(52cqw,30cqh); --st-center: 28%; }
+.ed-art[data-studio='jade'] .st-light { background: linear-gradient(transparent 43%,#064031ea 56%,#063e2e 96%); }
+.ed-art[data-studio='jade'] .ed-type { --st-type: 66%; }
+.ed-art[data-studio='jade'] .ed-mark { font-size: min(10.2cqw,4.8cqh); }
+.ed-art[data-studio='sky'] .st-plate { --st-center: 32%; --st-height: 40%; mask-image: radial-gradient(ellipse 51% 51%,black 69%,transparent 99%); }
+.ed-art[data-studio='sky'] .ed-type { --st-size: min(18.6cqw,9.2cqh); }
+.ed-art[data-studio='wreath'] .st-plate { --st-photo: min(54cqw,30cqh); --st-height: min(54cqw,30cqh); --st-center: 35%; --st-rule: #e2c174; }
+.ed-art[data-studio='wreath'] .ed-type { --st-shadow: 0 0 1cqw white; }
+.ed-art[data-studio='wreath'] .st-light { background: linear-gradient(transparent 50%, #fffceded 59% 73%, transparent 88%); }
+.ed-art:is([data-studio='blue-bird'],[data-studio='pink-bird']) .st-plate { --st-height: 29%; --st-center: 46%; --st-photo: min(44cqw,25cqh); --st-rule: #aa762a; --st-edge: .6cqw; }
+.ed-art:is([data-studio='blue-bird'],[data-studio='pink-bird']) .ed-type { --st-type: 17%; --st-size: min(11.2cqw,5.6cqh); --st-shadow: 0 0 .9cqw #fff8e9; --st-margin: 15%; }
+.ed-art:is([data-studio='blue-bird'],[data-studio='pink-bird']) .ed-line { display: none; }
+.ed-art[data-studio='pink-bird'] .st-plate { --st-radius: 50%; }
+.ed-art[data-studio='jungle'] .st-plate { --st-edge: 1.4cqw; --st-rule: #23442a; --st-mat: #23442a; --st-photo: min(57cqw,32cqh); }
+.ed-art[data-studio='jungle'] .ed-type { --st-shadow: 0 0 1.5cqw #fffef2; --st-size: min(10cqw,5.8cqh); --st-margin: 15%; }
+.ed-art[data-studio='crimson'] .ed-type { --st-margin: 20%; --st-type: 23%; --st-size: min(10cqw,5.3cqh); }
+.ed-art[data-studio='crimson'] .ed-type .st-ornament { display: none; }
+.ed-art[data-studio='crimson'] .st-plate { --st-center: 53%; --st-height: min(59cqw,34cqh); --st-photo: min(59cqw,34cqh); --st-radius: 50%; --st-rule: #f8d689; }
+.ed-art[data-studio='crimson'] .st-plate::after { content: ''; inset: -2.5cqw; border: .75cqw double; }
+.ed-art[data-studio='emblem'] .st-plate { --st-center: 29%; --st-height: 35%; --st-photo: min(55cqw,33cqh); --st-radius: 50% 50% 0 0 / 52% 52% 0 0; }
+.ed-art[data-studio='emblem'] .st-field { filter: sepia(.94) saturate(.77); }
+.ed-art[data-studio='emblem'] .ed-type { --st-type: 62%; --st-shadow: 0 0 1.2cqw #180a04; }
+.ed-art[data-studio='emblem'] .ed-mark { color: var(--st-gold); }
+.ed-art[data-studio='cutout'] .st-plate { --st-radius: 50%; --st-photo: min(54cqw,32cqh); --st-height: 39%; }
+.ed-art[data-studio='cutout'] .ed-type { --st-size: min(11cqw,6.1cqh); --st-type: 19%; }
+.ed-art[data-studio='balinese'] .st-frame img { object-position: 50% 28%; }
+.ed-art[data-studio='balinese'] .ed-type { text-transform: uppercase; --st-size: min(11.7cqw,6cqh); }
+.ed-art[data-studio='corners'] .st-plate { --st-center: 63%; --st-height: 23%; --st-radius: 2cqw; --st-photo: min(52cqw,35cqh); --st-left: 59%; --st-edge: .85cqw; }
+.ed-art:is([data-studio='corners'],[data-studio='hydrangea']) .ed-type { --st-type: 33%; --st-size: min(11.8cqw,6.7cqh); left: 20%; right: 10%; text-align: right; }
+.ed-art:is([data-studio='corners'],[data-studio='hydrangea']) .ed-line { justify-content: end; }
+.ed-art:is([data-studio='corners'],[data-studio='hydrangea']) .ed-names > span { margin-right: 0; }
+.ed-art:is([data-studio='corners'],[data-studio='hydrangea']) .ed-names > i { text-align: right; margin-right: 12%; }
+.ed-art[data-studio='botany'] .st-plate { --st-photo: min(56cqw,30cqh); --st-height: 40%; --st-edge: .56cqw; }
+.ed-art[data-studio='botany'] .ed-type { --st-type: 66%; --st-size: min(17cqw,9cqh); }
+.ed-art[data-studio='twilight'] .st-plate { --st-radius: 48% 48% 5% 5%; --st-edge: .6cqw; --st-mat: #fbf3df; --st-rule: #f1ecd7; --st-photo: min(54cqw,30cqh); }
+.ed-art[data-studio='twilight'] .ed-type { --st-type: 65%; --st-margin: 12%; }
+
+/* Type-only plates and storybook paintings */
+.ed-art[data-family='type'] .ed-type { --st-type: 42%; }
+.ed-art[data-studio='hydrangea'] .ed-type { --st-type: 48%; }
+.ed-art[data-studio='blush-note'] .ed-type { --st-size: min(17cqw,8.6cqh); --st-margin: 12%; }
+.ed-art[data-studio='blush-note'] .ed-date { margin-top: 3cqh; padding-top: 2.7cqh; border-top: var(--st-line) solid var(--ed-accent); width: 52%; }
+.ed-art[data-studio='gilt-mark'] .ed-type { --st-size: min(8cqw,4.7cqh); --st-type: 43%; }
+.ed-art[data-studio='pure-mark'] .ed-type { --st-type: 24.8%; --st-size: min(8.8cqw,4.85cqh); --st-text: #fff7e6; }
+.ed-art[data-studio='pure-mark'] .st-light { background: linear-gradient(transparent 72%,#0a050423 79%,#0b0707a6 100%); }
+.ed-art[data-studio='pure-mark'] .ed-type:has(.ed-two) { --st-type: 24%; --st-size: min(7.9cqw,4.35cqh); }
+.ed-art[data-studio='pure-mark'] .ed-line { display: none; }
+.ed-art[data-studio='pure-mark'] .ed-mark { font-size: min(26cqw,13.4cqh); margin-bottom: 2.3cqh; }
+.ed-art[data-studio='pure-mark'] .ed-type:has(.ed-two) .ed-mark { font-size: min(22cqw,10cqh); margin-bottom: 1.35cqh; }
+.ed-art[data-studio='pure-mark'] .ed-mark i+i { font-family: 'ED Viaoda Libre', serif; margin-left: -.1em; }
+.ed-art[data-studio='pure-mark'] .ed-date { font: 400 min(3cqw,1.7cqh)/1.2 var(--ed-small); letter-spacing: .25em; text-transform: uppercase; }
+.ed-art[data-studio='sable'] .ed-type { --st-size: min(13cqw,7.2cqh); --st-type: 44%; --st-text: #f6e5c6; }
+.ed-art[data-studio='sable'] .ed-mark { display: none; }
+.ed-art[data-studio='sable'] .st-ornament { color: #eed39b; width: 38cqw; }
+.ed-art[data-studio='gilt-mark'] .ed-mark { font-family: 'ED Cinzel', serif; color: #906326; letter-spacing: -.16em; }
+.ed-art[data-studio='gilt-mark'] .ed-mark i+i { margin-top: .24em; }
+.ed-art[data-family='drawing'] .ed-type { --st-type: 24%; --st-margin: 13%; }
+.ed-art[data-studio='blue-pair'] .ed-type, .ed-art[data-studio='warm-pair'] .ed-type { --st-text: #fff0d1; --st-shadow: 0 0 1.8cqw #2f1b15; }
+.ed-art[data-studio='lilac-pair'] .ed-type { --st-size: min(12cqw,6cqh); text-transform: uppercase; }
+.ed-art[data-studio='white-pair'] .ed-type { --st-size: min(16cqw,9cqh); }
+.ed-art[data-studio='sage-pair'] .ed-type { --st-size: min(12.2cqw,6.7cqh); }
+.ed-art[data-studio='warm-pair'] .ed-type { --st-size: min(18cqw,9.6cqh); }
+.ed-art[data-studio='corners'] .st-plate { --st-photo: min(47cqw,26cqh); --st-height: 26%; }
+.ed-art[data-studio='stone'] .st-plate { --st-photo: min(48cqw,27cqh); --st-height: 27%; --st-center: 65%; }
+.ed-art[data-studio='gallery'] .st-contact { z-index: 3; }
+.ed-art[data-studio='gallery'] .ed-mark { top: -61cqh; }
+.ed-art[data-studio='daily'] .ed-mark { bottom: 26cqh; }
+.ed-art[data-studio='news'] .st-plate { --st-photo: min(81cqw,43cqh); --st-height: 32%; }
+.ed-art[data-studio='terrace'] .st-light { background: linear-gradient(transparent 49%,#fff7e8de 59% 73%,transparent 89%); }
+.ed-art:is([data-studio='jungle'],[data-studio='cutout'],[data-studio='florist']) .st-light { background: linear-gradient(transparent 1%,#fff9efe0 9% 25%,transparent 33%); }
+.ed-art:is([data-studio='quartz'],[data-studio='pastel']) .ed-type { --st-shadow: 0 0 1cqw #fff5ef; }
+.ed-art[data-studio='letterpress'] .ed-type:has(.ed-two) { --st-size: min(9cqw,4.6cqh); }
+@container (max-aspect-ratio: 9/20) {
+    .ed-art[data-studio] .ed-line, .ed-art[data-studio] .ed-date { font-size: 3.65cqw; }
+}
+@container (min-aspect-ratio: 3/4) {
+    .ed-art[data-studio] .ed-type { --st-margin: 14%; }
+    .ed-art[data-studio] .ed-title { font-size: min(7.9cqh, var(--st-size)); }
+    .ed-art[data-studio] .ed-title:has(.ed-two) { font-size: min(4.8cqh, var(--st-size)); }
+}

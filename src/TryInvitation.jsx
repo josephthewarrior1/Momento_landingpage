@@ -3,7 +3,9 @@ import { APP_URL } from './config.js';
 import { priceFor, orderChat } from './inquiry.js';
 import { recordOrderChat, recordNameTrial } from './publicFunnel.js';
 import EditionArtwork from './editions/EditionArtwork.jsx';
-import { editions, cleanName, readTrial, rememberTrial, rememberDesign, sampleDay, samples } from './tryInvitation.js';
+import OpeningLabel from './editions/OpeningLabel.jsx';
+import DesignGallery from './DesignGallery.jsx';
+import { editions, quickChoices, studioRoot, cleanName, readTrial, rememberTrial, rememberDesign, sampleDay, samples } from './tryInvitation.js';
 import './try-invitation.css';
 
 export function useTrial() {
@@ -47,8 +49,8 @@ export function LiveCover({ design, trial, locale, compact = false }) {
     const date = new Intl.DateTimeFormat(id ? 'id-ID' : 'en-GB', {
       year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC',
     }).format(new Date(day));
-    return <EditionArtwork look={design.id} names={names} src={design.image}
-      second="/assets/try/editions/velluto-scene.webp" seal="/assets/try/editions/velluto-seal.webp"
+    return <EditionArtwork key={design.id} look={design.id} studioRoot={studioRoot} names={names} src={design.image}
+      second={design.second} seal="/assets/try/editions/velluto-seal.webp"
       date={date} thumbnail={compact} />;
   }
   const [year, month, date] = day.split('-');
@@ -82,6 +84,7 @@ export function LiveCover({ design, trial, locale, compact = false }) {
 export function TryInvitation({ locale, catalog, trial }) {
   const id = locale === 'id';
   const { design, groomName, brideName } = trial;
+  const [browsing, setBrowsing] = useState(false);
   const [missing, setMissing] = useState('');
   const artwork = useRef(null);
   const first = useRef(null);
@@ -94,10 +97,12 @@ export function TryInvitation({ locale, catalog, trial }) {
   function choose(sample) {
     trial.choose(sample.id);
     // Typing a name can leave the artwork above the keyboard on a small phone.
-    const cover = artwork.current;
-    if (cover && cover.getBoundingClientRect().top < 0 && window.innerWidth <= 760) {
-      cover.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-    }
+    requestAnimationFrame(() => {
+      const cover = artwork.current;
+      if (cover && cover.getBoundingClientRect().top < 0 && window.innerWidth <= 760) {
+        cover.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+      }
+    });
   }
   function proceed(event) {
     if (empty) return;
@@ -129,7 +134,8 @@ export function TryInvitation({ locale, catalog, trial }) {
       <a ref={artwork} className="try-art" href={href} onClick={proceed} aria-label={openLabel + ' · ' + design.name}>
         <LiveCover design={design} trial={trial} locale={locale}/>
       </a>
-      <div className="try-caption" aria-live="polite" aria-atomic="true">
+      <div className="try-browse">
+        <div className="try-caption" aria-live="polite" aria-atomic="true">
         <span>{design.name}</span>
         <span>{design.label?.[id ? 0 : 1] || ({
           'puspa-jawa': id ? 'Adat Jawa' : 'Javanese',
@@ -137,6 +143,14 @@ export function TryInvitation({ locale, catalog, trial }) {
           'dear-us': id ? 'Buku kenangan' : 'Scrapbook',
           'serambi-biru': id ? 'Baru · Tanpa foto' : 'New · No photos needed',
         })[design.id]}</span>
+        </div>
+        <button className="try-gallery-link" type="button" aria-haspopup="dialog" onClick={() => setBrowsing(true)}>
+          <svg aria-hidden="true" viewBox="0 0 18 18" fill="none" stroke="currentColor" strokeWidth="1.4">
+            <rect x="1" y="1" width="6" height="6" rx="1"/><rect x="11" y="1" width="6" height="6" rx="1"/>
+            <rect x="1" y="11" width="6" height="6" rx="1"/><rect x="11" y="11" width="6" height="6" rx="1"/>
+          </svg>
+          {id ? 'Coba ' + editions.length + ' desain' : 'Try ' + editions.length + ' designs'}
+        </button>
       </div>
     </div>
     <div className="try-edit">
@@ -155,23 +169,28 @@ export function TryInvitation({ locale, catalog, trial }) {
         {!empty && <button type="button" onClick={reset}>{id ? 'Hapus nama' : 'Clear names'}</button>}
       </p>}
       <div className="try-switch" role="group" aria-label={id ? 'Ganti desain' : 'Switch design'}>
-        {(design.label ? editions : [design, ...editions]).map(sample => <button key={sample.id} type="button" data-sample={sample.id}
+        {quickChoices(design).map(sample => <button key={sample.id} type="button" data-sample={sample.id}
           aria-pressed={sample === design} onClick={() => choose(sample)}>
-          <i aria-hidden="true" style={sample.label ? {backgroundImage: 'url(' + sample.image + ')'} : undefined}/>{sample.name}
+          <i aria-hidden="true" style={sample.label ? {backgroundImage: 'url(' + (sample.swatch || sample.image) + ')'} : undefined}/>{sample.name}
         </button>)}
       </div>
-      <a className="try-open" href={href} onClick={proceed}>{openLabel} <Arrow/></a>
+      <a className="try-open" href={href} onClick={proceed}>
+        <OpeningLabel look={design.id}>{openLabel}</OpeningLabel>
+      </a>
       <div className="try-price">
         <a href={order} onClick={proceed}>{price ?
           <>{id ? 'Pesan Digital' : 'Order Digital'} <strong>{price}</strong> {id ? 'per acara' : 'per event'}</> :
           (id ? 'Lihat paket & harga' : 'View plans & pricing')} <Arrow/></a>
       </div>
       <div className="try-links">
-        <a href={APP_URL + '/koleksi'}>{id ? 'Semua desain' : 'All designs'}</a>
+        <a href={APP_URL + '/koleksi'}>{id ? 'Koleksi lengkap' : 'Full collection'}</a>
         <span aria-hidden="true">·</span>
         <a href={orderChat({ design: design.name, plan: price ? 'Undangan Digital' : null })} target="_blank" rel="noopener noreferrer"
           onClick={() => recordOrderChat(APP_URL, design.id)}>{id ? 'Tanya via WhatsApp' : 'Ask on WhatsApp'}</a>
       </div>
     </div>
+    {browsing && <DesignGallery locale={locale} trial={trial} Cover={LiveCover}
+      onClose={() => setBrowsing(false)}
+      onChoose={sample => { setBrowsing(false); choose(sample); }} />}
   </div>;
 }
