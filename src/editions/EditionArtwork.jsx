@@ -2,6 +2,8 @@
 import { useEffect, useLayoutEffect, useRef, version } from 'react';
 import { studioLook } from './studioLooks.js';
 import StudioArtwork from './StudioArtwork.jsx';
+import { isRagam } from './ragam.js';
+import RagamArtwork from './RagamArtwork.jsx';
 import './edition-artwork.css';
 import './studio-artwork.css';
 import './studio-frames.css';
@@ -88,6 +90,8 @@ function Envelope({ src, second, seal, loading, imageStyle, secondStyle, date })
 export default function EditionArtwork({ look, names, title, eyebrow, titleProps, eyebrowProps, date, src,
     imageStyle, secondStyle, second, seal, thumbnail = false, children, heading = 'div', studioRoot }) {
     const design = studioLook(look);
+    if (isRagam(look)) return <RagamArtwork {...{ look, names, title, eyebrow, titleProps, eyebrowProps, date,
+        thumbnail, heading, studioRoot, priority }} Names={EditionNames}>{children}</RagamArtwork>;
     if (design) return <StudioArtwork {...{ design, names, title, eyebrow, titleProps, eyebrowProps, date,
         src, imageStyle, secondStyle, second, thumbnail, heading, studioRoot, priority }}
         Names={EditionNames} Mark={EditionMark}>{children}</StudioArtwork>;

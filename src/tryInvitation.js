@@ -1,3 +1,4 @@
+import { hiddenDesignIds, isRagam } from './editions/ragam.js';
 import { studioHighlights, studioImage, studioLooks, twoPrints } from './editions/studioLooks.js';
 
 export const studioRoot = '/assets/try/studio';
@@ -10,7 +11,9 @@ export const categories = {
 };
 
 const labels = Object.keys(categories);
-const looks = studioLooks.map(look => {
+// Keep the shared artwork and old invitation IDs intact. Only offer visible designs
+// here so the gallery, campaign links and saved previews use the same selection.
+const looks = studioLooks.filter(look => !hiddenDesignIds.includes(look.id)).map(look => {
   const category = labels.find(key => categories[key][0] === look.category);
   return {
     id: look.id, name: look.name, names: look.names, day: look.day,
@@ -31,7 +34,10 @@ const originals = [
   { id: 'velluto', second: '/assets/try/editions/velluto-scene.webp', name: 'Velluto', category: 'classic', image: '/assets/try/editions/velluto.webp', names: ['Theo', 'Elise'], day: '2027-11-21', label: ['Surat & foto', 'Photo letter'] },
 ];
 
-const top = studioHighlights.map(id => looks.find(look => look.id === id));
+const highlights = studioHighlights.map(id => looks.find(look => look.id === id)).filter(Boolean);
+const ragam = highlights.filter(d => isRagam(d.id));
+const familiar = highlights.filter(d => !isRagam(d.id));
+const top = [...familiar.slice(0, 4), ...ragam, ...familiar.slice(4)];
 export const editions = [...top, ...originals, ...looks.filter(look => !studioHighlights.includes(look.id))];
 export const quickDesigns = top.slice(0, 4);
 
@@ -46,7 +52,7 @@ function matchesCategory(design, category) {
 }
 
 export function showroom(category) {
-  if (category === 'all') return [...quickDesigns, top[4], top[5], top[7], top[11]];
+  if (category === 'all') return [...quickDesigns, ...ragam, familiar[4], familiar[5], familiar[7], familiar[11]];
   return editions.filter(d => matchesCategory(d, category)).slice(0, 7);
 }
 

@@ -8,9 +8,9 @@ import { findDesigns } from '../src/tryInvitation.js';
 
 test('design tiers are searchable and each verified checkout rate has its own preview', () => {
   const premium = findDesigns('premium', '', false);
-  assert.equal(premium.length, 6);
+  assert.equal(premium.length, 10);
   assert.equal(findDesigns('premium', '', true).length, 4);
-  assert.equal(findDesigns('standard', '', false).length, 119);
+  assert.equal(findDesigns('standard', '', false).length, 103);
   assert.ok(premium.every(item => item.premium));
   assert.deepEqual(findDesigns('all', 'premium', false), premium);
   assert.deepEqual(findDesigns('all', 'premium chateau', true).map(d => d.id), ['chateau-violette']);
@@ -44,7 +44,7 @@ test('prerendered homepage offers immediate viewing, full covers and matching pl
     assert.ok(main, 'Open invitation plays the cover animation');
     assert.ok(html.includes('class="try-art" href="' + main + '"'));
     assert.match(html, /Undangan dengan/);
-    assert.match(html, /Coba 125 desain/);
+    assert.match(html, /Coba 113 desain/);
     assert.match(html, /Nama pria/);
     assert.match(html, /Nama wanita/);
     assert.match(html, /Buka undangan/);
@@ -53,7 +53,11 @@ test('prerendered homepage offers immediate viewing, full covers and matching pl
     assert.doesNotMatch(html, /\/demo\/(?:alsa|eloise|sekar-arum|puspa-jawa|serambi-biru|dear-us|heritage)|open=1|data-position=/);
     assert.match(html, /<form class="showroom-search"[^>]*action="[^"]*\/koleksi" method="get"/);
     const cards = [...html.matchAll(/<article class="bl-template" data-template="([^"]+)">([\s\S]*?)<\/article>/g)];
-    assert.deepEqual(cards.map(item => item[1]), ['astra', 'mayura', 'airmail', 'opera-rossa', 'dua-huruf', 'pendar-jawa', 'chateau-violette', 'bahtera-bintang']);
+    assert.deepEqual(cards.map(item => item[1]), [
+      'astra', 'mayura', 'airmail', 'opera-rossa',
+      'gerbang-kencana', 'puri-senja', 'puspa-parahyangan', 'janji-giok',
+      'dua-huruf', 'pendar-jawa', 'chateau-violette', 'bahtera-bintang',
+    ]);
     assert.match(html, /data-edition="astra"/);
     assert.doesNotMatch(html, /data-sample="(?:puspa-jawa|serambi-biru|dear-us|heritage)"/);
     for (const [, id, card] of cards) {

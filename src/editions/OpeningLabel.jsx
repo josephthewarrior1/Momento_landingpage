@@ -5,6 +5,10 @@ import './opening-label.css';
 // from the homepage to the actual invitation. Hosts retain their own link/button,
 // text, gesture handling and audio permissions.
 const designs = {
+    'gerbang-kencana': ['batik', 'gunungan', '#56101c', '#fff3d1', '#f3c87d'],
+    'puri-senja': ['gala', 'temple', '#4c250f', '#fff1d4', '#ffc566'],
+    'puspa-parahyangan': ['sprig', 'jasmine', '#204232', '#fff9e9', '#eacb8d'],
+    'janji-giok': ['gala', 'knot', '#023728', '#fff6d7', '#efc768'],
     'mayura': ['gala', 'plume', '#203c2c', '#fff7df', '#ebc67e'],
     'pendar-jawa': ['batik', 'joglo', '#471c16', '#fff2d3', '#efbc68'],
     'chateau-violette': ['sprig', 'lavande', '#4e305e', '#fff6fc', '#efd2fa'],
