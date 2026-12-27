@@ -1,3 +1,4 @@
+import { ragamIds, isRagam } from './ragam.js';
 import { premiumLooks } from './premiumLooks.js';
 
 // Shared with the Momento storefront. Each look has a painted plate or a
@@ -583,7 +584,7 @@ export const studioLooks = [
 
 const byId = new Map(studioLooks.map(look => [look.id, look]));
 export const studioLook = id => byId.get(id);
-export const studioHighlights = ['astra', 'mayura', 'airmail', 'opera-rossa', 'dua-huruf', 'pendar-jawa', 'kanigara', 'chateau-violette', 'aurum-elegant', 'linen-noir', 'tavola', 'bahtera-bintang'];
+export const studioHighlights = ['astra', 'mayura', 'airmail', 'opera-rossa', 'dua-huruf', 'pendar-jawa', 'kanigara', 'chateau-violette', 'aurum-elegant', 'linen-noir', 'tavola', 'bahtera-bintang', ...ragamIds];
 export const twoPrints = look => ['prints', 'film', 'tear', 'letterpress', 'beads', 'double', 'soft-book', 'strip', 'ribbon-strip', 'gallery'].includes(look?.layout);
 
 const palettes = {
@@ -699,5 +700,8 @@ export function studioFile(look, role) {
 }
 
 export function studioImage(look, role, root, small = false) {
+    if (isRagam(look.id) && root === '/assets/try/studio') {
+        return '/assets/try/' + look.id + (small ? '/cover.webp' : '/hero.webp');
+    }
     return root + (small ? '/thumb/' : '/') + studioFile(look, role) + '.webp';
 }

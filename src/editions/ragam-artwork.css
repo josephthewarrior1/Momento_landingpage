@@ -1,0 +1,111 @@
+/* The composition is fixed to the paper, including on compact catalog cards. */
+.ed-art.ed-ragam[data-studio] {
+    background: transparent;
+    --st-type: 16.4%;
+    --st-margin: 8%;
+    --st-text: #ffe6b3;
+    --st-shadow: 0 .22cqw .92cqw #270605cf;
+    --rg-type: 'ED Cormorant Garamond', Georgia, serif;
+    --rg-title: 'ED Pinyon Script', 'ED Cormorant Garamond', cursive;
+    --rg-entry: 84.1%;
+    --rg-paper: #470810;
+    --rg-ink: #fff1d0;
+    --rg-gold: #f8da9c;
+}
+.ed-ragam.ed-art[data-edition="puri-senja"] {
+    --st-type: 12.5%;
+    --st-margin: 11%;
+    --rg-entry: 83%;
+    --rg-paper: #2c1407;
+}
+.ed-ragam.ed-art[data-edition="puspa-parahyangan"] {
+    --st-type: 19%;
+    --st-margin: 11%;
+    --st-text: #224533;
+    --st-shadow: 0 .16cqw .9cqw #fffdf2;
+    --rg-entry: 81.5%;
+    --rg-paper: #fcf3e5;
+    --rg-ink: #223c2e;
+    --rg-gold: #30533e;
+}
+.ed-ragam.ed-art[data-edition="janji-giok"] {
+    --st-type: 15%;
+    --st-margin: 11%;
+    --rg-entry: 81.3%;
+    --rg-paper: #012d1f;
+}
+.ed-ragam .rg-doors {
+    position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+    transform-origin: center top; backface-visibility: hidden; perspective: 146cqw;
+}
+.ed-ragam[data-edition="gerbang-kencana"] .rg-doors { perspective: 220cqw; }
+.ed-ragam .rg-panel {
+    position: absolute; inset-block: 0; width: calc(50% + .3px); overflow: hidden;
+    background: var(--rg-paper); backface-visibility: hidden;
+}
+.ed-ragam .rg-left { left: 0; transform-origin: left center; }
+.ed-ragam .rg-right { right: 0; transform-origin: right center; }
+.ed-art.ed-ragam .rg-doors img {
+    position: absolute; inset: 0; display: block; width: 100%; height: 100%; max-width: none;
+    border: 0; border-radius: 0; object-fit: fill; background: var(--rg-paper);
+}
+.ed-art.ed-ragam .rg-panel img { width: 100cqw; }
+.ed-art.ed-ragam .rg-right img { left: auto; }
+.ed-ragam .rg-seal {
+    position: absolute; inset: 4.2% 8.2% 10% 5%;
+    clip-path: ellipse(49% 27.85% at 50.6% 50%); transform-origin: 50.6% 50%;
+}
+.ed-art.ed-ragam .rg-seal img { inset: -4.2cqh auto auto -5cqw; width: 100cqw; height: 100cqh; }
+.ed-art.ed-ragam[data-studio] .ed-line,
+.ed-art.ed-ragam[data-studio] .ed-date {
+    margin: 0; font: 400 min(3.62cqw, 1.96cqh)/1.28 var(--rg-type);
+    color: var(--rg-gold); letter-spacing: .16em; text-transform: uppercase;
+}
+.ed-art.ed-ragam[data-studio] .ed-title {
+    font: 400 min(12.5cqw, 6.95cqh)/1.16 var(--rg-title);
+    margin: .5cqh 0; color: var(--st-text);
+}
+.ed-art.ed-ragam[data-studio] .ed-type:has(.ed-two) .ed-title { font-size: min(8cqw, 4.3cqh); }
+/* Keep the shared groom/bride field order for editing and labels. The printed
+   artwork leads with the bride's name. A custom title stays as entered. */
+.ed-art.ed-ragam .ed-names:not(.ed-two) > span:not(.ed-authored) {
+    display: flex; flex-direction: row-reverse; column-gap: .17em; align-items: baseline;
+}
+.ed-art.ed-ragam .ed-names.ed-two { display: flex; flex-direction: column-reverse; align-items: center; }
+.ed-art.ed-ragam .ed-names i { color: inherit; }
+.ed-art.ed-ragam .rg-date {
+    position: absolute; inset-inline: 15%; top: var(--rg-entry); transform: translateY(-50%);
+    color: var(--rg-gold); font: 400 min(5.65cqw, 3.1cqh)/1.3 var(--rg-type); text-shadow: var(--st-shadow);
+}
+.ed-art.ed-ragam .rg-date::before {
+    content: ''; display: block; width: 31%; margin: 0 auto 1.25cqh; height: max(.5px,.22cqw);
+    background: linear-gradient(90deg, transparent, currentColor, transparent);
+}
+
+/* Guest controls take the place of the date at the foot of the invitation. */
+.ed-cover[data-studio] .ed-art.ed-ragam .ed-entry {
+    inset: var(--rg-entry) 9% auto; transform: translateY(-50%);
+    color: var(--rg-ink); gap: min(1.25cqh, 2.2cqw);
+}
+.ed-cover[data-studio] .ed-art.ed-ragam .ed-entry .ed-guest {
+    color: inherit; text-shadow: var(--st-shadow); max-width: 94%; padding: 0;
+    font: 400 clamp(14px, min(4.25cqw, 2.36cqh), 20px)/1.14 var(--rg-type);
+}
+.ed-cover[data-studio] .ed-art.ed-ragam .ed-guest::before { display: none; }
+.ed-cover[data-studio] .ed-art.ed-ragam .ed-guest > span { color: var(--rg-gold); }
+.ed-cover[data-studio] .ed-art.ed-ragam .ed-guest strong { font-size: 1.22em; font-weight: 600; }
+.ed-cover[data-studio] .ed-art.ed-ragam .ed-open {
+    position: relative; align-items: center; min-width: 45cqw; min-height: max(44px,5.7cqh);
+    padding: .55em 1.45em; color: #412008; background: linear-gradient(115deg,#d9a557,#ffe7ad 50%,#dba859);
+    border-radius: 3px; font: 600 clamp(16px,4.25cqw,21px)/1.14 var(--rg-type);
+}
+.ed-cover[data-studio] .ed-art.ed-ragam[data-edition="puspa-parahyangan"] .ed-open {
+    background: linear-gradient(155deg,#365b46,#173e31); color: #fff5d8;
+}
+.ed-cover .ed-art.ed-ragam .ed-open::after {
+    content: ''; position: absolute; inset: 4px; border: 1px solid currentColor; opacity: .42; pointer-events: none;
+}
+@container (max-height: 620px) {
+    .ed-cover[data-studio] .ed-art.ed-ragam .ed-entry { gap: 4px; }
+    .ed-cover[data-studio] .ed-art.ed-ragam .ed-guest strong { font-size: 1.09em; }
+}

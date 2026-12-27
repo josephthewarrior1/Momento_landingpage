@@ -1,3 +1,5 @@
+import { ragamLooks } from './ragam.js';
+
 // Shared by Momento's homepage, invitations and price resolver. The server
 // always resolves the tier by design ID, never by a flag from a customer.
 export const premiumLooks = [
@@ -43,6 +45,7 @@ export const premiumLooks = [
         shortDescription: 'Album foto hitam putih dengan lipatan kertas linen dan garis tinta tipis.',
         keywords: 'modern minimalis monokrom retro hitam putih klasik foto analog majalah',
     },
+    ...ragamLooks,
 ].map(item => ({ ...item, group: 'premium', keywords: 'premium ' + item.keywords }));
 
 const premiumIds = new Set(premiumLooks.map(look => look.id));

@@ -107,8 +107,8 @@ test('changing a campaign cover survives Back and reload even without web storag
   assert.equal(client.location.href, 'https://momento.id/?utm_source=instagram');
 });
 
-test('125 live designs have local covers and working quick choices in both languages', () => {
-  assert.equal(editions.length, 125);
+test('113 live designs have local covers and working quick choices in both languages', () => {
+  assert.equal(editions.length, 113);
   assert.equal(new Set(editions.map(d => d.id)).size, editions.length);
   assert.equal(new Set(editions.map(d => d.name)).size, editions.length);
   for (const design of editions) {
@@ -125,9 +125,9 @@ test('125 live designs have local covers and working quick choices in both langu
   }
 });
 
-test('the 82 photo previews open on distinct local WebP photographs', () => {
+test('the 70 photo previews open on distinct local WebP photographs', () => {
   const portraits = editions.filter(design => !design.noPhoto);
-  assert.equal(portraits.length, 82);
+  assert.equal(portraits.length, 70);
   const seen = new Set();
   for (const design of portraits) {
     const image = readFileSync('public' + design.image);
@@ -145,7 +145,7 @@ test('the gallery filters by both tradition and photo preference', () => {
   assert.equal(ids('all', '', true).length, 43);
   assert.deepEqual(ids('traditional', 'Minang', true), ['ranah']);
   assert.deepEqual(ids('traditional', 'Yue', true), ['yue']);
-  assert.deepEqual(ids('traditional', 'Bali', false), ['purisari']);
+  assert.deepEqual(ids('traditional', 'Bali', false), ['puri-senja', 'purisari']);
   assert.deepEqual(ids('traditional', 'Bali', true), []);
   assert.deepEqual(ids('all', 'airmail', true), []);
   assert.deepEqual(ids('all', '  OPera  rossa ', false), ['opera-rossa']);
@@ -154,5 +154,28 @@ test('the gallery filters by both tradition and photo preference', () => {
     const cards = showroom(key);
     assert.ok(cards.length && cards.length < 9);
     assert.ok(cards.every(card => card.category === key));
+  }
+});
+
+test('retired covers stay out of the shop, including stale campaign and session choices', () => {
+  const retired = ['taru', 'garis', 'elips', 'pijar', 'blok-m', 'pop-date', 'haluan', 'benang',
+    'milieu', 'kelabu', 'montagne', 'bara', 'hortensia', 'carmine', 'sinema-kota', 'persik'];
+  const client = browser();
+  for (const id of retired) {
+    assert.ok(!samples.some(sample => sample.id === id), id);
+    client.location.search = '?template=' + id;
+    client.data.set('momento.home-design.v2', id);
+    assert.equal(readTrial(client).design, samples[0].id);
+  }
+});
+
+test('the four new gate invitations can be found, personalized and ordered as Premium', () => {
+  for (const id of ['gerbang-kencana', 'puri-senja', 'puspa-parahyangan', 'janji-giok']) {
+    const design = editions.find(item => item.id === id);
+    assert.ok(design?.premium && !design.noPhoto, id);
+    assert.ok(showroom('traditional').includes(design) && showroom('premium').includes(design));
+    assert.ok(findDesigns('traditional', design.name, false).includes(design));
+    assert.equal(design.image, '/assets/try/' + id + '/hero.webp');
+    assert.equal(design.swatch, '/assets/try/' + id + '/cover.webp');
   }
 });
